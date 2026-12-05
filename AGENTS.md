@@ -4,6 +4,6 @@ Use synthetic fixtures and a separate test estate; never import the live Luxor m
 
 Gebruik fictieve fixtures en een apart testestate. Kopieer nooit de live Luxor-configuratie. Nieuwe beheermogelijkheden, autorisaties, publieke endpoints of productie-uitrol vragen een afzonderlijke beslissing. Houd interface, documentatie en wijzigingen in NL/EN bij en test mobiel en desktop.
 
-Design of 5 December 2026: read [docs/design](docs/design/README.md) before any work. No code before the owner approves phase 0. Module boundaries, the single permission path and the rule that text never grants authority are not optional.
+Design of 5 December 2026: read [docs/design](docs/design/README.md) before any work. No code before phase 0 is approved. Module boundaries, the single permission path and the rule that text never grants authority are not optional.
 
-Ontwerp van 5 december 2026: lees eerst [docs/design](docs/design/README.md). Geen code voordat de eigenaar fase 0 goedkeurt.
+Ontwerp van 5 december 2026: lees eerst [docs/design](docs/design/README.md). Geen code voordat fase 0 is goedgekeurd.

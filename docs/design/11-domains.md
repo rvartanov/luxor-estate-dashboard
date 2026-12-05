@@ -2,7 +2,7 @@
 
 [Back to the design index](README.md)
 
-Added on 5 December 2026, after the owner asked for a well-thought-out way to organise LED: by **domain**, so that personal things such as news and podcasts can join later, and so that everything is modular, easy to change, adjust and extend. He also set a rule that outranks every feature: **LED is the base that still stands when AI is unavailable.** Everything can be found and changed there by hand.
+Added on 5 December 2026, after a request for a well-thought-out way to organise LED: by **domain**, so that personal things such as news and podcasts can join later, and so that everything is modular, easy to change, adjust and extend. A rule was also set that outranks every feature: **LED is the base that still stands when AI is unavailable.** Everything can be found and changed there by hand.
 
 This page replaces the five fixed homes of the first draft ([06](06-interface.md#the-shell)). The pages those homes held all still exist; they now live in domains.
 
@@ -39,15 +39,15 @@ A domain answers one question the owner asks. A thing has exactly one home domai
 | **House / Huis** | What is my house doing, and is it safe, comfortable and frugal? | Home automation: rooms, devices and sensors, automations and scenes, energy. Read from the home-automation system the owner already runs; LED does not replace it |
 | **Lounge / Lounge** | What do I read, watch and listen to? | News, podcasts, reading list, and whatever leisure module comes next |
 
-Nine names, eight domains plus Reception. House was added on 5 December 2026 when the owner asked whether home automation is a domain. It is: it answers a question none of the others answer, it has its own kinds of things (a room, a scene), its own stewards and its own risks (a door lock is not a web service).
+Nine names, eight domains plus Reception. House was added on 5 December 2026 when the question came up whether home automation is a domain. It is: it answers a question none of the others answer, it has its own kinds of things (a room, a scene), its own stewards and its own risks (a door lock is not a web service).
 
-Memory was added the same day, when the owner asked for a domain for the personal database: everything about the owner or owners, "a kind of mega memory and wiki". It differs from its neighbours by its question. **Knowledge and records** is about the estate: how things work and what happened to them. **Lounge** is what the owner reads and listens to. It was called Personal until the owner renamed it on 5 December 2026, because Memory is personal too; "personal" now only names a data class. **Memory** is about the people themselves.
+Memory was added the same day, when a domain for the personal database was asked for: everything about the owner or owners, "a kind of mega memory and wiki". It differs from its neighbours by its question. **Knowledge and records** is about the estate: how things work and what happened to them. **Lounge** is what the owner reads and listens to. It was called Personal until it was renamed on 5 December 2026, because Memory is personal too; "personal" now only names a data class. **Memory** is about the people themselves.
 
 **A naming rule.** The domain is called **House**, never "Home", because "home domain" already means the one domain a thing lives in. In Dutch there is no clash: Huis and thuisdomein. The list can grow (a domain is a small description file, not code), but slowly: a new domain is justified only when things keep arriving that answer none of the existing questions. More detail belongs in modules and labels, not in more domains.
 
 ### Two groups
 
-Decided by the owner on 5 December 2026, to keep eight domains easy to oversee. Reception stands in front of both.
+Decided on 5 December 2026, to keep eight domains easy to oversee. Reception stands in front of both.
 
 | Group | Domains | In a word |
 |---|---|---|
@@ -202,7 +202,7 @@ Rules that keep it modular in practice, each enforced by a test:
 
 ## LED without AI
 
-The owner's rule: when AI is unavailable, LED is the base where everything stands and can be changed. That is a requirement on every module, checked at every phase gate:
+The rule set on 5 December 2026: when AI is unavailable, LED is the base where everything stands and can be changed. That is a requirement on every module, checked at every phase gate:
 
 - **Everything is findable without a model.** Search over all things, pages, settings and documents works on the machine itself, in both languages, with filters by domain, kind, label and status. Every thing is reachable in at most three steps from its domain, and directly by search.
 - **Everything is changeable by hand.** Whatever an agent or the Concierge can do, a person can do in the interface. No setting exists only in a prompt or a conversation.

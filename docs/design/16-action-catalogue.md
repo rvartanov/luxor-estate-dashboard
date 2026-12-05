@@ -56,7 +56,7 @@ An action's class is the highest floor among its effects, raised where [02](02-i
 
 ## Open questions
 
-Where the pages contradict each other or are silent, the stricter option was chosen. The owner can change any of these.
+Where the pages contradict each other or are silent, the stricter option was chosen. Any of these can be changed.
 
 | Action | Question | Choice made |
 |---|---|---|
@@ -111,4 +111,4 @@ LED has no action for these. The file lists each with its source.
 - **Opening another person's Memory space**, inviting someone into a personal space, bulk export of Memory, or opening other people's data to an outside provider.
 - **Publishing** LED's own interface, or routing to LED's internals or the vault.
 - **The Concierge messaging** anyone outside LED.
-- **Removing** a standalone repository: done outside LED on the owner's explicit go.
+- **Removing** a standalone repository: done outside LED on an explicit go.

@@ -2,7 +2,7 @@
 
 [Back to the design index](README.md)
 
-Added on 5 December 2026 on the owner's request: a notification and signal system that fits every object in the [inventory](12-inventory.md). It replaces the separate treatment of incidents, "needs you" items and notifications in [03](03-modules.md#reception-what-needs-you) with one model. Those remain as kinds of signal.
+Added on 5 December 2026 on request: a notification and signal system that fits every object in the [inventory](12-inventory.md). It replaces the separate treatment of incidents, "needs you" items and notifications in [03](03-modules.md#reception-what-needs-you) with one model. Those remain as kinds of signal.
 
 > Reviewed on 5 December 2026. [15 Safeguards](15-safeguards.md) supplies the mechanisms behind this page and decides where the two disagree.
 

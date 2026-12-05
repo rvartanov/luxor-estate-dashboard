@@ -4,7 +4,7 @@
 
 ## How this design was made
 
-- Written on 5 December 2026 by Claude (Anthropic), on the owner's brief, from: the four repositories as they stood that day; a full reading of the code of Laddy and Secrets Service; an inventory of what the owner's existing dashboard shows and how; the MegaVibe design system; and the interface decisions made in VibeSynergy in the weeks before.
+- Written on 5 December 2026 by Claude (Anthropic), on a brief, from: the four repositories as they stood that day; a full reading of the code of Laddy and Secrets Service; an inventory of what the owner's existing dashboard shows and how; the MegaVibe design system; and the interface decisions made in VibeSynergy in the weeks before.
 - Evaluated independently the same day by Codex (the Astra model, read-only), asked for a critical review without praise. Its verdict on the first draft: "not ready to freeze. Its strongest security guarantees exceed the mechanisms described."
 - This version is the draft after that review. A review is advice; each finding below was weighed and either adopted, adopted in part, or declined with a reason.
 
@@ -37,7 +37,7 @@ On the interface:
 |---|---|
 | Five homes, five tabs and a full header strain a 320-pixel Dutch screen | **Adopted**: label length limits, a tested fit, a defined overflow, a slimmer phone header |
 | Routes, agents and activity appeared in several homes | **Adopted**: one page per thing, one Activity with filters |
-| Remembered tabs and one-open accordions hinder predictable navigation and comparison | **Adopted in part.** Both are VibeSynergy decisions the owner made on purpose, and LED keeps them for the family's sake. Limits added: a direct link always wins, Reception always opens on Now, and comparison views are tables with "open all" |
+| Remembered tabs and one-open accordions hinder predictable navigation and comparison | **Adopted in part.** Both are VibeSynergy decisions made on purpose, and LED keeps them for the family's sake. Limits added: a direct link always wins, Reception always opens on Now, and comparison views are tables with "open all" |
 | Full-screen chat needs back navigation, kept drafts, visible outcomes | **Adopted** |
 | Secrets and new tokens need different wording | **Adopted** |
 | "One caveat at most" must not apply to safety | **Adopted** |
@@ -48,11 +48,11 @@ On scope: the reviewer advised proving one useful read-only installation before 
 
 ## Added after the review
 
-[11 Domains and modules](11-domains.md) was written after the review, on the owner's request for a domain division, full modularity and LED as the base without AI. It changes how the interface is organised, not the security design. [12 Inventory of objects](12-inventory.md) and [13 Signals and notifications](13-signals.md) were added the same evening. On the owner's question the House domain (home automation) and the Memory domain (the personal database) were added to 11 to 13, with a section in the threat model, and [14 Landscape](14-landscape.md) records a survey of existing products. None of the four has been reviewed independently, and the survey rests on public comparison articles and project pages, not on running the products.
+[11 Domains and modules](11-domains.md) was written after the review, on request for a domain division, full modularity and LED as the base without AI. It changes how the interface is organised, not the security design. [12 Inventory of objects](12-inventory.md) and [13 Signals and notifications](13-signals.md) were added the same evening. On a question the House domain (home automation) and the Memory domain (the personal database) were added to 11 to 13, with a section in the threat model, and [14 Landscape](14-landscape.md) records a survey of existing products. None of the four has been reviewed independently, and the survey rests on public comparison articles and project pages, not on running the products.
 
 ## Second review, 5 December 2026
 
-Documents 11 to 14 and the new threat-model section were reviewed by Codex (Astra, read-only) with the owner's standing permission for a review after a large round of changes. Verdict: "Not ready to freeze." Fifteen findings, nine high. All were adopted; the mechanisms are in [15 Safeguards](15-safeguards.md).
+Documents 11 to 14 and the new threat-model section were reviewed by Codex (Astra, read-only) with a standing permission for a review after a large round of changes. Verdict: "Not ready to freeze." Fifteen findings, nine high. All were adopted; the mechanisms are in [15 Safeguards](15-safeguards.md).
 
 | # | Finding | Decision |
 |---|---|---|
@@ -65,7 +65,7 @@ Documents 11 to 14 and the new threat-model section were reviewed by Codex (Astr
 | 7 | Safety signals could be delayed, lowered, muted or buried | Adopted: a fixed safety category ([15 §7](15-safeguards.md#7-safety-signals)) |
 | 8 | The module contract equated "changes nothing" with "safe" | Adopted: two axes, exact switch-off behaviour, a registration gate ([15 §8](15-safeguards.md#8-modules-stated-more-exactly)) |
 | 9 | Action classes undermined the policy (roll-back, pipeline re-run, agent scopes) | Adopted, with a full action catalogue as a phase 0 deliverable |
-| 10 | The domain division was not shown to be complete or free of overlap | Adopted: one identity per thing, two linked things for two purposes, a table of hard cases ([15 §9](15-safeguards.md#9-where-things-live-the-hard-cases)). The owner then decided the grouping (Estate and Private), the two sorts of domain (thing and view) and the name Lounge; these are in 11 and have not been reviewed |
+| 10 | The domain division was not shown to be complete or free of overlap | Adopted: one identity per thing, two linked things for two purposes, a table of hard cases ([15 §9](15-safeguards.md#9-where-things-live-the-hard-cases)). The grouping (Estate and Private), the two sorts of domain (thing and view) and the name Lounge were then decided; these are in 11 and have not been reviewed |
 | 11 | Daily phone use was only navigation; search was placed inconsistently | Adopted: search in the header everywhere; six flows as acceptance tests ([15 §10](15-safeguards.md#10-daily-use-on-a-phone-flows-that-must-pass)) |
 | 12 | Repository files and container labels could become authority | Adopted: suggestions only, staged, accepted by a person |
 | 13 | Scorecards, imported monitors, intended state and outside checks lacked rules | Adopted as advised |
@@ -74,7 +74,7 @@ Documents 11 to 14 and the new threat-model section were reviewed by Codex (Astr
 
 ## Third review, 5 December 2026
 
-Document 15, and in document 11 the two groups, the two sorts of domain and the name Lounge, were reviewed by Codex (Astra, read-only): the one review the owner allowed after a large round of changes. Verdict: "Not ready." Fifteen findings, ten high. All were adopted, two in a narrower form than advised.
+Document 15, and in document 11 the two groups, the two sorts of domain and the name Lounge, were reviewed by Codex (Astra, read-only): the one review allowed after a large round of changes. Verdict: "Not ready." Fifteen findings, ten high. All were adopted, two in a narrower form than advised.
 
 | # | Finding | Decision |
 |---|---|---|
@@ -96,7 +96,7 @@ Document 15, and in document 11 the two groups, the two sorts of domain and the 
 
 The changes made for this third review have not been reviewed again. Three reviews in one day each ended in "not ready", each time on parts further from the first build. The decision taken: what phase 1 builds (the core, the register, sign-in, the policy file) rests on the pages reviewed twice; Memory and House each get their own detailed design and their own independent review before their first gate.
 
-The owner approved phase 0 the same day, with two changes made after the review: forgetting got an undo window and a deliberate way back from a backup, since "sometimes you forget something by accident"; and what a notification shows on a phone became each person's choice per domain and channel, with neutral as the default for private domains.
+Phase 0 was approved the same day, with two changes made after the review: forgetting got an undo window and a deliberate way back from a backup, since "sometimes you forget something by accident"; and what a notification shows on a phone became each person's choice per domain and channel, with neutral as the default for private domains.
 
 The roadmap was checked against principle 12 the same day ([07](07-migration-roadmap.md#checked-against-build-once)), and the `led` palette was seen on real screens ([06](06-interface.md#seen-on-screens)).
 

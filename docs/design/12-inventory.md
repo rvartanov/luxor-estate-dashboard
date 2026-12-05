@@ -2,7 +2,7 @@
 
 [Back to the design index](README.md)
 
-Added on 5 December 2026 on the owner's request: for every part of LED, what can it be, what does it show, and what can be changed. This is the catalogue the module builders work from. It extends the short list in [03](03-modules.md#resources) and uses the words of [11](11-domains.md). How things ask for attention is in [13 Signals and notifications](13-signals.md).
+Added on 5 December 2026 on request: for every part of LED, what can it be, what does it show, and what can be changed. This is the catalogue the module builders work from. It extends the short list in [03](03-modules.md#resources) and uses the words of [11](11-domains.md). How things ask for attention is in [13 Signals and notifications](13-signals.md).
 
 > Reviewed on 5 December 2026. [15 Safeguards](15-safeguards.md) supplies the mechanisms behind this page and decides where the two disagree.
 
