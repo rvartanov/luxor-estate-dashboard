@@ -38,21 +38,21 @@ An action's class is the highest floor among its effects, raised where [02](02-i
 
 ## Counts
 
-221 actions. 14 are declared irreversible.
+226 actions. 14 are declared irreversible.
 
 | Domain | Low | Medium | High | Derived | Total |
 |---|---|---|---|---|---|
-| Estate (core) | 19 | 13 | 7 | 4 | 43 |
+| Estate (core) | 19 | 13 | 7 | 5 | 44 |
 | Reception | 12 | 5 | 0 | 1 | 18 |
 | Infrastructure | 5 | 6 | 6 | 3 | 20 |
 | AI | 21 | 8 | 8 | 1 | 38 |
 | Studio | 5 | 0 | 1 | 1 | 7 |
 | Security and privacy | 9 | 7 | 24 | 0 | 40 |
 | Knowledge and records | 9 | 0 | 1 | 2 | 12 |
-| Memory | 12 | 0 | 11 | 3 | 26 |
+| Memory | 12 | 0 | 14 | 4 | 30 |
 | House | 2 | 2 | 3 | 5 | 12 |
 | Lounge | 5 | 0 | 0 | 0 | 5 |
-| **All** | **99** | **41** | **61** | **20** | **221** |
+| **All** | **99** | **41** | **64** | **22** | **226** |
 
 ## Open questions
 

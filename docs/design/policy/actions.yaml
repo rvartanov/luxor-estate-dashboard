@@ -306,6 +306,22 @@ actions:
     approval_binds_to: none
     phase: 2
     source: "13 How it is delivered"
+  - id: notification.disclosure.set
+    module: "notifications"
+    domain: "estate"
+    kind: "person"
+    summary: "Choose, per domain and channel, what one's own notifications show: neutral, which thing, or full; optionally a separate lock-screen level."
+    effects: [sends_outside]
+    class: derived
+    derived_from: "low when quieter or for public and private domains; high with passkey when more open for a personal, intimate or House domain"
+    reversible: "yes"
+    undo: "notification.disclosure.set with the previous level"
+    executor: led-gateway
+    who: {person_owner: allowed_with_passkey, person_operator: allowed_with_passkey, person_viewer: allowed_with_passkey, token_agent: never, concierge: never}
+    scope: "none"
+    approval_binds_to: exact_act
+    phase: 2
+    source: "15 section 10 (owner's decision 5 December 2026)"
   - id: heartbeat.destination.set
     module: "core"
     domain: "estate"
@@ -3130,7 +3146,39 @@ actions:
     module: "memory"
     domain: "memory"
     kind: "record"
-    summary: "Forget a record: ledger entry first, then removal from archive, indexes, banks and notes, with an outcome per store."
+    summary: "Forget a record: ledger entry first, then hidden everywhere at once and sealed for the undo window; removed for good when the window ends."
+    effects: [deletes_data]
+    class: high
+    reversible: "yes"
+    undo: "memory.record.unforget within the undo window; memory.record.bring_back from a backup after it"
+    executor: [led-memory, forgetting job]
+    who: {person_owner: allowed_with_passkey, person_operator: allowed_with_passkey, person_viewer: never, token_agent: never, concierge: never}
+    scope: "none"
+    approval_binds_to: forget_scope
+    phase: "memory-forgetting"
+    source: "15 section 5; 11 The Memory domain (forgetting); 12 Memory (Record: forget H)"
+    space_bound: true
+  - id: memory.record.unforget
+    module: "memory"
+    domain: "memory"
+    kind: "record"
+    summary: "Bring a forgotten record back, whole, within the undo window."
+    effects: [grants_access]
+    class: high
+    reversible: "yes"
+    undo: "memory.record.forget"
+    executor: led-memory
+    who: {person_owner: allowed_with_passkey, person_operator: allowed_with_passkey, person_viewer: never, token_agent: never, concierge: never}
+    scope: "none"
+    approval_binds_to: exact_act
+    phase: "memory-forgetting"
+    source: "15 section 5 (undo window; owner's decision 5 December 2026)"
+    space_bound: true
+  - id: memory.record.remove_now
+    module: "memory"
+    domain: "memory"
+    kind: "record"
+    summary: "End the undo window of a forgotten record and remove it for good at once."
     effects: [deletes_data]
     class: high
     reversible: "no"
@@ -3139,7 +3187,40 @@ actions:
     scope: "none"
     approval_binds_to: forget_scope
     phase: "memory-forgetting"
-    source: "15 section 5; 11 The Memory domain (forgetting); 12 Memory (Record: forget H)"
+    source: "15 section 5"
+    space_bound: true
+  - id: memory.record.bring_back
+    module: "memory"
+    domain: "memory"
+    kind: "record"
+    summary: "Bring a removed record back from a backup that still holds it, on purpose; writes a brought-back entry in the ledger."
+    effects: [grants_access]
+    class: high
+    reversible: "yes"
+    undo: "memory.record.forget"
+    executor: [led-memory, led restore]
+    who: {person_owner: allowed_with_passkey, person_operator: allowed_with_passkey, person_viewer: never, token_agent: never, concierge: never}
+    scope: "none"
+    approval_binds_to: exact_act
+    phase: "memory-forgetting"
+    source: "15 section 5 (owner's decision 5 December 2026)"
+    space_bound: true
+  - id: memory.undo_window.set
+    module: "memory"
+    domain: "memory"
+    kind: "space"
+    summary: "Set the undo window for forgetting in one's own space, between 0 and 90 days."
+    effects: [changes_config]
+    class: derived
+    derived_from: "low when longer; high with passkey when shorter, since forgotten items then go sooner"
+    reversible: "yes"
+    undo: "memory.undo_window.set with the previous value"
+    executor: led-memory
+    who: {person_owner: allowed_with_passkey, person_operator: allowed_with_passkey, person_viewer: never, token_agent: never, concierge: never}
+    scope: "none"
+    approval_binds_to: exact_act
+    phase: "memory-forgetting"
+    source: "15 section 5"
     space_bound: true
   - id: memory.agent_memory.edit
     module: "memory"

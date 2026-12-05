@@ -1,6 +1,6 @@
 # LED design: one estate, one front door
 
-**Luxor: Estate Dashboard for Humans and AI.** A MegaVibe design. Status: proposal for review, 5 December 2026. Nothing in this folder is built yet.
+**Luxor: Estate Dashboard for Humans and AI.** A MegaVibe design. Status: approved by the owner on 5 December 2026 (phase 0). Nothing in this folder is built yet.
 
 [Nederlandse samenvatting](../ONTWERP.nl.md)
 
@@ -69,6 +69,8 @@ Starting points for I1, not conclusions:
 - **What research must answer.** What each provider and client really allows (export, MCP from cloud clients, their own memory features) checked against official documentation; how to recognise the same decision made twice or contradicted later; which conversations may be read by which model (transcripts are intimate data, [15](15-safeguards.md#4-data-classes-travel-with-the-data)); how much the owner must confirm by hand before it becomes a burden.
 
 ## Decisions that need the owner
+
+**Phase 0 approved by the owner on 5 December 2026**, with two conditions now in the design: forgetting can be undone after a mistake ([15 §5](15-safeguards.md#5-forgetting-is-a-protocol)), and each person decides what their phone shows ([15 §10](15-safeguards.md#10-daily-use-on-a-phone-flows-that-must-pass)).
 
 **All decided by the owner on 5 December 2026**: he agreed with every recommendation below, with principle 12 (build once) as a condition on how they are carried out, and with D10 changed to a director session. The roadmap was checked against principle 12 on the same day; the result is in [07](07-migration-roadmap.md#checked-against-build-once).
 

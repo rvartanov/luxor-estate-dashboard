@@ -96,6 +96,8 @@ Document 15, and in document 11 the two groups, the two sorts of domain and the 
 
 The changes made for this third review have not been reviewed again. Three reviews in one day each ended in "not ready", each time on parts further from the first build. The decision taken: what phase 1 builds (the core, the register, sign-in, the policy file) rests on the pages reviewed twice; Memory and House each get their own detailed design and their own independent review before their first gate.
 
+The owner approved phase 0 the same day, with two changes made after the review: forgetting got an undo window and a deliberate way back from a backup, since "sometimes you forget something by accident"; and what a notification shows on a phone became each person's choice per domain and channel, with neutral as the default for private domains.
+
 The roadmap was checked against principle 12 the same day ([07](07-migration-roadmap.md#checked-against-build-once)), and the `led` palette was seen on real screens ([06](06-interface.md#seen-on-screens)).
 
 ## Not yet reviewed

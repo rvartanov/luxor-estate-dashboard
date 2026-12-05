@@ -1,6 +1,6 @@
 # LED-ontwerp: één estate, één voordeur
 
-**Luxor: Estate Dashboard for Humans and AI.** Een ontwerp van MegaVibe. Status: voorstel ter beoordeling, 5 december 2026. Er is nog niets gebouwd.
+**Luxor: Estate Dashboard for Humans and AI.** Een ontwerp van MegaVibe. Status: goedgekeurd door de eigenaar op 5 december 2026 (fase 0). Er is nog niets gebouwd.
 
 Dit is de Nederlandse samenvatting. Het volledige ontwerp staat in het Engels in [docs/design](design/README.md); de volledige Nederlandse vertaling volgt zodra het ontwerp is goedgekeurd.
 
@@ -118,7 +118,12 @@ Astra beoordeelde op 5 december ook de domeinen, de inventaris, de signalen en h
 
 ## Derde beoordeling
 
-Astra beoordeelde daarna ook Waarborgen zelf en de indeling in groepen en soorten domeinen: opnieuw "nog niet klaar", vijftien bevindingen. Alle zijn verwerkt. De belangrijkste: de lijst van alle handelingen bestaat nu; wat uit Geheugen komt blijft bij de bewaker van Geheugen, ook in een chat of notitie; een privacylabel kan niet verwisseld worden; "vergeten" overleeft ook het terugzetten van een oude back-up; een melding op een vergrendelde telefoon zegt bij Huis en Geheugen alleen dat er iets is; veiligheidssignalen hebben vaste tijden. Geheugen en Huis krijgen elk nog een eigen uitgewerkt ontwerp met een eigen beoordeling voordat eraan gebouwd wordt.
+Astra beoordeelde daarna ook Waarborgen zelf en de indeling in groepen en soorten domeinen: opnieuw "nog niet klaar", vijftien bevindingen. Alle zijn verwerkt. De belangrijkste: de lijst van alle handelingen bestaat nu; wat uit Geheugen komt blijft bij de bewaker van Geheugen, ook in een chat of notitie; een privacylabel kan niet verwisseld worden; iets wat je vergeten bent komt niet ongevraagd terug, ook niet uit een oude back-up; veiligheidssignalen hebben vaste tijden. Geheugen en Huis krijgen elk nog een eigen uitgewerkt ontwerp met een eigen beoordeling voordat eraan gebouwd wordt.
+
+## Jouw twee voorwaarden bij het akkoord
+
+- **Vergeten is te herstellen.** "Vergeet dit" haalt iets meteen overal uit beeld, maar het wordt pas na een hersteltermijn echt gewist (standaard 30 dagen, zelf in te stellen van 0 tot 90). Binnen die termijn zet je het met je passkey terug. Daarna is een back-up de weg terug: bij terugzetten zie je welke vergeten dingen erin zitten en kies jij wat terugkomt. Vanzelf komt niets terug.
+- **Jij bepaalt wat je telefoon laat zien**, per domein en per kanaal: neutraal ("Huis: actie nodig"), welk ding ("Huis: voordeur, actie nodig") of volledig ("Huis: de voordeur is niet op slot"), en waar het kan apart voor het vergrendelscherm. Standaard is het neutraal voor Geheugen, Huis en andere persoonlijke dingen. Kies je opener, dan legt LED één keer uit wat dat betekent en vraagt bij persoonlijke domeinen je passkey. Veiligheidsalarmen zeggen altijd minstens dat het een alarm is.
 
 ## Onafhankelijke beoordeling
 
