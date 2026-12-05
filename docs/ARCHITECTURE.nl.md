@@ -9,9 +9,9 @@
 - Het overzicht begint bij incidenten en open goedkeuringen en is ook op een telefoon leesbaar. Maak onderscheid tussen een taak die op de gebruiker wacht en een modelruntime die niets doet. Toon verbruik en kosten met eenheid en periode, en alleen als de bron meetdata levert. LED is niet afhankelijk van één AI-leverancier.
 
 ## Koppelingen
-- **Secrets Service:** beheert de geheimen zelf. LED kan dienststatus en toegestane verloop- of rotatiemetadata tonen, nooit waarden. Elke adapter krijgt een eigen beperkte identiteit.
-- **Simple A2A Hub:** agent-, wachtrij- en taakstatus. De Hub blijft eigenaar van opdrachten, activering en goedkeuringen. LED verzint geen ondersteunde activatie en toont standaard geen gespreksteksten.
-- **Laddy:** proxy- en certificaatstatus en een link naar het afgeschermde beheer. Wi­jzigingen aan live routes en publieke bereikbaarheid vereisen een voorbeeld en expliciete goedkeuring in de beherende dienst.
+- **[Secrets Service](https://github.com/rvartanov/simple-ai-secrets-manager):** beheert de geheimen zelf. LED kan dienststatus en toegestane verloop- of rotatiemetadata tonen, nooit waarden. Elke adapter krijgt een eigen beperkte identiteit.
+- **[Simple A2A Hub](https://github.com/rvartanov/simple-a2a-hub):** agent-, wachtrij- en taakstatus. De Hub blijft eigenaar van opdrachten, activering en goedkeuringen. LED verzint geen ondersteunde activatie en toont standaard geen gespreksteksten.
+- **[Laddy](https://github.com/rvartanov/laddy-the-caddy):** proxy- en certificaatstatus en een link naar het afgeschermde beheer. Wijzigingen aan live routes en publieke bereikbaarheid vereisen een voorbeeld en expliciete goedkeuring in de beherende dienst.
 - **Andere adapters:** AI-aanbieders, lokale of externe modelsystemen, CI, hosts, GPU's, netwerk, opslag en optionele estate-diensten. Begin alleen-lezen en gebruik een versiecontract en afzonderlijke authenticatie. Geen externe JavaScript-plug-ins of willekeurige hostopdrachten in LED.
 - **Bundel:** één installatie kan deze diensten samen inrichten, maar voegt rechten, opslag, toegangen of endpoints niet samen. Elke dienst blijft apart te upgraden en bestaande instanties blijven bruikbaar.
 

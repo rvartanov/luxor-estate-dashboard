@@ -9,9 +9,9 @@
 - Put the inbox of urgent incidents and requested approvals first, with mobile-readable summaries. Distinguish an AI job waiting for a human from an idle or offline runtime. Add measured usage and cost with units and period only when a source supplies them. The estate never has a dependency on one particular AI vendor.
 
 ## Integration
-- **Secrets Service:** manage credentials in the separate service. LED can show integration health and permitted expiry or rotation metadata, not reveal or hold credential values. An adapter gets only its dedicated scoped service identity.
-- **Simple A2A Hub:** agents, queue health and task status. Creation, dispatch, delegation and approval remain with the Hub; LED does not infer a provider wake capability or show chat contents by default.
-- **Laddy:** proxy and certificate status plus a link into authenticated management. Changes to live routes or public exposure must be explicitly previewed and approved by the operator at the owning service.
+- **[Secrets Service](https://github.com/rvartanov/simple-ai-secrets-manager):** manage credentials in the separate service. LED can show integration health and permitted expiry or rotation metadata, not reveal or hold credential values. An adapter gets only its dedicated scoped service identity.
+- **[Simple A2A Hub](https://github.com/rvartanov/simple-a2a-hub):** agents, queue health and task status. Creation, dispatch, delegation and approval remain with the Hub; LED does not infer a provider wake capability or show chat contents by default.
+- **[Laddy](https://github.com/rvartanov/laddy-the-caddy):** proxy and certificate status plus a link into authenticated management. Changes to live routes or public exposure must be explicitly previewed and approved by the operator at the owning service.
 - **Other adapters:** AI providers, local or hosted model runtimes, CI jobs, servers, GPUs, networking, storage, and optional estate services. Adapters start read-only; authentication and a versioned contract are required. No runtime execution of third-party JavaScript or host commands in LED.
 - **Bundle:** one install can provision these services together, but does not collapse permissions, storage, tokens or endpoints into one authority. Each service can be upgraded independently. Existing external instances remain valid; bundling is not mandatory.
 
