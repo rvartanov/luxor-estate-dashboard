@@ -52,6 +52,20 @@ LED is the house where an owner finds, checks and controls everything they run: 
 | [15 Safeguards across domains](15-safeguards.md) | The mechanisms behind 11 to 14 after the second review: roles and access, action classes, the guard on Memory, data classes, forgetting, safety signals, gates |
 | [14 Landscape](14-landscape.md) | What already exists that resembles LED, what each offers, and what LED learns, connects to or leaves alone |
 
+## Ideas waiting for research
+
+Recorded so they are not lost. None is designed yet and none is part of phases 0 to 8.
+
+| # | Idea | Priority | State |
+|---|---|---|---|
+| I1 | **One memory across all conversations.** The owner talks with several providers and models in separate sessions. LED and the Concierge should know of those conversations and bring them together, so that decisions and agreements made in any of them are remembered and handled in one place. | 3 (low), asked 5 December 2026 | Needs deep research first. Starting points below |
+
+Starting points for I1, not conclusions:
+
+- **Three possible routes.** Sessions write to LED themselves through MCP (a decision, an agreement, a note); LED collects conversation exports or transcripts as a collection in Memory; LED hands every session the same starting context (rules, open decisions) so each model begins from one truth. Probably a mix.
+- **Where it lands.** A decision about the estate is a decision in Knowledge and records; an agreement about the owner is a fact in Memory. Both kinds exist in [12](12-inventory.md). Anything a model extracted stays "unconfirmed" until the owner accepts it.
+- **What research must answer.** What each provider and client really allows (export, MCP from cloud clients, their own memory features) checked against official documentation; how to recognise the same decision made twice or contradicted later; which conversations may be read by which model (transcripts are intimate data, [15](15-safeguards.md#4-data-classes-travel-with-the-data)); how much the owner must confirm by hand before it becomes a burden.
+
 ## Decisions that need the owner
 
 These are the choices this design cannot make alone. Each has a recommendation; the design assumes the recommendation until told otherwise.
