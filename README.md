@@ -1,5 +1,7 @@
 # Luxor: Estate Dashboard (LED)
 
+<img src="assets/hotel-luxor.png" width="240" alt="Hotel Luxor in green pixel art, with an orange sign, a robot concierge, a rooftop dish and a check-in terminal">
+
 **A self-hosted dashboard for running an AI estate.** A MegaVibe project.
 
 LED brings AI services, agents, models, applications and the hardware they rely on into one place. Start with one machine or connect a whole estate, across local and hosted services. Lead with what needs attention, then show what is running, what depends on it and where to manage it.
