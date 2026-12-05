@@ -321,7 +321,7 @@ actions:
     scope: "none"
     approval_binds_to: exact_act
     phase: 2
-    source: "15 section 10 (owner's decision 5 December 2026)"
+    source: "15 section 10 (decided 5 December 2026)"
   - id: heartbeat.destination.set
     module: "core"
     domain: "estate"
@@ -3172,7 +3172,7 @@ actions:
     scope: "none"
     approval_binds_to: exact_act
     phase: "memory-forgetting"
-    source: "15 section 5 (undo window; owner's decision 5 December 2026)"
+    source: "15 section 5 (undo window; decided 5 December 2026)"
     space_bound: true
   - id: memory.record.remove_now
     module: "memory"
@@ -3203,7 +3203,7 @@ actions:
     scope: "none"
     approval_binds_to: exact_act
     phase: "memory-forgetting"
-    source: "15 section 5 (owner's decision 5 December 2026)"
+    source: "15 section 5 (decided 5 December 2026)"
     space_bound: true
   - id: memory.undo_window.set
     module: "memory"

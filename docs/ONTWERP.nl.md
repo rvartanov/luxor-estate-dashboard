@@ -1,6 +1,6 @@
 # LED-ontwerp: één estate, één voordeur
 
-**Luxor: Estate Dashboard for Humans and AI.** Een ontwerp van MegaVibe. Status: goedgekeurd door de eigenaar op 5 december 2026 (fase 0). Er is nog niets gebouwd.
+**Luxor: Estate Dashboard for Humans and AI.** Een ontwerp van MegaVibe. Status: goedgekeurd op 5 december 2026 (fase 0). Er is nog niets gebouwd.
 
 Dit is de Nederlandse samenvatting. Het volledige ontwerp staat in het Engels in [docs/design](design/README.md); de volledige Nederlandse vertaling volgt zodra het ontwerp is goedgekeurd.
 
@@ -73,7 +73,7 @@ LED als geheel hebben we niet gevonden: wel zeven families die elk een deel doen
 
 | Fase | Wat |
 |---|---|
-| 0 | Ontwerp goedgekeurd, jouw beslissingen genomen |
+| 0 | Ontwerp goedgekeurd, beslissingen genomen |
 | 1 | Fundament, alleen lezen: installeren, aanmelden, navigatie en huisstijl, het register met metingen, storingen, alleen-lezen API en MCP, een demo-estate, back-up en herstel, upgrade en terugdraaien. Eerste alpha |
 | 2 | Estate compleet: alle metingen, meldingen, "heeft jou nodig", twee weken meedraaien naast het huidige dashboard |
 | 3 | Kluis |
@@ -85,7 +85,7 @@ LED als geheel hebben we niet gevonden: wel zeven families die elk een deel doen
 
 Een fase is klaar als de toets slaagt, niet als de code er staat.
 
-**Bouw één keer.** De volgorde is op 5 december getoetst aan jouw regel "voorkom dubbel werk". Wat blijft: eerst alleen lezen, de vaste briefing, tokens vóór OAuth. Wat is veranderd omdat de eerste stap anders weggegooid zou worden:
+**Bouw één keer.** De volgorde is op 5 december getoetst aan de regel "voorkom dubbel werk". Wat blijft: eerst alleen lezen, de vaste briefing, tokens vóór OAuth. Wat is veranderd omdat de eerste stap anders weggegooid zou worden:
 
 - Geen voorbereiding op een andere database: SQLite, en verder niets.
 - Geen importeur voor het oude dashboard. Er komt één vaste beschrijving van een estate; het demo-estate en jouw eigen estate gebruiken dezelfde vorm.
@@ -99,9 +99,9 @@ Een fase is klaar als de toets slaagt, niet als de code er staat.
 
 Bewust eenmalig: de opdrachten waarmee een draaiende kluis en draaiende routes worden overgenomen en teruggezet. Die beschermen echte gegevens.
 
-## Wat jij moet beslissen
+## Beslissingen
 
-Zie de tabel met tien beslissingen in het [ontwerpoverzicht](design/README.md#decisions-that-need-the-owner). Bij elke staat een advies; het ontwerp gaat van dat advies uit tot je anders beslist.
+Zie de tabel met tien beslissingen in het [ontwerpoverzicht](design/README.md#decisions). Bij elke staat een advies. Alle tien zijn op 5 december 2026 besloten.
 
 ## Waarborgen na de tweede beoordeling
 
@@ -120,7 +120,7 @@ Astra beoordeelde op 5 december ook de domeinen, de inventaris, de signalen en h
 
 Astra beoordeelde daarna ook Waarborgen zelf en de indeling in groepen en soorten domeinen: opnieuw "nog niet klaar", vijftien bevindingen. Alle zijn verwerkt. De belangrijkste: de lijst van alle handelingen bestaat nu; wat uit Geheugen komt blijft bij de bewaker van Geheugen, ook in een chat of notitie; een privacylabel kan niet verwisseld worden; iets wat je vergeten bent komt niet ongevraagd terug, ook niet uit een oude back-up; veiligheidssignalen hebben vaste tijden. Geheugen en Huis krijgen elk nog een eigen uitgewerkt ontwerp met een eigen beoordeling voordat eraan gebouwd wordt.
 
-## Jouw twee voorwaarden bij het akkoord
+## Twee voorwaarden bij het akkoord
 
 - **Vergeten is te herstellen.** "Vergeet dit" haalt iets meteen overal uit beeld, maar het wordt pas na een hersteltermijn echt gewist (standaard 30 dagen, zelf in te stellen van 0 tot 90). Binnen die termijn zet je het met je passkey terug. Daarna is een back-up de weg terug: bij terugzetten zie je welke vergeten dingen erin zitten en kies jij wat terugkomt. Vanzelf komt niets terug.
 - **Jij bepaalt wat je telefoon laat zien**, per domein en per kanaal: neutraal ("Huis: actie nodig"), welk ding ("Huis: voordeur, actie nodig") of volledig ("Huis: de voordeur is niet op slot"), en waar het kan apart voor het vergrendelscherm. Standaard is het neutraal voor Geheugen, Huis en andere persoonlijke dingen. Kies je opener, dan legt LED één keer uit wat dat betekent en vraagt bij persoonlijke domeinen je passkey. Veiligheidsalarmen zeggen altijd minstens dat het een alarm is.

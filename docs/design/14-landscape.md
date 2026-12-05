@@ -2,7 +2,7 @@
 
 [Back to the design index](README.md)
 
-Added on 5 December 2026 on the owner's question: does the idea of LED already exist, in whatever shape, what do those products offer, and what can LED learn from them?
+Added on 5 December 2026 on a question: does the idea of LED already exist, in whatever shape, what do those products offer, and what can LED learn from them?
 
 **How this was made, and how far to trust it.** A survey of public comparison articles and project pages on one evening, plus general knowledge of the better-known projects. No product was installed or tested. Many of the articles are written by vendors or by sites that earn from recommendations. Before LED adopts a format, connects to a product or depends on one, that product's own documentation and current state are checked first. Sources are listed at the end.
 
@@ -157,7 +157,7 @@ Not found together in one product in this survey. That is a statement about the 
 | L12 | Own routing in `led-egress`, or behind an existing gateway | Decide at phase 4 |
 | L13 | Location as a fact for every thing | Later |
 
-"Proposed" meant: recommended by this design, not yet confirmed by the owner. **After the second review the decisions per lesson are in [15](15-safeguards.md#11-lessons-from-the-landscape-after-review); that table replaces the status column above.** "Sign in with LED" (L11) is no longer part of this design.
+"Proposed" meant: recommended by this design, not yet confirmed. **After the second review the decisions per lesson are in [15](15-safeguards.md#11-lessons-from-the-landscape-after-review); that table replaces the status column above.** "Sign in with LED" (L11) is no longer part of this design.
 
 ## Sources
 

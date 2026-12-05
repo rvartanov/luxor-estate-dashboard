@@ -80,7 +80,7 @@ Until `led-memory` exists, a collection is an ordinary thing in the register wit
 - **Lineage.** Every derived fact, index entry, memory-bank entry, page excerpt and agent note records the items it came from.
 - **Each adapter declares** what it can delete: the original, its own index, nothing (an outside service).
 - **Before confirming**, the person sees the scope: the item, what was derived from it, where copies are, and what LED cannot remove.
-- **Forgetting has an undo window, because mistakes happen.** Decided by the owner on 5 December 2026: "sometimes you forget something by accident, that is why you make backups." Forgetting is two steps:
+- **Forgetting has an undo window, because mistakes happen.** Decided on 5 December 2026: "sometimes you forget something by accident, that is why you make backups." Forgetting is two steps:
   1. **Forgotten**: at once the item and everything derived from it disappear from every view, search, index, agent and provider, and the barrier below applies. The originals are sealed inside `led-memory` and kept for the **undo window**: 30 days by default, set by the space's owner between 0 and 90 days. Within the window the space's owner can bring it back with a passkey; it returns exactly as it was, with its derived items.
   2. **Removed**: when the window ends, the durable job below deletes for good. A person who wants it gone at once chooses "remove now", a separate confirmation.
 - **A durable job** carries out the deletion, retries, and ends per store in one of three outcomes: removed and checked; remains until a named date (a backup that expires); not removable here (a copy held by an outside service, with where to ask).
@@ -146,7 +146,7 @@ Search is in the header on every screen size; [06](06-interface.md) is corrected
 3. **An approval is interrupted** (the phone locks, the connection drops). On return the page shows one of: not carried out, carried out, needs checking. The operation's identifier makes this certain ([01](01-architecture.md)).
 4. **A double tap** on an action runs it once.
 5. **An alert arrives but LED cannot be reached.** The notification says as much as the person chose for it (below), always at least the domain, how bad and since when.
-6. **What the phone shows is the person's choice.** Decided by the owner on 5 December 2026: "what the phone says I want to be able to decide, so options are important." Each person sets, per domain and per channel, one of three levels:
+6. **What the phone shows is the person's choice.** Decided on 5 December 2026: "what the phone says I want to be able to decide, so options are important." Each person sets, per domain and per channel, one of three levels:
    - **Neutral**: domain, how bad, since when. "House: act now".
    - **Which thing**: adds the thing's name. "House: front door, act now".
    - **Full**: adds what is wrong. "House: the front door is unlocked".
