@@ -95,7 +95,7 @@ The estate also serves as the owner's start page: each service and app has an ic
 
 ## Reception: what needs you
 
-Reception joins three things that are separate today: the "needs the owner" list, incidents, and approval requests.
+Reception joins three things that are separate today: the "needs the owner" list, incidents, and approval requests. Since [13 Signals and notifications](13-signals.md) these are all kinds of **signal**, with one model for severity, routing and delivery; the rules below stand and are extended there.
 
 - **Needs you**: questions and decisions from agents and services. An item has a title, who asks, since when, severity, an optional link, and an answer: go, drop, or a comment. States: open, answered, picked up by the asker. Agents create items through the API or MCP and read the answer the same way.
 - **Approvals**: exact acts waiting for a person ([02](02-identity-access.md#approvals)).

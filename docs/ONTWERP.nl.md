@@ -32,6 +32,14 @@ LED is ingedeeld in domeinen. Een domein beantwoordt één vraag van de eigenaar
 
 Alles buiten een kleine kern is een **module** die aan of uit kan en in één domein thuishoort. Domeinen, tabs en volgorde zijn instellingen, geen code. De volledige uitwerking staat in [Domeinen en modules](design/11-domains.md).
 
+## Objecten, beheerders en signalen
+
+- **Elk ding heeft dezelfde pagina-opbouw**: wat het is, waar het staat, wie ervoor zorgt, de status, vaste gegevens, metingen met verloop, relaties, kennis (draaiboek, notities), signalen, toegang, acties en het logboek. De [inventaris](design/12-inventory.md) beschrijft per soort (computer, domeinnaam, certificaat, dienst, agent, model, project, geheim, document, podcast en nog ruim veertig andere) wat het toont en wat je eraan kunt veranderen.
+- **Eigenaar, beheerder, volger.** Elk estate, domein en ding kan een eigenaar (beslist), beheerders (houden het draaiend; een mens of een agent) en volgers hebben. Zonder eigen beheerder erft een ding die van het domein. Een belangrijk ding zonder beheerder is zelf een signaal.
+- **Signaal en melding zijn twee dingen.** Een signaal is alles wat aandacht vraagt en staat altijd in LED: een storing, een termijn, een vraag, een bevinding, een wijziging of een resultaat. Een melding is het bezorgen daarvan via een kanaal. Zo kun je meldingen stil, gebundeld of uit zetten zonder iets te missen.
+- **Wie krijgt het:** eerst de beheerder van het ding, dan de volgers, en bij ernstige signalen zonder reactie stap voor stap omhoog naar de domeinbeheerder en de eigenaar. Is de beheerder een agent, dan wordt het signaal een taak met een tijdslimiet.
+- **Hoe:** kanalen per persoon en per ernst, stille uren, een dagelijks overzicht, tijdelijk dempen, en één samenvattende melding als er veel tegelijk misgaat. Alles werkt op regels, zonder AI. De volledige uitwerking staat in [Signalen en meldingen](design/13-signals.md).
+
 **LED zonder AI.** Als AI uitvalt is LED de basis waar alles staat: alles is te vinden met zoeken en in hooguit drie stappen, alles wat een agent kan doen kun je ook met de hand, en kennis staat in LED en niet alleen in het geheugen van een model.
 
 ## De belangrijkste keuzes

@@ -67,7 +67,7 @@ At most five tabs each, as in VibeSynergy. Modules fill them; a domain with one 
 
 | Domain | Tabs |
 |---|---|
-| Reception | Now · Needs you · Incidents · Briefing · Views |
+| Reception | Now · Requests · Problems · Deadlines · Views |
 | Infrastructure | Overview · Hardware · Network and routes · Services · Backups |
 | AI | Agents · Tasks · Threads · Models · Usage |
 | Studio | Projects · Repositories · Releases · Design · Ideas |

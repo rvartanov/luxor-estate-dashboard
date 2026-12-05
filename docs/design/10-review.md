@@ -48,7 +48,7 @@ On scope: the reviewer advised proving one useful read-only installation before 
 
 ## Added after the review
 
-[11 Domains and modules](11-domains.md) was written after the review, on the owner's request for a domain division, full modularity and LED as the base without AI. It changes how the interface is organised, not the security design. It has not been reviewed independently.
+[11 Domains and modules](11-domains.md) was written after the review, on the owner's request for a domain division, full modularity and LED as the base without AI. It changes how the interface is organised, not the security design. [12 Inventory of objects](12-inventory.md) and [13 Signals and notifications](13-signals.md) were added the same evening. None of the three has been reviewed independently.
 
 ## Not yet reviewed
 

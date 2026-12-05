@@ -69,6 +69,7 @@ Scopes are `module:action[:object]`. The object narrows the reach.
 | `estate:read` | Resources, observations, incidents, time series |
 | `estate:observe:<source>` | Push observations for one named source, for the resources that source is registered for |
 | `reception:read`, `reception:ask` | Read own items; ask the owner a question or request an approval |
+| `signals:raise:<source>`, `signals:work` | Raise signals for one registered source; acknowledge and annotate signals addressed to the holder ([13](13-signals.md)) |
 | `hub:read`, `hub:post`, `hub:task:create`, `hub:task:work` | Threads the agent belongs to; posting; creating tasks; claiming and reporting on tasks assigned to it |
 | `routes:read`, `routes:preview` | Read routes; build a preview. Applying is a person's act |
 | `actions:run:<action>` | Request one named action of class low or medium within policy. There is no wildcard, and high-class actions cannot be requested with any token |
@@ -108,6 +109,8 @@ The whole rule set is one table. The checks in the code and the permission tests
 | Draft (a needs-you item, a task not yet sent, a route preview, a proposal) | Yes | Yes, by scope | Yes, by scope | From mode "Propose" |
 | Low | Yes | By scope; else approval | By scope, if the owner granted that action to that agent; else approval | Only in mode "Autonomous", only actions on its list; else it becomes a proposal |
 | Medium | Yes | Approval in a browser | Approval in a browser | Proposal, then approval in a browser |
+| Raise a signal | Yes | By scope | By scope, only about things its source is registered for, severity capped | By scope, capped |
+| Acknowledge or annotate a signal | Yes | By scope | Only signals addressed to it | Never (it may add a note) |
 | High | Yes, with passkey confirmation | Never | Never | Never |
 | People, roles, policy, passkeys, Concierge mode, approvals themselves | Owner only, with passkey confirmation | Never | Never | Never |
 
