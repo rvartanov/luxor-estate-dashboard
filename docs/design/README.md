@@ -31,6 +31,7 @@ LED is the house where an owner finds, checks and controls everything they run: 
 9. **One language of design.** One shell, one status vocabulary, one set of tokens and components, in English and Dutch.
 10. **Modular.** A small core; everything else is a module in a domain that can be switched on, off, changed or added without touching the rest.
 11. **A generic product.** The owner's own estate is one private profile. The repository holds only synthetic data.
+12. **Build once.** Asked by the owner on 5 December 2026: avoid double work. "First this, later that" is chosen only when the first step is kept, not thrown away. Where the later step is certain, it is designed now and built once. Where it is uncertain, it is not prepared for at all.
 
 ## The documents
 
@@ -68,7 +69,7 @@ Starting points for I1, not conclusions:
 
 ## Decisions that need the owner
 
-These are the choices this design cannot make alone. Each has a recommendation; the design assumes the recommendation until told otherwise.
+**All decided by the owner on 5 December 2026**: he agreed with every recommendation below, with principle 12 (build once) as a condition on how they are carried out, and with D10 changed to a director session. The LED Director checks the roadmap against principle 12 before phase 1 starts.
 
 | # | Decision | Recommendation |
 |---|---|---|
@@ -81,4 +82,4 @@ These are the choices this design cannot make alone. Each has a recommendation; 
 | D7 | License of Laddy and Secrets Service code (neither has a license file) | **Decided by the owner, 5 December 2026:** MIT for everything. License files are proposed in each repository; their code is imported only after those are merged |
 | D8 | The standalone tools after the merge | **Decided by the owner, 5 December 2026:** their repositories can be removed once their code is merged and LED runs on its own with their functions ([07](07-migration-roadmap.md#bringing-the-four-repositories-together)) |
 | D9 | How far the Concierge may act on its own | Start in mode "Propose"; add single low-risk actions to its autonomous list after it has earned it ([04](04-concierge.md#modes)) |
-| D10 | Which session builds LED | A dedicated LED build session with its own notes, reviewed by an agent that did not build it |
+| D10 | Which session builds LED | **Decided:** an LED Director session, set up like the Directors of the owner's other projects: it leads, decides and reports; building is done by agents it starts; an agent that did not build reviews |
