@@ -1,35 +1,29 @@
-# Luxor: Estate Dashboard (LED)
-
-<img src="assets/hotel-luxor.png" width="240" alt="Hotel Luxor in green pixel art, with an orange sign, a robot concierge, a rooftop dish and a check-in terminal">
-
-**A self-hosted dashboard for running an AI estate.** A MegaVibe project.
-
-LED brings AI services, agents, models, applications and the hardware they rely on into one place. Start with one machine or connect a whole estate, across local and hosted services. Lead with what needs attention, then show what is running, what depends on it and where to manage it.
+# Luxor Estate Dashboard (LED)
 
 [Lees in het Nederlands](README.nl.md)
 
-## Product status
+<img src="assets/hotel-luxor.png" width="104" alt="Hotel Luxor in green pixel art">
 
-Design repository. No installable release or production deployment yet. First planned prerelease: `v0.0.1-alpha.1`, once the standalone read-only MVP is installable and tested. This repository does not contain any real estate inventory or configuration.
+A standalone, self-hosted dashboard for an AI estate. This unreleased demo opens on **Reception**, with a failed job, a degraded application and gaps in monitoring above the inventory. It runs entirely from synthetic files.
 
-## What LED covers
+## Install and start
 
-| Area | What it shows |
-|---|---|
-| Overview | Incidents, stale observations, blocked jobs and approvals that need attention |
-| AI | Providers, local model runtimes, agents, jobs, availability, and usage where reported |
-| Services & apps | Health, version, endpoints and dependencies; authenticated links to the product that owns each action |
-| Hardware & network | Hosts, accelerators, capacity, storage and network state |
-| Access & audit | Integration permissions, recent management actions and secret status without values |
+Use a machine with Python 3.10 or later (standard library) and a browser. Copy this directory to a local folder you own, keeping `src/`, `assets/` and `examples/` together. From the copied directory run
 
-## Separate tools or one bundle
+```sh
+python3 -B src/serve.py
+```
 
-Bring existing services and plug them in with read-only adapters. Alternatively install a bundle where LED, Secrets Service, Laddy and Simple A2A Hub are provisioned together. The same adapters and security boundaries work in both modes. Extensions are opt-in, not arbitrary scripts.
+Open [Reception on this machine](http://127.0.0.1:8765/). English is the default. Choose **Nederlands** in the header or visit `/nl`. Only the IPv4 loopback interface is used. If the port is occupied, run `python3 -B src/serve.py --port 0` and open the printed address. Stop with Ctrl+C. Installation needs no package download, build, account or elevated privileges.
 
-- [Architecture and integration boundaries](docs/ARCHITECTURE.md) · [NL](docs/ARCHITECTURE.nl.md)
-- [Roadmap and acceptance checks](ROADMAP.md)
-- [Security and reporting](SECURITY.md)
-- [Synthetic example observation](examples/observation.json)
-- [MIT license](LICENSE)
+## Read the snapshot
 
-The first standalone install will document prerequisites, configuration, backups and restoration. Do not copy private URLs, credentials, usage exports, model logs or device details into issues or pull requests.
+The observation clock is fixed at **1 January 2026, 10:02 UTC**. A healthy model runtime and a failed indexing job both have fresh readings. The compute host’s last healthy reading has expired. The lab switch is registered with no reading. Unobserved usage, cost and audit activity are unknown. Jump from an attention item to its inventory entry for the observation time, freshness window and dependencies.
+
+The access and audit section gives the planned read-only scope for Secrets Service, Laddy and Simple A2A Hub. All three are disconnected. The viewer has no provider, discovery, credentials, telemetry or management controls. It keeps no database or mutable operator state. To restore the demo, restore the same source directory with its bundled fixtures.
+
+## Verification and release status
+
+Run `python3 -B -m unittest discover -s tests -v` from the directory above. See [handoff and browser checks](HANDOFF.md) for what has been verified. This is development source. The first alpha still requires independent clean installation, a verified real read-only source and desktop/mobile verification in both languages.
+
+[Observation contract and architecture](docs/ARCHITECTURE.md) · [Example](examples/observation.json) · [Roadmap](ROADMAP.md) · [Security](SECURITY.md) · [MIT license](LICENSE)

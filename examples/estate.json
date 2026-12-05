@@ -1,0 +1,91 @@
+{
+  "estate_id": "demo-estate",
+  "as_of": "2026-01-01T10:02:00Z",
+  "resources": [
+    {
+      "id": "demo-local-model",
+      "type": "model_runtime",
+      "name": {
+        "en": "Local model runtime",
+        "nl": "Lokale modelruntime"
+      }
+    },
+    {
+      "id": "demo-index",
+      "type": "job",
+      "name": {
+        "en": "Indexing job",
+        "nl": "Indexeringstaak"
+      }
+    },
+    {
+      "id": "demo-catalog",
+      "type": "application",
+      "name": {
+        "en": "Document catalogue",
+        "nl": "Documentcatalogus"
+      }
+    },
+    {
+      "id": "demo-host",
+      "type": "host",
+      "name": {
+        "en": "Compute host",
+        "nl": "Rekenserver"
+      }
+    },
+    {
+      "id": "demo-switch",
+      "type": "network",
+      "name": {
+        "en": "Lab switch",
+        "nl": "Labswitch"
+      }
+    }
+  ],
+  "observations": [
+    {
+      "schema_version": 1,
+      "estate_id": "demo-estate",
+      "resource_id": "demo-index",
+      "resource_type": "job",
+      "source": "synthetic-adapter",
+      "observed_at": "2026-01-01T10:01:40Z",
+      "fresh_for_seconds": 300,
+      "status": "failed",
+      "summary": "The last indexing run failed to finish.",
+      "depends_on": [
+        "demo-local-model"
+      ],
+      "summary_nl": "De laatste indexering is mislukt."
+    },
+    {
+      "schema_version": 1,
+      "estate_id": "demo-estate",
+      "resource_id": "demo-catalog",
+      "resource_type": "application",
+      "source": "synthetic-adapter",
+      "observed_at": "2026-01-01T10:01:10Z",
+      "fresh_for_seconds": 300,
+      "status": "degraded",
+      "summary": "Search is available with a partial index.",
+      "depends_on": [
+        "demo-index"
+      ],
+      "summary_nl": "Zoeken is beschikbaar met een gedeeltelijke index."
+    },
+    {
+      "schema_version": 1,
+      "estate_id": "demo-estate",
+      "resource_id": "demo-host",
+      "resource_type": "host",
+      "source": "synthetic-adapter",
+      "observed_at": "2026-01-01T09:40:00Z",
+      "fresh_for_seconds": 300,
+      "status": "healthy",
+      "summary": "The host answered its last check.",
+      "depends_on": [],
+      "summary_nl": "De server reageerde op de laatste controle."
+    }
+  ]
+}
