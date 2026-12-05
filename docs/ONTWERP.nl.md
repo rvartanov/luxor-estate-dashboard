@@ -95,6 +95,8 @@ Een fase is klaar als de toets slaagt, niet als de code er staat.
 - Navigatie en onderdelen worden in de huisstijl gebouwd en van daaruit overgenomen, niet eerst in LED.
 - De lijst van alle handelingen ([Handelingen](design/16-action-catalogue.md)) is één bestand waar straks ook de controles en tests uit komen.
 
+**Het huidige dashboard blijft live** tot LED alles kan wat het nu doet. Dat wordt bewezen met een vergelijkingslijst met bewijs per onderdeel (zoeken in diensten, tegels, status ook bij verouderde of uitgevallen bronnen, de lijst van wat jou nodig heeft, behoud van gegevens, telefoon en desktop, privacy en terugdraaien). Dat is een harde eis voor fase 2.
+
 Bewust eenmalig: de opdrachten waarmee een draaiende kluis en draaiende routes worden overgenomen en teruggezet. Die beschermen echte gegevens.
 
 ## Wat jij moet beslissen
