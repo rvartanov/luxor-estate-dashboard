@@ -24,7 +24,7 @@ Design repository. No installable release or production deployment yet. First pl
 
 ## One product, one front door
 
-Since 5 December 2026 LED is the single product: Laddy the Caddy (routes), Secrets Service (vault) and Simple A2A Hub (agents working together) continue as modules inside LED, organised in domains (Infrastructure, AI, Studio, Security and privacy, Knowledge and records, Memory, House, Personal), with one sign-in, one API with tokens, one MCP server, and a Concierge: an AI that watches the estate and helps steer it. Their own repositories remain until LED has taken over their functions.
+Since 5 December 2026 LED is the single product: Laddy the Caddy (routes), Secrets Service (vault) and Simple A2A Hub (agents working together) continue as modules inside LED, organised in domains (Infrastructure, AI, Studio, Security and privacy, Knowledge and records, Memory, House, Lounge), with one sign-in, one API with tokens, one MCP server, and a Concierge: an AI that watches the estate and helps steer it. Their own repositories remain until LED has taken over their functions.
 
 - **[The complete design](docs/design/README.md)** · [Nederlandse samenvatting](docs/ONTWERP.nl.md)
 - [Roadmap and gates](ROADMAP.md)

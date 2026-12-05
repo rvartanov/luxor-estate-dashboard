@@ -37,11 +37,11 @@ A domain answers one question the owner asks. A thing has exactly one home domai
 | **Knowledge and records / Kennis en logboek** | How does this work, why did we decide that, and what happened? | The handbook and documentation, runbooks, decisions, notes, the logbook (one record of who did what, including the audit trail), logs of services |
 | **Memory / Geheugen** | What is known about me and my life, and where is it? | The personal database of the owner or owners: profiles, facts, people and places, a timeline, topic pages (a personal wiki), and the collections they come from (mail, photos, documents, messages, exports). Read from the personal archive the owner already keeps |
 | **House / Huis** | What is my house doing, and is it safe, comfortable and frugal? | Home automation: rooms, devices and sensors, automations and scenes, energy. Read from the home-automation system the owner already runs; LED does not replace it |
-| **Personal / Persoonlijk** | What is for me? | News, podcasts, reading list, and whatever personal module comes next |
+| **Lounge / Lounge** | What do I read, watch and listen to? | News, podcasts, reading list, and whatever leisure module comes next |
 
 Nine names, eight domains plus Reception. House was added on 5 December 2026 when the owner asked whether home automation is a domain. It is: it answers a question none of the others answer, it has its own kinds of things (a room, a scene), its own stewards and its own risks (a door lock is not a web service).
 
-Memory was added the same day, when the owner asked for a domain for the personal database: everything about the owner or owners, "a kind of mega memory and wiki". It differs from its neighbours by its question. **Knowledge and records** is about the estate: how things work and what happened to them. **Personal** is what the owner reads and listens to. **Memory** is about the people themselves.
+Memory was added the same day, when the owner asked for a domain for the personal database: everything about the owner or owners, "a kind of mega memory and wiki". It differs from its neighbours by its question. **Knowledge and records** is about the estate: how things work and what happened to them. **Lounge** is what the owner reads and listens to. It was called Personal until the owner renamed it on 5 December 2026, because Memory is personal too; "personal" now only names a data class. **Memory** is about the people themselves.
 
 **A naming rule.** The domain is called **House**, never "Home", because "home domain" already means the one domain a thing lives in. In Dutch there is no clash: Huis and thuisdomein. The list can grow (a domain is a small description file, not code), but slowly: a new domain is justified only when things keep arriving that answer none of the existing questions. More detail belongs in modules and labels, not in more domains.
 
@@ -74,7 +74,7 @@ The division was checked against the awkward cases. Each has one home and links 
 | What an agent remembers about how the owner likes to work | Memory | Visible and editable by the owner, not hidden in the agent |
 | What the Concierge learned about the estate | Knowledge and records | It is about the estate, not about a person |
 | A contact (another person) | Memory | Other people's data: never leaves the estate, never shown to another owner by default |
-| A podcast, a news feed | Personal | Never sent to a model provider unless the owner allows that for the module |
+| A podcast, a news feed | Lounge | Never sent to a model provider unless the owner allows that for the module |
 | A decision ("we use SQLite") | Knowledge and records | Linked from the project in Studio |
 
 Rule behind the table: **home is where the thing is managed; everywhere else it is a link to the same page.** There is still one page per thing.
@@ -93,9 +93,9 @@ At most five tabs each, as in VibeSynergy. Modules fill them; a domain with one 
 | Knowledge and records | Handbook · Runbooks · Decisions · Logbook · Logs |
 | Memory | Overview · People · Topics · Timeline · Sources |
 | House | Overview · Rooms · Devices · Automations · Energy |
-| Personal | One tab per personal module (News · Podcasts · Reading list · …) |
+| Lounge | One tab per module (News · Podcasts · Reading list · …) |
 
-Dutch short names for the bar: Receptie, Infra, AI, Studio, Beveiliging, Kennis, Geheugen, Huis, Persoonlijk.
+Dutch short names for the bar: Receptie, Infra, AI, Studio, Beveiliging, Kennis, Geheugen, Huis, Lounge.
 
 ### Navigation with more than five destinations
 
@@ -154,7 +154,7 @@ Rules that keep it modular in practice, each enforced by a test:
 | Logs | Knowledge and records | display, with collectors and redaction | The current dashboard |
 | Memory (profiles, facts, topics, timeline, sources) | Memory | its own worker, `led-memory`, reading from the personal archive. Writing facts and forgetting come later as typed actions | An existing personal archive, later |
 | House (rooms, devices, automations, energy) | House | display first, reading from the home-automation system through an adapter. Controls come later as typed actions | new, later |
-| News, Podcasts, Reading list | Personal | display | later |
+| News, Podcasts, Reading list | Lounge | display | later |
 
 ## LED without AI
 
@@ -170,7 +170,7 @@ The owner's rule: when AI is unavailable, LED is the base where everything stand
 ## What this changes elsewhere in the design
 
 - [06 Interface](06-interface.md): the shell shows domains instead of five fixed homes. Everything else on that page stands.
-- [07 Roadmap](07-migration-roadmap.md): phase 1 delivers the core, the module contract, the domain shell and the Infrastructure display modules. Knowledge and records (handbook viewer, logbook) joins phase 2, because "the base without AI" needs it early. Studio and Personal modules are display modules and can be added at any time after phase 1 without waiting for the powered ones.
+- [07 Roadmap](07-migration-roadmap.md): phase 1 delivers the core, the module contract, the domain shell and the Infrastructure display modules. Knowledge and records (handbook viewer, logbook) joins phase 2, because "the base without AI" needs it early. Studio and Lounge modules are display modules and can be added at any time after phase 1 without waiting for the powered ones.
 - [02 Identity](02-identity-access.md): scopes keep their names; a module's data class is an extra input to the policy table.
 
 ## The Memory domain in short

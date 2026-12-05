@@ -8,11 +8,11 @@ LED uses the MegaVibe design system and follows the interface decisions made in 
 
 One shell for the whole product. The separate shells of Laddy and Secrets Service go.
 
-- **Domains, not fixed homes.** LED is organised in domains: Reception in front, then Infrastructure, AI, Studio, Security and privacy, Knowledge and records, Memory, House, and Personal. The division, the words and the tabs per domain are in [11 Domains and modules](11-domains.md). On a wide screen the domains are the top bar. On a phone the bottom bar holds Reception, three pinned domains and "All", with icon and name, as in VibeSynergy. No hamburger for the main destinations.
+- **Domains, not fixed homes.** LED is organised in domains: Reception in front, then Infrastructure, AI, Studio, Security and privacy, Knowledge and records, Memory, House, and Lounge. The division, the words and the tabs per domain are in [11 Domains and modules](11-domains.md). On a wide screen the domains are the top bar. On a phone the bottom bar holds Reception, three pinned domains and "All", with icon and name, as in VibeSynergy. No hamburger for the main destinations.
 - Each domain has at most five tabs in one row.
 
 - **Header**: the LED mark, search, the bell ("Waiting for you", with a count), the Concierge button, and More. On a phone the header is one row with the mark, search (as an icon that opens the search field), the bell, the Concierge button and More.
-- **Fit is tested, not assumed.** Domain names in the bar are one short word in both languages (Receptie, Infra, AI, Studio, Beveiliging, Kennis, Persoonlijk). Tab labels are at most 14 characters in either language. The tab row is checked at 320 pixels wide in Dutch and English in the browser tests; if a row cannot fit, it scrolls sideways with the active tab in view and a visible cue that there is more, and never wraps to two rows.
+- **Fit is tested, not assumed.** Domain names in the bar are one short word in both languages (Receptie, Infra, AI, Studio, Beveiliging, Kennis, Geheugen, Huis, Lounge). Tab labels are at most 14 characters in either language. The tab row is checked at 320 pixels wide in Dutch and English in the browser tests; if a row cannot fit, it scrolls sideways with the active tab in view and a visible cue that there is more, and never wraps to two rows.
 - **One thing, one page.** Every resource, incident, agent, task, route, domain, certificate and secret entry has exactly one page with one address. Domains and tabs are views that link to those pages; they never hold a second copy with different details. A route's page links to its service and certificate; the Estate network tab lists routes and links to the same pages. There is **one Activity** (in Reception) with filters; "History" on a route or "Activity" on a vault folder is a link to that view with the filter set.
 - **More**: Access (people, passkeys, tokens, the weekly review), Audit, Settings (Appearance, Language, Notifications, Concierge, Adapters, Backup and restore, About).
 - Tabs are page links with `aria-current`, not a tab widget. Addresses are stable and can be shared and bookmarked. A domain opens on the tab used last, as in VibeSynergy; a link to a specific address always wins over the remembered tab, and Reception always opens on Now.
@@ -74,7 +74,7 @@ The family story writes itself: **Luxor is a hotel, and the staff run it.**
 | (new) the archivist | Keeps the books | Knowledge and records |
 | (new) the archivist at a card index | Keeps what is known | Memory |
 | (new) the housekeeper with a ring of keys | Keeps the rooms | House |
-| (new) the guest in the lounge | Reads the paper | Personal |
+| (new) the guest in the lounge | Reads the paper | Lounge |
 
 Rules, to be added to the design system as "Phosphor pixel":
 

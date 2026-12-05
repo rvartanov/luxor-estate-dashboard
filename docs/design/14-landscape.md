@@ -28,7 +28,7 @@ Homepage, Homarr, Dashy, Glance, Heimdall.
 | Live widgets: a small status read from each app's own API, for a hundred or more apps | A wide, simple adapter catalogue is what makes such a page feel alive. Adapters must be cheap to write | Every reading is an observation with source and time; unknown is never shown as fine |
 | Discovery from container labels | A service can announce itself: name, icon, address, health path | Discovered things arrive as "new, not yet confirmed" (a change signal) |
 | Configuration as one text file, or fully in the browser | Both groups of users exist | Settings in the interface, and `led export` writes them as text |
-| Feeds and status on one page (Glance) | Confirms that Personal and Infrastructure can share a front page | Personal data keeps its own data class |
+| Feeds and status on one page (Glance) | Confirms that Lounge and Infrastructure can share a front page | Personal data keeps its own data class |
 
 They have no identity for agents, no actions, no model of what things are, and no signals that reach a person.
 

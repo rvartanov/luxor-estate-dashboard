@@ -161,9 +161,9 @@ Memory carries the data class **intimate**. See [11](11-domains.md#the-memory-do
 | **Scene** | Which devices and states it sets | Action, later: activate (the highest class of anything it sets) |
 | **Energy meter, solar, battery, charger** | Use and return now, today and this month, cost where a price is known, peak, state of charge | Price and tariff kept by hand; thresholds |
 
-House carries the data class **personal**, like the Personal domain. The home-automation system stays the place where devices are paired and automations are written.
+House carries the data class **personal**, like the Lounge domain. The home-automation system stays the place where devices are paired and automations are written.
 
-### Personal
+### Lounge
 
 | Kind | Shows | Can be changed / actions |
 |---|---|---|
@@ -171,7 +171,7 @@ House carries the data class **personal**, like the Personal domain. The home-au
 | **Item** (article, episode) | Title, date, summary or show notes, read or played, saved | Mark read; save; add to the reading list |
 | **Reading list entry** | Title, source, added when, note | Note; done; remove |
 
-Personal modules carry the data class **personal**: nothing in them goes to a model provider unless the owner allows that for the module.
+Lounge modules carry the data class **personal**: nothing in them goes to a model provider unless the owner allows that for the module.
 
 ### Across domains
 

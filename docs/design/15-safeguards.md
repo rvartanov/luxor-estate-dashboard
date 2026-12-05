@@ -108,7 +108,7 @@ When one real-world thing serves two purposes, it is **two things with a link**,
 | A household project (a renovation) | A project in Studio, with a label. Its private papers are records in Memory |
 | "Remind me" | A request in Reception, about whatever thing it concerns. Not a thing of its own |
 | A subscription or contract that is not for AI or hosting (insurance, energy, streaming) | A record in Memory with an end date. Hosting and software subscriptions: Infrastructure. Model subscriptions: AI |
-| A note made while reading an article | Stays in Personal. Saving it to Memory is an explicit act that makes a new record |
+| A note made while reading an article | Stays in Lounge. Saving it to Memory is an explicit act that makes a new record |
 | A scheduled job that calls a model | AI. Every other scheduled job: Infrastructure |
 | Where something is (L13) | An optional fact on any thing. A home address or a room with a person in it is personal data. Location never decides the domain or who may act |
 
