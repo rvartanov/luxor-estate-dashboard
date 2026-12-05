@@ -72,10 +72,34 @@ Documents 11 to 14 and the new threat-model section were reviewed by Codex (Astr
 | 14 | The survey could not carry architectural expansion or uniqueness claims | Adopted: L10 deferred, L11 removed from this design, L12 conditional, the claim softened |
 | 15 | Memory and House changed security scope without gates; phases were spread over pages | Adopted: separate gates, one place in the roadmap, irreversible actions supported |
 
-Document 15 itself has not been reviewed.
+## Third review, 5 December 2026
+
+Document 15, and in document 11 the two groups, the two sorts of domain and the name Lounge, were reviewed by Codex (Astra, read-only): the one review the owner allowed after a large round of changes. Verdict: "Not ready." Fifteen findings, ten high. All were adopted, two in a narrower form than advised.
+
+| # | Finding | Decision |
+|---|---|---|
+| 1 | The action catalogue is a phase 0 deliverable and did not exist | Adopted: written as [policy/actions.yaml](policy/actions.yaml) with [16](16-action-catalogue.md), and made part of the phase 0 gate. One file, later the source of the generated checks, so it is not written twice |
+| 2 | Memory content copied into chats, notes and signals lay in the gateway's database | Adopted: such content is stored by `led-memory`; the gateway keeps a reference ([15 §3](15-safeguards.md#3-memory-has-its-own-guard)) |
+| 3 | A label next to loose text can be swapped | Adopted: content travels by reference and `led-egress` fetches it from the producing worker and keeps the class of each conversation ([15 §4](15-safeguards.md#4-data-classes-travel-with-the-data)) |
+| 4 | Opening a space, agent grants and shared spaces had no determinate rules | Adopted: a matrix enforced by the worker ([15 §1](15-safeguards.md#1-three-things-that-were-mixed-up)) |
+| 5 | "Unknown is medium" for pipelines; approval bound to one revision only | Adopted: an undeclared pipeline is not run from LED; approval is bound to the whole expanded set of effects and compared again when it runs |
+| 6 | The list of forgotten items could be rolled back by a restore, and matched on identifiers only | Adopted: an append-only ledger with content digests, copied outside, merged on restore, with a barrier during deletion. The remaining limit is stated ([15 §5](15-safeguards.md#5-forgetting-is-a-protocol)) |
+| 7 | A notification cannot both say everything and hide detail on a locked phone | Adopted: disclosure per channel; the promise of a self-contained alert is narrowed to public and private things ([15 §10](15-safeguards.md#10-daily-use-on-a-phone-flows-that-must-pass)) |
+| 8 | Read budgets had no numbers and could be multiplied by sessions and tokens | Adopted in part: counted per reader and per space, with default numbers and a bounded promise. The final numbers are set with measurements at the Memory gate, since no archive has been measured yet |
+| 9 | Safety signals: no answer to a lost first event, no timings, no rule for who may close | Adopted: state is also read every minute; default timers; only a signed-in person closes; pass lines with maximum delays ([15 §7](15-safeguards.md#7-safety-signals)) |
+| 10 | A privacy rule hung on the groups, which are not in the model | Adopted: groups are headings only; defaults belong to the domain and stricter fields win |
+| 11 | "Every kind lives in a thing domain" contradicted the kinds owned by view domains | Adopted: the wording in [11](11-domains.md#two-sorts-of-domain) is corrected; the inventory is the one list of kinds and homes |
+| 12 | "One identity per real thing" against "two things"; a runbook quoting a record | Adopted in part: one identity per registered thing; a runbook links and does not quote, so no mechanism for protected quotations is needed |
+| 13 | Switching a module off contradicted the "needs checking" outcome and left forgetting without an executor | Adopted ([15 §8](15-safeguards.md#8-modules-stated-more-exactly)) |
+| 14 | Lounge and House were still listed as display modules | Adopted: House has a worker from its first page. Lounge stays a display module: its feeds are public and what a person read is kept in the core as personal data. The rule in 15 §8 is narrowed to intimate data and household data |
+| 15 | Several promises had no gate and no pass line | Adopted: [15 §13](15-safeguards.md#13-where-each-promise-is-proven), the supported phones, and what is shown of a collection before `led-memory` |
+
+The changes made for this third review have not been reviewed again. Three reviews in one day each ended in "not ready", each time on parts further from the first build. The decision taken: what phase 1 builds (the core, the register, sign-in, the policy file) rests on the pages reviewed twice; Memory and House each get their own detailed design and their own independent review before their first gate.
+
+The roadmap was checked against principle 12 the same day ([07](07-migration-roadmap.md#checked-against-build-once)), and the `led` palette was seen on real screens ([06](06-interface.md#seen-on-screens)).
 
 ## Not yet reviewed
 
-- The revised version itself has not had a second independent pass.
-- The palette values and artwork direction have not been seen on real screens.
+- The changes made after the third review, and the action catalogue, have had no independent pass.
+- The artwork direction has not been seen on real screens. The palette has, on one sample page only.
 - Statements about what model providers and MCP clients support are deliberately general. Each is to be verified against official documentation and on the real account at the moment it is built.

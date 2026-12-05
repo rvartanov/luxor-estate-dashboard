@@ -85,6 +85,18 @@ LED als geheel hebben we niet gevonden: wel zeven families die elk een deel doen
 
 Een fase is klaar als de toets slaagt, niet als de code er staat.
 
+**Bouw één keer.** De volgorde is op 5 december getoetst aan jouw regel "voorkom dubbel werk". Wat blijft: eerst alleen lezen, de vaste briefing, tokens vóór OAuth. Wat is veranderd omdat de eerste stap anders weggegooid zou worden:
+
+- Geen voorbereiding op een andere database: SQLite, en verder niets.
+- Geen importeur voor het oude dashboard. Er komt één vaste beschrijving van een estate; het demo-estate en jouw eigen estate gebruiken dezelfde vorm.
+- Controles, storingen en signalen worden in fase 1 in één keer compleet gebouwd; fase 2 voegt alleen bronnen en bezorging toe.
+- Het register krijgt meteen alle velden die latere domeinen nodig hebben.
+- Huis komt niet eerst als eenvoudige weergave en later opnieuw, maar één keer, met een eigen afgeschermd onderdeel.
+- Navigatie en onderdelen worden in de huisstijl gebouwd en van daaruit overgenomen, niet eerst in LED.
+- De lijst van alle handelingen ([Handelingen](design/16-action-catalogue.md)) is één bestand waar straks ook de controles en tests uit komen.
+
+Bewust eenmalig: de opdrachten waarmee een draaiende kluis en draaiende routes worden overgenomen en teruggezet. Die beschermen echte gegevens.
+
 ## Wat jij moet beslissen
 
 Zie de tabel met tien beslissingen in het [ontwerpoverzicht](design/README.md#decisions-that-need-the-owner). Bij elke staat een advies; het ontwerp gaat van dat advies uit tot je anders beslist.
@@ -101,6 +113,10 @@ Astra beoordeelde op 5 december ook de domeinen, de inventaris, de signalen en h
 - **Een signaal geeft geen opdracht.** Een agent handelt alleen zelf volgens een regel die jij hebt goedgekeurd.
 - **Rook, water, gas en alarm** gaan altijd voor en blijven doormelden tot het veilig is.
 - **Huis en Geheugen komen elk achter eigen toetsen**, los van de fasen 1 tot 8.
+
+## Derde beoordeling
+
+Astra beoordeelde daarna ook Waarborgen zelf en de indeling in groepen en soorten domeinen: opnieuw "nog niet klaar", vijftien bevindingen. Alle zijn verwerkt. De belangrijkste: de lijst van alle handelingen bestaat nu; wat uit Geheugen komt blijft bij de bewaker van Geheugen, ook in een chat of notitie; een privacylabel kan niet verwisseld worden; "vergeten" overleeft ook het terugzetten van een oude back-up; een melding op een vergrendelde telefoon zegt bij Huis en Geheugen alleen dat er iets is; veiligheidssignalen hebben vaste tijden. Geheugen en Huis krijgen elk nog een eigen uitgewerkt ontwerp met een eigen beoordeling voordat eraan gebouwd wordt.
 
 ## Onafhankelijke beoordeling
 

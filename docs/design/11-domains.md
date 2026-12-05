@@ -60,20 +60,22 @@ Decided by the owner on 5 December 2026, to keep eight domains easy to oversee. 
 | | House | where I live |
 | | Lounge | what I read and listen to |
 
-The groups are headings in the "All" list and dividers in the wide bar. They are not a level in the model: a thing belongs to a domain, never to a group. One rule hangs on them: everything under Private is closed to model providers outside the estate unless the owner opens it ([15](15-safeguards.md#4-data-classes-travel-with-the-data)).
+The groups are headings in the "All" list and dividers in the wide bar. They are not a level in the model and no rule hangs on them: a thing belongs to a domain, never to a group. What the three Private domains share is that each declares itself closed to model providers outside the estate unless the owner opens it. That default belongs to the domain and travels with the thing, also when it is shown through a view ([15](15-safeguards.md#4-data-classes-travel-with-the-data)).
 
 ### Two sorts of domain
 
 This is what keeps domains from overlapping.
 
-- A **thing domain / dingdomein** is where things live: Infrastructure, AI, Studio, Memory, House, Lounge. Every kind of thing has its home in exactly one of them.
+Every kind of thing has exactly one home domain. The list of kinds with their home is [12 Inventory](12-inventory.md); that list decides.
+
+- A **thing domain / dingdomein** is where most things live: Infrastructure, AI, Studio, Memory, House, Lounge.
 - A **view domain / kijkdomein** looks across all things with one question. There are two:
   - **Security and privacy** asks of every thing: who can reach it, what is exposed, what expires?
   - **Knowledge and records** asks of every thing: what is written about it, and what happened to it?
 
 A view domain shows things that live elsewhere, as lists that link to the thing's own page. A certificate lives in Infrastructure and is managed there; Security and privacy shows the same certificate under "expires soon". It is not a copy and not a second place: it is a second way of looking.
 
-A view domain owns only the few kinds that belong nowhere else:
+A view domain is also the home of a short, fixed list of kinds that belong nowhere else. For those kinds it works like a thing domain: they are managed there.
 
 | View domain | Owns | Shows from everywhere |
 |---|---|---|
@@ -83,7 +85,7 @@ A view domain owns only the few kinds that belong nowhere else:
 What this gives:
 
 - **A new kind needs one choice**: in which thing domain does it live? Both views then work for it without extra design.
-- The question "is this Security or Infrastructure?" disappears. If it can be managed, it lives in a thing domain; Security looks at it.
+- The question "is this Security or Infrastructure?" disappears. Unless its kind is in the short list above, a thing lives in a thing domain and Security looks at it.
 - A view never shows more than the person may read in the thing's own domain. A view domain gives no access of its own.
 - A new view domain (for example "Costs") can be added later the same way, without moving a single thing.
 
@@ -173,7 +175,7 @@ Rules that keep it modular in practice, each enforced by a test:
 - A module talks to another only through the core's service layer. No reaching into another module's storage or code.
 - Switching a module off removes its pages and tools, stops its workers and jobs, revokes its credentials, and keeps its data. Switching it on again brings pages and tools back; credentials are issued anew.
 - A module cannot widen the policy table, register a high-class action without the core's review flag, or add a way around sign-in.
-- Two tiers, for modules that read only public or private data. A module that reads personal or intimate data needs a boundary of its own ([15](15-safeguards.md#8-modules-stated-more-exactly)). **Display modules** (News, Podcasts, a handbook viewer, a project list) run inside the web application with no extra rights: cheap to write, safe to add. **Powered modules** (Vault, Routes, anything that changes the system) need a worker and go through the full design gate.
+- Two tiers. A module that reads intimate data or personal data about the household needs a boundary of its own and is never a display module ([15](15-safeguards.md#8-modules-stated-more-exactly)). **Display modules** (News, Podcasts, a handbook viewer, a project list) run inside the web application with no extra rights: cheap to write, safe to add. **Powered modules** (Vault, Routes, anything that changes the system) need a worker and go through the full design gate.
 - Domains, tabs, the status words and the pinned bar are data. Reordering, renaming or adding a domain is an edit in Settings, not a release.
 - Third-party modules stay a later, deliberate step ([03](03-modules.md#adapters)); the module contract is designed for it from the start.
 
@@ -195,8 +197,8 @@ Rules that keep it modular in practice, each enforced by a test:
 | Logbook | Knowledge and records | core | new |
 | Logs | Knowledge and records | display, with collectors and redaction | The current dashboard |
 | Memory (profiles, facts, topics, timeline, sources) | Memory | its own worker, `led-memory`, reading from the personal archive. Writing facts and forgetting come later as typed actions | An existing personal archive, later |
-| House (rooms, devices, automations, energy) | House | display first, reading from the home-automation system through an adapter. Controls come later as typed actions | new, later |
-| News, Podcasts, Reading list | Lounge | display | later |
+| House (rooms, devices, automations, energy) | House | its own worker from the first page, reading from the home-automation system through an adapter. Controls are typed actions behind their own gate | new, later |
+| News, Podcasts, Reading list | Lounge | display. The feeds are public; what the person read or heard is personal and kept in the core | later |
 
 ## LED without AI
 
@@ -212,7 +214,7 @@ The owner's rule: when AI is unavailable, LED is the base where everything stand
 ## What this changes elsewhere in the design
 
 - [06 Interface](06-interface.md): the shell shows domains instead of five fixed homes. Everything else on that page stands.
-- [07 Roadmap](07-migration-roadmap.md): phase 1 delivers the core, the module contract, the domain shell and the Infrastructure display modules. Knowledge and records (handbook viewer, logbook) joins phase 2, because "the base without AI" needs it early. Studio and Lounge modules are display modules and can be added at any time after phase 1 without waiting for the powered ones.
+- [07 Roadmap](07-migration-roadmap.md) is the one place that says what is built when.
 - [02 Identity](02-identity-access.md): scopes keep their names; a module's data class is an extra input to the policy table.
 
 ## The Memory domain in short

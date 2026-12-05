@@ -58,6 +58,18 @@ Proposal:
 - The bright artwork green and VibeSynergy's gradient follow the same rule: for marks, icons and display text only. Never for status, body text or button backgrounds.
 - All combinations pass WCAG 2.2 AA in the design system's contrast tests before they are used.
 
+### Seen on screens
+
+On 5 December 2026 the `led` palette of the design system's proposal was put on a sample Reception page with made-up data: light and dark, at 390 and 1440 pixels wide. The token contrast tests pass. The direction holds: calm, readable, one family. Five points to settle in the design system before LED vendors it:
+
+1. **Dark buttons are too loud.** The bright accent green is also the button colour in dark. The rule above asks for a calmer green for buttons; the palette must follow it.
+2. **"Needs attention" and "Degraded" are the same colour.** The palette needs an attention token of its own, apart from the status colour for warnings.
+3. **The orange is brown in light.** To pass contrast it was darkened until it no longer reads as the hotel sign's orange. Use it as an edge and icon colour on a tinted ground, with dark text.
+4. **Cards barely stand apart**, in both themes: the card border in light and the step between page and surface in dark need more difference.
+5. **Unknown and Stale look alike** apart from word and icon. A dashed edge for Stale worked on the sample and becomes part of the status card.
+
+Missing in the design system and therefore improvised on the sample, as already listed under the additions below: icons in the destination bar, the status card, the needs-you item, the metric tile, the phone layout of tables, the module accents and an LED mark.
+
 ## Artwork
 
 The family story writes itself: **Luxor is a hotel, and the staff run it.**

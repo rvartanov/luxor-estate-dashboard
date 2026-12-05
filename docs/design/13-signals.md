@@ -134,5 +134,5 @@ With the Concierge on, it adds three things and takes none away: plain-language 
 
 - [03](03-modules.md): incidents become signals of kind "problem"; needs-you items and approvals become kind "request". Their rules stand.
 - [06](06-interface.md) and [11](11-domains.md): Reception's tabs become Now · Requests · Problems · Deadlines · Views. Briefing moves to the top of Now.
-- [07](07-migration-roadmap.md): phase 1 delivers signals of kind problem and deadline for the first kinds, the bell, one channel and the heartbeat. Routing with stewards, escalation, digests and the storm guard are phase 2. Agents as stewards come with the Hub in phase 6.
+- [07](07-migration-roadmap.md): the signal model is built once, complete, in phase 1; phase 1 shows problems and deadlines with the bell, one channel and the heartbeat. Routing with stewards, escalation, digests and the storm guard are switched on in phase 2. Agents as stewards come with the Hub in phase 6.
 - The policy table gains two rows: raising a signal (by scope, capped) and acknowledging one (the addressee only).

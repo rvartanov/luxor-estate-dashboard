@@ -50,7 +50,8 @@ LED is the house where an owner finds, checks and controls everything they run: 
 | [11 Domains and modules](11-domains.md) | How LED is organised: domains, modules, the words, and LED as the base without AI |
 | [12 Inventory of objects](12-inventory.md) | Every level and every kind of thing: what it shows, what can be changed, who looks after it |
 | [13 Signals and notifications](13-signals.md) | How anything asks for attention, who is told, and how |
-| [15 Safeguards across domains](15-safeguards.md) | The mechanisms behind 11 to 14 after the second review: roles and access, action classes, the guard on Memory, data classes, forgetting, safety signals, gates |
+| [15 Safeguards across domains](15-safeguards.md) | The mechanisms behind 11 to 14 after the second and third review: roles and access, action classes, the guard on Memory, data classes, forgetting, safety signals, gates, and where each promise is proven |
+| [16 Action catalogue](16-action-catalogue.md) | Every action with its effects, class, executor and who may do it; the file the permission checks are generated from |
 | [14 Landscape](14-landscape.md) | What already exists that resembles LED, what each offers, and what LED learns, connects to or leaves alone |
 
 ## Ideas waiting for research
@@ -69,12 +70,12 @@ Starting points for I1, not conclusions:
 
 ## Decisions that need the owner
 
-**All decided by the owner on 5 December 2026**: he agreed with every recommendation below, with principle 12 (build once) as a condition on how they are carried out, and with D10 changed to a director session. The LED Director checks the roadmap against principle 12 before phase 1 starts.
+**All decided by the owner on 5 December 2026**: he agreed with every recommendation below, with principle 12 (build once) as a condition on how they are carried out, and with D10 changed to a director session. The roadmap was checked against principle 12 on the same day; the result is in [07](07-migration-roadmap.md#checked-against-build-once).
 
 | # | Decision | Recommendation |
 |---|---|---|
 | D1 | Process layout: one process, or a front door with small privileged workers | Front door plus workers; secrets do not travel through the front door ([01](01-architecture.md#process-layout)) |
-| D2 | Database | SQLite first, behind a storage layer that can move to PostgreSQL ([01](01-architecture.md#storage)) |
+| D2 | Database | SQLite. Under principle 12 nothing is prepared for a move to PostgreSQL; that would be a new decision ([01](01-architecture.md#storage), [07](07-migration-roadmap.md#checked-against-build-once)) |
 | D3 | Sign-in | Password plus a required passkey; one passkey confirmation per sensitive act, checked by the part that performs it ([02](02-identity-access.md)) |
 | D4 | Cloud chat apps as MCP clients (they need OAuth) | Later, as an optional part; tokens first ([05](05-api-mcp.md#oauth-for-cloud-clients)) |
 | D5 | Family look: which palette is the LED default | New `led` palette on the house base, following the device's light or dark setting ([06](06-interface.md#themes)) |
