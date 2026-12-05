@@ -1,0 +1,19 @@
+# LED-architectuur
+
+[English](ARCHITECTURE.md)
+
+## Kern en bronnen
+- LED beheert een overdraagbaar register en leesmodel: estates → onderdelen → metingen, afhankelijkheden, incidenten en links. Een onderdeel heeft een stabiel ID, categorie, zichtbare naam, eigenaar en eventueel een bovenliggend onderdeel. Registeritems bevatten geen uitvoerbare opdrachten.
+- Verzamelaars leveren meetgegevens met een schemaversie uit expliciet gekozen bronnen. LED toont herkomst, meettijd en actualiteit. Ontbrekend, niet ondersteund of niet toegankelijk is **onbekend**, een oude meting is **verouderd**. Geen van beide is groen; ontbrekend verbruik is niet nul. Toon het resultaat van taken naast de bereikbaarheid van de dienst.
+- Verzamel lokaal of via een beperkte API en sla metingen op vóór de pagina ze ophaalt. De webbrowser ziet geen broncredentials. Koppel hardware, lokale modellen, cloudaanbieders en diensten alleen na inschakelen; geen brede ontdekking of netwerkscan standaard.
+- Het overzicht begint bij incidenten en open goedkeuringen en is ook op een telefoon leesbaar. Maak onderscheid tussen een taak die op de gebruiker wacht en een modelruntime die niets doet. Toon verbruik en kosten met eenheid en periode, en alleen als de bron meetdata levert. LED is niet afhankelijk van één AI-leverancier.
+
+## Koppelingen
+- **Secrets Service:** beheert de geheimen zelf. LED kan dienststatus en toegestane verloop- of rotatiemetadata tonen, nooit waarden. Elke adapter krijgt een eigen beperkte identiteit.
+- **Simple A2A Hub:** agent-, wachtrij- en taakstatus. De Hub blijft eigenaar van opdrachten, activering en goedkeuringen. LED verzint geen ondersteunde activatie en toont standaard geen gespreksteksten.
+- **Laddy:** proxy- en certificaatstatus en een link naar het afgeschermde beheer. Wi­jzigingen aan live routes en publieke bereikbaarheid vereisen een voorbeeld en expliciete goedkeuring in de beherende dienst.
+- **Andere adapters:** AI-aanbieders, lokale of externe modelsystemen, CI, hosts, GPU's, netwerk, opslag en optionele estate-diensten. Begin alleen-lezen en gebruik een versiecontract en afzonderlijke authenticatie. Geen externe JavaScript-plug-ins of willekeurige hostopdrachten in LED.
+- **Bundel:** één installatie kan deze diensten samen inrichten, maar voegt rechten, opslag, toegangen of endpoints niet samen. Elke dienst blijft apart te upgraden en bestaande instanties blijven bruikbaar.
+
+## Installatie en datagrens
+Een zelfstandige release met een fictieve demo en een lege installatie. Luxor is één privéprofiel, geen vereiste. Echte inventaris, adressen, sleutels, logs en prompts blijven uit Git en publieke uitvoer; geen telemetrie standaard. Test lokaal met een configuratiekopie vóór je echte estate verbindt.

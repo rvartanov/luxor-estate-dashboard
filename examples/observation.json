@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "estate_id": "demo-estate",
+  "resource_id": "demo-local-model",
+  "resource_type": "model_runtime",
+  "source": "synthetic-adapter",
+  "observed_at": "2026-01-01T10:00:00Z",
+  "fresh_for_seconds": 300,
+  "status": "healthy",
+  "summary": "Example runtime answered its health check",
+  "depends_on": ["demo-host"]
+}

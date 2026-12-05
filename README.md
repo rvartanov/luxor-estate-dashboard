@@ -1,0 +1,33 @@
+# Luxor: Estate Dashboard (LED)
+
+**A self-hosted dashboard for running an AI estate.** A MegaVibe project.
+
+LED brings AI services, agents, models, applications and the hardware they rely on into one place. Start with one machine or connect a whole estate, across local and hosted services. Lead with what needs attention, then show what is running, what depends on it and where to manage it.
+
+[Lees in het Nederlands](README.nl.md)
+
+## Product status
+
+Design repository. No installable release or production deployment yet. First planned prerelease: `v0.0.1-alpha.1`, once the standalone read-only MVP is installable and tested. This repository does not contain any real estate inventory or configuration.
+
+## What LED covers
+
+| Area | What it shows |
+|---|---|
+| Overview | Incidents, stale observations, blocked jobs and approvals that need attention |
+| AI | Providers, local model runtimes, agents, jobs, availability, and usage where reported |
+| Services & apps | Health, version, endpoints and dependencies; authenticated links to the product that owns each action |
+| Hardware & network | Hosts, accelerators, capacity, storage and network state |
+| Access & audit | Integration permissions, recent management actions and secret status without values |
+
+## Separate tools or one bundle
+
+Bring existing services and plug them in with read-only adapters. Alternatively install a bundle where LED, Secrets Service, Laddy and Simple A2A Hub are provisioned together. The same adapters and security boundaries work in both modes. Extensions are opt-in, not arbitrary scripts.
+
+- [Architecture and integration boundaries](docs/ARCHITECTURE.md) · [NL](docs/ARCHITECTURE.nl.md)
+- [Roadmap and acceptance checks](ROADMAP.md)
+- [Security and reporting](SECURITY.md)
+- [Synthetic example observation](examples/observation.json)
+- [MIT license](LICENSE)
+
+The first standalone install will document prerequisites, configuration, backups and restoration. Do not copy private URLs, credentials, usage exports, model logs or device details into issues or pull requests.
