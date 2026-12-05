@@ -320,8 +320,8 @@ actions:
     who: {person_owner: allowed_with_passkey, person_operator: allowed_with_passkey, person_viewer: allowed_with_passkey, token_agent: never, concierge: never}
     scope: "none"
     approval_binds_to: exact_act
-    phase: 2
-    source: "15 section 10 (decided 5 December 2026)"
+    phase: 1
+    source: "15 section 10 (decided 5 December 2026); moved to phase 1 with the first channel, see docs/plan/phase-1.md P4"
   - id: heartbeat.destination.set
     module: "core"
     domain: "estate"

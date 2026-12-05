@@ -1,0 +1,62 @@
+# Phase 1 plan: the read-only foundation
+
+[Design index](../design/README.md) · [Nederlandse samenvatting](../ONTWERP.nl.md#plan-voor-fase-1)
+
+Written on 5 December 2026, after phase 0 was approved. Phase 1 delivers `v0.0.1-alpha.1` as described in [07](../design/07-migration-roadmap.md#phases-and-gates). This page says how: the pieces, their order, what each one must prove, and the choices made while planning. The design decides what LED is; this page only decides the way there. Where the two differ, the design wins and this page is fixed.
+
+## What "read-only" means here
+
+LED changes **nothing on the estate** in phase 1: no host commands, no routes, no secrets, no restarts. It does change **its own data**: people, passkeys, tokens, things in the register, labels, settings, acknowledgements. The 50 actions of the [catalogue](../design/policy/actions.yaml) with `phase: 1`, plus the one moved below, are exactly that set. Nothing in phase 1 runs as root after the installer has finished.
+
+## Choices made while planning
+
+| # | Choice | Why |
+|---|---|---|
+| P1 | **CI first.** The first piece adds GitHub Actions on hosted runners: lint, type check, unit and permission tests, the import-boundary test, the two-language test, the raw-colour test, pinned and scanned dependencies. No piece merges without green CI | Neither repository has CI today; the gate needs proof that is not one machine's word |
+| P2 | **The clean machine is a hosted CI runner.** The install, restore and upgrade tests run on fresh runner machines, which have systemd and nothing of any estate. Restore runs on a second fresh runner. The gate's "by following the guide" also needs a person: once, before the release, someone who has not built LED follows the guide on a fresh test machine | It is a real clean machine every time, and nothing is installed on the owner's machines to test LED. A runner proves the commands, not the guide |
+| P3 | **The first channel is Web Push.** LED makes its own key pair; messages are encrypted to the phone; no outside account or credential is needed. It works on the supported phones of [15 §10](../design/15-safeguards.md#10-daily-use-on-a-phone-flows-that-must-pass) (on iOS once LED is added to the home screen). ntfy stays a candidate for phase 2 | A channel that needs a credential would need the vault, which comes in phase 3 |
+| P4 | **Choosing what the phone shows comes with the first channel.** `notification.disclosure.set` moves from phase 2 to phase 1, and phone flows 5 and 6 move into the phase 1 gate. Web Push cannot hide text until the phone is unlocked, so it offers the three levels without a separate lock-screen level | Build once, and the condition attached to the phase 0 approval: as soon as LED can send to a phone, the person decides what it says |
+| P5 | **`led-egress` is built in phase 1**, for LED's own outbound calls only: Web Push, the heartbeat and the audit checkpoints, each to a registered destination. Phase 3 adds the release of vault credentials to it; nothing is replaced. [01](../design/01-architecture.md#process-layout) is amended to say so | The gateway holds no outbound path at all, as it already has none to model providers; a temporary sender in the gateway would be thrown away |
+| P6 | **Outside addresses are kept by `led-egress`.** The heartbeat and checkpoint destinations are set in the browser with a passkey, as the catalogue says. The gateway hands the address to `led-egress` in that one request and keeps no copy; afterwards the page shows it masked, can test it and shows when it was last reached | A receiver address often works as a password, so only the part that calls it stores it |
+| P7 | **The design system gets its first tagged release in this phase.** It carries the `led` palette (already merged), the LED shell (domain navigation, the bottom bar on a phone with at most five tabs, the place for search and the bell in the header), the status components (healthy, attention, problem, unknown with a reason, stale, disagreeing sources) and the Stale versus Unknown fix are built there, released as a tag and vendored into `led/design/` | Principle 12, B7 in [07](../design/07-migration-roadmap.md#checked-against-build-once) |
+| P8 | **The synthetic preview (PR 2) is input only.** Its ideas and tests are read when the Reception and Infrastructure pages are written. The PR is closed, not merged, when that piece merges | [07](../design/07-migration-roadmap.md#checked-against-build-once), "The preview that exists" |
+
+## The pieces
+
+Each piece is one branch `phase1/<name>`, one worktree, one pull request with its tests and its documentation (both READMEs where they change, the changelog, the pages it touches). A piece merges when CI is green and an agent that did not build it has reviewed it. Builders and reviewers run on Opus; bounded documentation and test work on Sonnet.
+
+| # | Piece | Delivers | Proves before merge |
+|---|---|---|---|
+| 1 | `skeleton` | Package layout of [01](../design/01-architecture.md#repository-layout), `pyproject.toml` with pinned dependencies, the `led` command, CI (P1); in `common`: the storage layer with schema migrations and the snapshot marker of the backup protocol, the audit chain, the internal protocol (length-limited JSON over Unix sockets, peer-user check, operation IDs and journal), i18n | CI green; an import across module boundaries fails the build; a missing translation fails the build; the audit chain detects a changed and a removed entry; a worker request replayed with the same operation ID returns the recorded outcome |
+| 2 | `policy` | The generator that reads `actions.yaml` and writes the policy table and the permission tests; the one policy function every action goes through; actors (person roles, agent tokens, the Concierge as a non-actor until phase 4); scopes; refusal reasons | Every catalogue row has a passing and a refusing test for each actor; a catalogue change without regenerated code fails CI; an action that bypasses the policy function fails a test; an approval is void when the act changes after it was given |
+| 3 | `register` | The complete thing model of [12](../design/12-inventory.md); relations and labels; the module contract with its two axes and the registration gate ([15 §8](../design/15-safeguards.md#8-modules-stated-more-exactly)); the estate description format (schema, loader, `led export`); the synthetic demo estate written in it; search | Loading the demo estate and exporting it gives the same file; a module cannot register a class by itself; switching a module off leaves none of its credentials valid and no operation without an outcome; access is checked before search, counts and lists ([15 §13](../design/15-safeguards.md#13-where-each-promise-is-proven), first row) |
+| 4 | `observations` | Observations with source authority, receipt time and freshness ceilings; 14 days of raw history; the push adapter (`observation.push`); the collector worker with its scheduler and the four collectors (systemd, HTTP, host, result marker) | Unknown, stale and disagreeing sources each come out as their own state, never as healthy or zero; a collector that stops turns its facts stale on time; the collector cannot change anything on the host (its unit's permissions are inspected in a test) |
+| 5 | `design-shell` (in the design system) | P7: shell, status components, Stale versus Unknown, first tag; then vendored into LED | Design-system tests green; contrast AA in light and dark; the shell works at 320 pixels and without JavaScript for reading |
+| 6 | `identity` | The gateway on Starlette; first-run setup code; password plus required passkey; recovery codes and `led recover`; sessions; read-scope tokens; passkey confirmation per sensitive act | Setup code, sign-in, passkey confirmation and `led recover` work on their own; recovery cannot be done from the network alone; a token without a scope sees no row, count or event. The full journeys of [09](../design/09-journeys.md) are proven in piece 12, when the guide and channels exist |
+| 7 | `signals` | The one check engine with every rule form and grouping by declared dependency; the one signal model, complete (kinds, the safety category and its floor, responsibility, escalation and muting fields); problems and deadlines shown; the data behind the bell (counts and list), shown on screen in piece 8 | Each rule form has a test that fires and one that does not; independent simultaneous failures are not grouped; a safety signal never drops below its severity floor and cannot be closed by a token |
+| 8 | `interface` | Reception with the first-run guide and the fixed-text briefing; the Infrastructure display modules; the thing page; search working from the header; the bell on screen; English and Dutch; light and dark | Unknown, stale and disagreeing sources are shown as their own states on every page that shows status; daily-use scenarios 1, 4 and 5 of [09](../design/09-journeys.md#daily-use) and phone flows 1 to 4 of [15 §10](../design/15-safeguards.md#10-daily-use-on-a-phone-flows-that-must-pass) pass in browser tests at 320 and 390 pixels in both languages; the automated accessibility pass is clean |
+| 9 | `outbound` | `led-egress` (P5); Web Push (P3) with the three levels (P4); the heartbeat; audit checkpoints; `led audit verify` | On the supported phones and in both languages: each level shows exactly its own content, the defaults follow the data class, the first more open choice explains itself once, more open for a personal domain asks for a passkey, and an alert while LED cannot be reached still says domain, how bad and since when (flows 5 and 6); a safety signal always says it is one and in which domain; egress refuses an unregistered destination and a redirect to another host; stopping LED raises the alert at the outside receiver; a cut-off audit tail is found by `led audit verify` |
+| 10 | `api-mcp` | The read-only HTTP API and the MCP server (official SDK, Streamable HTTP); server-sent events | Every API route and MCP tool goes through the policy function; tested against a real MCP client; a token sees exactly what its scope allows, events included |
+| 11 | `operations` | The installer with the bootstrap ingress; systemd units per process; `led backup` and `led restore`; upgrade and roll back to the previous version; the install guide in both languages | P2: install on a clean runner in under 15 minutes from the guide; restore on a second clean runner reproduces the estate; upgrade and roll back both work |
+| 12 | `gate` | The journeys that cross pieces: first run and lost passkey of [09](../design/09-journeys.md), daily-use scenarios 2 (from notification to incident) and 3 (an agent asks and reads the answer through the API); the guide followed by a person (P2); every gate line of [07](../design/07-migration-roadmap.md#phases-and-gates) walked and recorded with its evidence; a review by an agent that built none of it; the release notes | Every gate line passes. Then `v0.0.1-alpha.1` |
+
+## Order
+
+```text
+1 skeleton ─ 2 policy ─ 3 register ─ 4 observations ─ 7 signals ─┬─ 8 interface ─┬─ 11 operations ─ 12 gate
+                     └─ 6 identity ──────────────────────────────┤               │
+5 design-shell (design system, from the start) ──────────────────┘   9 outbound ─┤
+                                                                     10 api-mcp ─┘
+```
+
+Pieces 1 and 2 come first because everything else is checked by them. Piece 5 runs in the design system from the start, since the interface waits for its tag. Identity can be built next to the register. Pieces 9 and 10 can run next to each other once signals exist. Operations come last but are tested from piece 1 onwards: every piece keeps the clean install in CI working.
+
+## What stays outside phase 1
+
+The vault, routes, the operator worker, the Concierge, agents and the Hub, House and Memory, routing with escalation and digests, more channels, roll-ups, and `led-proxy`. Their actions in the catalogue stay refused. No piece installs anything on the owner's machines; installing an alpha anywhere is a separate decision.
+
+## What needs a person before the release
+
+- A person who has not built LED follows the install guide once on a fresh test machine (P2).
+- Testing the bootstrap ingress over a real private network needs a test machine with Tailscale. CI covers the rest with loopback.
+- Publishing `v0.0.1-alpha.1` as a GitHub release is publishing; it is asked for at that moment.

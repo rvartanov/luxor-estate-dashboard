@@ -116,6 +116,16 @@ Astra beoordeelde op 5 december ook de domeinen, de inventaris, de signalen en h
 - **Rook, water, gas en alarm** gaan altijd voor en blijven doormelden tot het veilig is.
 - **Huis en Geheugen komen elk achter eigen toetsen**, los van de fasen 1 tot 8.
 
+## Plan voor fase 1
+
+Het [plan voor fase 1](plan/phase-1.md) deelt het werk op in twaalf stukken. Elk stuk krijgt een eigen pull request met tests en wordt nagekeken door een agent die het niet zelf bouwde. Eerst komen de basis met automatische tests op GitHub en de regels voor wie wat mag, daarna het register, de metingen, de signalen, het scherm, de meldingen, de API en MCP, en als laatste installeren, back-up en upgrade. Keuzes in het plan:
+
+- Een schone machine voor de installatietest is een verse testmachine van GitHub. Op jouw machines wordt niets geïnstalleerd.
+- Het eerste meldkanaal is Web Push: LED maakt zijn eigen sleutel en er is geen extern account of wachtwoord nodig.
+- Kiezen wat je telefoon laat zien komt meteen mee met dat eerste kanaal, al in fase 1.
+- Wat LED naar buiten stuurt (meldingen, het levensteken, de controlepunten van het logboek) gaat vanaf het begin via één klein afgeschermd onderdeel.
+- Navigatie en statusweergave worden in de huisstijl gebouwd, die daarvoor zijn eerste vaste versie krijgt.
+
 ## Derde beoordeling
 
 Astra beoordeelde daarna ook Waarborgen zelf en de indeling in groepen en soorten domeinen: opnieuw "nog niet klaar", vijftien bevindingen. Alle zijn verwerkt. De belangrijkste: de lijst van alle handelingen bestaat nu; wat uit Geheugen komt blijft bij de bewaker van Geheugen, ook in een chat of notitie; een privacylabel kan niet verwisseld worden; iets wat je vergeten bent komt niet ongevraagd terug, ook niet uit een oude back-up; veiligheidssignalen hebben vaste tijden. Geheugen en Huis krijgen elk nog een eigen uitgewerkt ontwerp met een eigen beoordeling voordat eraan gebouwd wordt.

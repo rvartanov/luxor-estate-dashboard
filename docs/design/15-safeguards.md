@@ -202,6 +202,6 @@ Promises on this page that sections 10 and 12 do not already tie to a gate. Ever
 | Safety signals (§7) | signal engine, House adapter | Phase 1 for the category and its floor; House, reading for the timings | The pass lines of section 7 |
 | Module classes, registration gate, switch-off (§8) | core | Phase 1 for the contract; each module's gate | A module cannot register a class by itself; switching off leaves no credential valid and no operation without an outcome |
 | Lessons L3, L6, L8, L9 (§11) | register | Phase 2 | A repository file, a container label or an intended-state file changes nothing until a person accepts |
-| Phone flows (§10) | interface | Phase 1 for flows 1 to 4; phase 2 for 5 and 6 | On the supported phones, both languages; each of the three levels shows exactly its own content, locked and unlocked |
+| Phone flows (§10) | interface and `led-egress` | Phase 1 for all six, with the first channel ([phase 1 plan](../plan/phase-1.md), P4) | On the supported phones, both languages; each of the three levels shows exactly its own content, locked and unlocked |
 
 **Memory and House each get their own detailed design before building starts**: stores, protocols, numbers and the adapter to the system they read from, reviewed independently, as the vault's design was. This page fixes what they must guarantee; it does not replace that design.
