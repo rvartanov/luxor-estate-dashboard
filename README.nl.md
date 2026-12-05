@@ -10,7 +10,7 @@ LED brengt AI-diensten, agents, modellen, applicaties en de hardware waarop ze d
 
 ## Eén product, één voordeur
 
-Sinds 5 december 2026 is LED het ene product: Laddy the Caddy (routes), Secrets Service (kluis) en Simple A2A Hub (samenwerking tussen agents) gaan verder als onderdelen van LED, met één aanmelding, één API met tokens, één MCP-server en een Conciërge: een AI die het estate in de gaten houdt en helpt sturen. Hun eigen repo's blijven bestaan als geschiedenis.
+Sinds 5 december 2026 is LED het ene product: Laddy the Caddy (routes), Secrets Service (kluis) en Simple A2A Hub (samenwerking tussen agents) gaan verder als onderdelen van LED, met één aanmelding, één API met tokens, één MCP-server en een Conciërge: een AI die het estate in de gaten houdt en helpt sturen. Hun eigen repo's blijven tot LED hun functies heeft overgenomen.
 
 **[Het ontwerp in het kort (Nederlands)](docs/ONTWERP.nl.md)** · [Volledig ontwerp (Engels)](docs/design/README.md)
 

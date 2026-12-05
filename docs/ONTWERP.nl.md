@@ -6,7 +6,7 @@ Dit is de Nederlandse samenvatting. Het volledige ontwerp staat in het Engels in
 
 ## Wat er verandert
 
-LED was één van vier losse hulpmiddelen. Vanaf nu is LED het ene product waar we op verder bouwen. Laddy (routes), Secrets Service (kluis) en de Hub (samenwerking tussen agents) worden onderdelen van LED. Hun eigen repo's blijven bestaan als geschiedenis.
+LED was één van vier losse hulpmiddelen. Vanaf nu is LED het ene product waar we op verder bouwen. Laddy (routes), Secrets Service (kluis) en de Hub (samenwerking tussen agents) worden onderdelen van LED. Hun eigen repo's blijven tot hun code is samengevoegd en LED zelfstandig hun functies heeft; daarna kunnen ze weg.
 
 - Eén aanmelding voor alles, één API met tokens, één MCP-server.
 - Een nieuw onderdeel, de **Conciërge**: een AI die het estate in de gaten houdt, uitlegt en helpt sturen, met een chatvenster in LED.

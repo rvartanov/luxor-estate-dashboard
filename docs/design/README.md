@@ -8,7 +8,7 @@
 
 Until today LED was one of four separate tools: a read-only dashboard next to Laddy the Caddy (proxy routes), Secrets Service (vault) and Simple A2A Hub (agent forum and tasks). The owner decided:
 
-- LED becomes the single product we build on. The three other tools continue as **modules inside LED**. Their repositories stay where they are, as history and as the last standalone releases.
+- LED becomes the single product we build on. The three other tools continue as **modules inside LED**. Their repositories stay until LED has taken over their functions, and can then be removed.
 - One place where everything runs: **one sign-in**, one API with API tokens, one MCP server.
 - A new part, the **Concierge**: an AI that watches the estate, explains it and steers it, with a chat window in LED. Model providers are connected by API key or OAuth.
 - Design, artwork and themes must flow together as one family.
@@ -61,6 +61,6 @@ These are the choices this design cannot make alone. Each has a recommendation; 
 | D5 | Family look: which palette is the LED default | New `led` palette on the house base, following the device's light or dark setting ([06](06-interface.md#themes)) |
 | D6 | Artwork: redraw the hotel in the same outline style as the three figures | Yes, and make the figures hotel staff ([06](06-interface.md#artwork)) |
 | D7 | License of Laddy and Secrets Service code (neither has a license file) | MIT, as the project standard says, before their code is imported |
-| D8 | The standalone tools after the merge | Freeze at their last beta; security fixes only; a notice that work continues in LED |
+| D8 | The standalone tools after the merge | **Decided by the owner, 5 December 2026:** their repositories can be removed once their code is merged and LED runs on its own with their functions ([07](07-migration-roadmap.md#bringing-the-four-repositories-together)) |
 | D9 | How far the Concierge may act on its own | Start in mode "Propose"; add single low-risk actions to its autonomous list after it has earned it ([04](04-concierge.md#modes)) |
 | D10 | Which session builds LED | A dedicated LED build session with its own notes, reviewed by an agent that did not build it |

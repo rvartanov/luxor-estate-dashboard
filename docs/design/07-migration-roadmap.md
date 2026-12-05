@@ -8,7 +8,15 @@
 - **Laddy** and **Secrets Service**: their domain code is imported with its history (a subtree import), then moved into `led/proxy` and `led/vault`. Their tests come along and must stay green through the move. Their web layers, interfaces and logins are not imported.
 - **Simple A2A Hub**: its design documents are folded into this design ([03](03-modules.md#agents-and-hub-working-together), [05](05-api-mcp.md)). No code exists to import.
 - Before import, Laddy and Secrets Service each get a license file (decision D7), since neither has one and this repository is MIT.
-- The three other repositories stay as they are. After the owner's go, each gets a short notice at the top of its README: work continues in LED; this repository holds the last standalone release; security fixes only. Existing tags are never changed.
+- The three other repositories stay as they are while LED is being built, and get a short notice at the top of their README that work continues in LED. Existing tags are never changed.
+- **Removal (owner's decision, 5 December 2026):** a repository can be removed once its code is merged and LED runs on its own with that tool's functions. Per repository that means, checked and written down:
+  1. its code is in this repository with its history (the subtree import), and its tests pass here;
+  2. the LED module that replaces it has passed its phase gate, including the adopt and way-back proof;
+  3. every estate that ran the standalone tool has moved, and the way-back window has ended;
+  4. open issues and anything else that lives only in that repository (release files, discussions) have been moved or deliberately dropped;
+  5. links to it from this repository, the design system and other documentation point to LED.
+  The Hub repository holds only design documents; it can go as soon as this design is approved and merged, since everything in it is carried over here.
+  Removal itself is done only on the owner's explicit go for that repository at that moment, because it cannot be undone.
 - LED starts its own version line at `v0.0.1-alpha.1`.
 
 ## Moving a running estate into LED
