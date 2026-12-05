@@ -78,7 +78,7 @@ These are the choices this design cannot make alone. Each has a recommendation; 
 | D4 | Cloud chat apps as MCP clients (they need OAuth) | Later, as an optional part; tokens first ([05](05-api-mcp.md#oauth-for-cloud-clients)) |
 | D5 | Family look: which palette is the LED default | New `led` palette on the house base, following the device's light or dark setting ([06](06-interface.md#themes)) |
 | D6 | Artwork: redraw the hotel in the same outline style as the three figures | Yes, and make the figures hotel staff ([06](06-interface.md#artwork)) |
-| D7 | License of Laddy and Secrets Service code (neither has a license file) | MIT, as the project standard says, before their code is imported |
+| D7 | License of Laddy and Secrets Service code (neither has a license file) | **Decided by the owner, 5 December 2026:** MIT for everything. License files are proposed in each repository; their code is imported only after those are merged |
 | D8 | The standalone tools after the merge | **Decided by the owner, 5 December 2026:** their repositories can be removed once their code is merged and LED runs on its own with their functions ([07](07-migration-roadmap.md#bringing-the-four-repositories-together)) |
 | D9 | How far the Concierge may act on its own | Start in mode "Propose"; add single low-risk actions to its autonomous list after it has earned it ([04](04-concierge.md#modes)) |
 | D10 | Which session builds LED | A dedicated LED build session with its own notes, reviewed by an agent that did not build it |
