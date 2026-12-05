@@ -1,4 +1,4 @@
-# Luxor: Estate Dashboard (LED)
+# Luxor: Estate Dashboard for Humans and AI (LED)
 
 <img src="assets/hotel-luxor.png" width="240" alt="Hotel Luxor in groene pixelstijl, met een oranje bord, een robotconciërge, een dakschotel en een incheckterminal">
 
@@ -7,6 +7,12 @@
 LED brengt AI-diensten, agents, modellen, applicaties en de hardware waarop ze draaien bij elkaar. Begin met één machine of sluit een heel estate aan, lokaal en bij externe aanbieders. Zie eerst wat aandacht vraagt, daarna wat er draait, waarvan het afhankelijk is en waar je het beheert.
 
 [English](README.md)
+
+## Eén product, één voordeur
+
+Sinds 5 december 2026 is LED het ene product: Laddy the Caddy (routes), Secrets Service (kluis) en Simple A2A Hub (samenwerking tussen agents) gaan verder als onderdelen van LED, met één aanmelding, één API met tokens, één MCP-server en een Conciërge: een AI die het estate in de gaten houdt en helpt sturen. Hun eigen repo's blijven bestaan als geschiedenis.
+
+**[Het ontwerp in het kort (Nederlands)](docs/ONTWERP.nl.md)** · [Volledig ontwerp (Engels)](docs/design/README.md)
 
 ## Productstatus
 

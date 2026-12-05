@@ -1,0 +1,64 @@
+# LED design: one estate, one front door
+
+**Luxor: Estate Dashboard for Humans and AI.** A MegaVibe design. Status: proposal for review, 5 December 2026. Nothing in this folder is built yet.
+
+[Nederlandse samenvatting](../ONTWERP.nl.md)
+
+## What changed on 5 December 2026
+
+Until today LED was one of four separate tools: a read-only dashboard next to Laddy the Caddy (proxy routes), Secrets Service (vault) and Simple A2A Hub (agent forum and tasks). The owner decided:
+
+- LED becomes the single product we build on. The three other tools continue as **modules inside LED**. Their repositories stay where they are, as history and as the last standalone releases.
+- One place where everything runs: **one sign-in**, one API with API tokens, one MCP server.
+- A new part, the **Concierge**: an AI that watches the estate, explains it and steers it, with a chat window in LED. Model providers are connected by API key or OAuth.
+- Design, artwork and themes must flow together as one family.
+- The current live dashboard of the owner's own estate is the reference for which information belongs in LED.
+
+## The product in one paragraph
+
+LED is the house where an owner finds, checks and controls everything they run: AI providers, models, agents, hardware, networks, services, software, domains, backups, secrets and routes. People use the web interface. Agents use the API and MCP with their own tokens. The Concierge watches all of it and helps. LED makes cooperation between these parts possible, easy and safe: every actor has its own identity, every action goes through one permission check, and everything that matters is written down.
+
+## Design principles
+
+1. **Unknown is not healthy, missing is not zero.** Every fact has a source, a time and a freshness window. Old facts are shown as stale.
+2. **What needs you comes first.** Reception opens with decisions, approvals and incidents. Inventory comes after.
+3. **One permission path.** A human click, an agent call and a Concierge proposal all become the same typed action, checked by the same policy, written to the same audit log.
+4. **Text never grants authority.** A message, a tool result, a web page or a model answer is data. Only signed-in people and scoped tokens carry rights.
+5. **Small trusted parts.** The web application holds no vault key and no system rights, and secret values and vault tokens never pass through it. Parts that hold power are small, separate, are the authority for their own grants, and accept only narrow commands.
+6. **Works without AI, better with it.** Every screen and every action works with the Concierge switched off.
+7. **No vendor is required.** Any model provider, or none. A local open-weight model is a first-class option.
+8. **Reversible by default.** Preview, apply, roll back. Acts that cannot be undone need a fresh confirmation by a person.
+9. **One language of design.** One shell, one status vocabulary, one set of tokens and components, in English and Dutch.
+10. **A generic product.** The owner's own estate is one private profile. The repository holds only synthetic data.
+
+## The documents
+
+| Document | What it settles |
+|---|---|
+| [01 Architecture](01-architecture.md) | Processes, privileges, storage, technology, repository layout |
+| [02 Identity and access](02-identity-access.md) | People, agents, sessions, passkeys, tokens, scopes, approvals, audit |
+| [03 Modules](03-modules.md) | Reception, Estate, Agents and Hub, Vault, Routes, actions |
+| [04 Concierge](04-concierge.md) | What the AI may see and do, providers, chat, budgets, safety |
+| [05 API and MCP](05-api-mcp.md) | The HTTP API, the MCP tool surface, events |
+| [06 Interface and house style](06-interface.md) | Navigation, pages, wording, themes, artwork, accessibility |
+| [07 Migration and roadmap](07-migration-roadmap.md) | Merging the four repositories, moving a live estate, phases and gates |
+| [08 Threat model](08-threat-model.md) | What LED defends, against whom, and what it does not promise |
+| [09 Journeys and acceptance](09-journeys.md) | First run, lost device, and the daily-use scenarios every release must pass |
+| [10 Review record](10-review.md) | The independent evaluation and what was done with each finding |
+
+## Decisions that need the owner
+
+These are the choices this design cannot make alone. Each has a recommendation; the design assumes the recommendation until told otherwise.
+
+| # | Decision | Recommendation |
+|---|---|---|
+| D1 | Process layout: one process, or a front door with small privileged workers | Front door plus workers; secrets do not travel through the front door ([01](01-architecture.md#process-layout)) |
+| D2 | Database | SQLite first, behind a storage layer that can move to PostgreSQL ([01](01-architecture.md#storage)) |
+| D3 | Sign-in | Password plus a required passkey; one passkey confirmation per sensitive act, checked by the part that performs it ([02](02-identity-access.md)) |
+| D4 | Cloud chat apps as MCP clients (they need OAuth) | Later, as an optional part; tokens first ([05](05-api-mcp.md#oauth-for-cloud-clients)) |
+| D5 | Family look: which palette is the LED default | New `led` palette on the house base, following the device's light or dark setting ([06](06-interface.md#themes)) |
+| D6 | Artwork: redraw the hotel in the same outline style as the three figures | Yes, and make the figures hotel staff ([06](06-interface.md#artwork)) |
+| D7 | License of Laddy and Secrets Service code (neither has a license file) | MIT, as the project standard says, before their code is imported |
+| D8 | The standalone tools after the merge | Freeze at their last beta; security fixes only; a notice that work continues in LED |
+| D9 | How far the Concierge may act on its own | Start in mode "Propose"; add single low-risk actions to its autonomous list after it has earned it ([04](04-concierge.md#modes)) |
+| D10 | Which session builds LED | A dedicated LED build session with its own notes, reviewed by an agent that did not build it |
