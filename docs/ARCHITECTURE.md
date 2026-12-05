@@ -17,3 +17,19 @@
 
 ## Install profiles and data boundary
 Independent deployable release, with a fictitious demo and a blank install. The Luxor deployment becomes one private profile, not a hard-coded requirement. Private inventory, logs, exports, prompts, addresses and keys stay outside version control and public output; no telemetry by default. Local test, versioned schema and safe migration from a config copy before connecting real estate data.
+
+## Implemented fixture contract (v1)
+
+The only adapter reads two fixed UTF-8 JSON files at startup. The registry and snapshot clock are in `examples/estate.json`. Its observation array and the standalone record in `examples/observation.json` share one format. Each registry entry has a stable ID, type and EN/NL name. Categories derive from type. All readings belong to the same fixed scenario and are cached in memory.
+
+| Observation field | Meaning in this slice |
+|---|---|
+| schema_version | Integer 1 |
+| estate_id, resource_id, resource_type | Must match the registered estate and resource |
+| source | Built-in source identifier, synthetic-adapter |
+| observed_at, fresh_for_seconds | UTC timestamp, positive integer validity window in seconds |
+| status | healthy, degraded, failed or unknown |
+| summary, summary_nl | Plain English and Dutch descriptions, escaped on display |
+| depends_on | Array of IDs from the same register |
+
+Age is snapshot time minus observation time. At or beyond the validity window the displayed state becomes stale and the last report is identified as historical. Missing, duplicate, unsupported, future-dated or invalid readings for a resource yield unknown. No usage values are inferred. Optional integrations above describe future work. The server exposes two language views and two static assets through fixed read-only routes.

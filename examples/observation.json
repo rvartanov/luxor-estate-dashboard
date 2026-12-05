@@ -8,5 +8,8 @@
   "fresh_for_seconds": 300,
   "status": "healthy",
   "summary": "Example runtime answered its health check",
-  "depends_on": ["demo-host"]
+  "depends_on": [
+    "demo-host"
+  ],
+  "summary_nl": "De voorbeeldruntime beantwoordde de statuscontrole."
 }

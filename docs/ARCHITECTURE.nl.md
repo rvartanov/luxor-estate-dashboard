@@ -17,3 +17,19 @@
 
 ## Installatie en datagrens
 Een zelfstandige release met een fictieve demo en een lege installatie. Luxor is één privéprofiel, geen vereiste. Echte inventaris, adressen, sleutels, logs en prompts blijven uit Git en publieke uitvoer; geen telemetrie standaard. Test lokaal met een configuratiekopie vóór je echte estate verbindt.
+
+## Geïmplementeerd meetcontract (v1)
+
+De enige adapter leest bij het starten twee vaste UTF-8-JSON-bestanden. Het register en de peiltijd staan in `examples/estate.json`. De metingen daarin en de losse meting in `examples/observation.json` gebruiken hetzelfde formaat. Elk onderdeel heeft een stabiel ID, type en naam in beide talen. Het type bepaalt de categorie. Alle metingen horen bij dezelfde momentopname en blijven in geheugen.
+
+| Meetveld | Betekenis in deze demo |
+|---|---|
+| schema_version | Geheel getal 1 |
+| estate_id, resource_id, resource_type | Komen overeen met het geregistreerde estate en onderdeel |
+| source | Vaste bronnaam synthetic-adapter |
+| observed_at, fresh_for_seconds | UTC-meettijd en positieve gehele geldigheidsduur in seconden |
+| status | healthy, degraded, failed of unknown |
+| summary, summary_nl | Gewone Engelse en Nederlandse tekst, met HTML-tekens veilig weergegeven |
+| depends_on | Lijst met ID’s uit hetzelfde register |
+
+De leeftijd is de peiltijd min de meettijd. Zodra de geldigheidsduur is bereikt, wordt de status verouderd en is het laatste resultaat herkenbaar als historisch. Ontbrekende, dubbele, niet-ondersteunde, toekomstige of ongeldige metingen geven de status onbekend. Er worden geen verbruikswaarden afgeleid. De hierboven beschreven koppelingen zijn toekomstplannen. De server biedt via vaste leesroutes twee taalweergaven, een stijlblad en een afbeelding aan.
