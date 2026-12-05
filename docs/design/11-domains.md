@@ -28,14 +28,17 @@ A domain answers one question the owner asks. A thing has exactly one home domai
 | Domain | The owner's question | What lives here (modules) |
 |---|---|---|
 | **Reception / Receptie** | What needs me, and is anything wrong? | Not a domain but the front desk in front of all of them: needs you, approvals, incidents, briefing, search, views |
-| **Infrastructure / Infrastructuur** | What do I run, where, and is it healthy? | Hardware, network, routes with domain names and certificates (Laddy), running services and apps, scheduled jobs, storage and backups, home devices as hardware |
+| **Infrastructure / Infrastructuur** | What do I run, where, and is it healthy? | Hardware, network, routes with domain names and certificates (Laddy), running services and apps, scheduled jobs, storage and backups |
 | **AI / AI** | Who works for me, on what, with which models, at what cost? | Agents, tasks and threads (the Hub), providers, models and local runtimes, usage and cost, MCP servers, the Concierge and its settings |
 | **Studio / Studio** | What are we making, and how far is it? | Projects, repositories and CI, releases and versions, the design system and artwork, product ideas and roadmaps. MegaVibe's workshop |
 | **Security and privacy / Beveiliging en privacy** | Who can reach what, what is exposed, and what leaves my estate? | The Vault, access (people, passkeys, tokens, the weekly review), exposure (everything reachable from outside, in one list), privacy (which data may go to which provider, retention, what was sent), security posture (updates, things that expire, open findings) |
 | **Knowledge and records / Kennis en logboek** | How does this work, why did we decide that, and what happened? | The handbook and documentation, runbooks, decisions, notes, the logbook (one record of who did what, including the audit trail), logs of services |
+| **House / Huis** | What is my house doing, and is it safe, comfortable and frugal? | Home automation: rooms, devices and sensors, automations and scenes, energy. Read from the home-automation system the owner already runs; LED does not replace it |
 | **Personal / Persoonlijk** | What is for me? | News, podcasts, reading list, and whatever personal module comes next |
 
-Seven names, six domains plus Reception. The list can grow (a domain is a small description file, not code), but slowly: a new domain is justified only when things keep arriving that answer none of the existing questions. More detail belongs in modules and labels, not in more domains.
+Eight names, seven domains plus Reception. House was added on 5 December 2026 when the owner asked whether home automation is a domain. It is: it answers a question none of the others answer, it has its own kinds of things (a room, a scene), its own stewards and its own risks (a door lock is not a web service).
+
+**A naming rule.** The domain is called **House**, never "Home", because "home domain" already means the one domain a thing lives in. In Dutch there is no clash: Huis and thuisdomein. The list can grow (a domain is a small description file, not code), but slowly: a new domain is justified only when things keep arriving that answer none of the existing questions. More detail belongs in modules and labels, not in more domains.
 
 ### Where does it go? The test cases
 
@@ -54,7 +57,11 @@ The division was checked against the awkward cases. Each has one home and links 
 | A service's log | Knowledge and records | Opened from the service's page |
 | A runbook | Knowledge and records | Linked from every incident and thing it covers |
 | A backup | Infrastructure | Restore tests appear in the Security posture by link |
-| A smart-home device | Infrastructure | It is hardware. A later "Home" module in Personal can offer its controls |
+| A smart-home device (lamp, sensor, thermostat, lock) | House | It belongs to the house, not to the computing estate |
+| The home-automation system itself | House (as "home hub") | The service and the computer it runs on are in Infrastructure, by link |
+| A router, switch or access point | Infrastructure | It carries the network, also when it stands in the living room |
+| The energy meter, solar panels, a car charger | House | Energy is a house question. A UPS stays in Infrastructure |
+| A camera, an alarm | House | Images stay in the home system; LED shows state and links. Security and privacy lists them under exposure when reachable from outside |
 | The design system | Studio | Linked from every product that uses it |
 | A podcast, a news feed | Personal | Never sent to a model provider unless the owner allows that for the module |
 | A decision ("we use SQLite") | Knowledge and records | Linked from the project in Studio |
@@ -73,9 +80,10 @@ At most five tabs each, as in VibeSynergy. Modules fill them; a domain with one 
 | Studio | Projects · Repositories · Releases · Design · Ideas |
 | Security and privacy | Overview · Vault · Access · Exposure · Privacy |
 | Knowledge and records | Handbook · Runbooks · Decisions · Logbook · Logs |
+| House | Overview · Rooms · Devices · Automations · Energy |
 | Personal | One tab per personal module (News · Podcasts · Reading list · …) |
 
-Dutch short names for the bar: Receptie, Infra, AI, Studio, Beveiliging, Kennis, Persoonlijk.
+Dutch short names for the bar: Receptie, Infra, AI, Studio, Beveiliging, Kennis, Huis, Persoonlijk.
 
 ### Navigation with more than five destinations
 
@@ -132,6 +140,7 @@ Rules that keep it modular in practice, each enforced by a test:
 | Handbook, Runbooks, Decisions | Knowledge and records | display | An existing handbook, read from its files |
 | Logbook | Knowledge and records | core | new |
 | Logs | Knowledge and records | display, with collectors and redaction | The current dashboard |
+| House (rooms, devices, automations, energy) | House | display first, reading from the home-automation system through an adapter. Controls come later as typed actions | new, later |
 | News, Podcasts, Reading list | Personal | display | later |
 
 ## LED without AI
@@ -150,3 +159,11 @@ The owner's rule: when AI is unavailable, LED is the base where everything stand
 - [06 Interface](06-interface.md): the shell shows domains instead of five fixed homes. Everything else on that page stands.
 - [07 Roadmap](07-migration-roadmap.md): phase 1 delivers the core, the module contract, the domain shell and the Infrastructure display modules. Knowledge and records (handbook viewer, logbook) joins phase 2, because "the base without AI" needs it early. Studio and Personal modules are display modules and can be added at any time after phase 1 without waiting for the powered ones.
 - [02 Identity](02-identity-access.md): scopes keep their names; a module's data class is an extra input to the policy table.
+
+## The House domain in short
+
+- **Connect, do not rebuild.** A home-automation system (see [14](14-landscape.md#home-automation)) already knows thousands of devices. LED reads rooms, devices, states and automations from it through one adapter and shows them as things, with stewards and signals like everything else.
+- **Data class personal.** Presence, door and camera data say when someone is at home. Nothing from House goes to a model provider unless the owner allows it, per room or per thing.
+- **Controls are typed actions with a risk class.** A lamp or a scene is low. Heating schedules are medium. A lock, an alarm, a garage door or anything that opens the house is high: a person confirms it with a passkey, and the Concierge can never do it, in any mode.
+- **Safety signals pass everything.** Smoke, water and alarm signals are severity 1 and ignore quiet hours. LED is a second route for them, never the only one: the home system and the devices themselves keep their own alarms.
+- **Not in the first phases.** House is a display module that can be added after phase 2 without touching the powered modules.

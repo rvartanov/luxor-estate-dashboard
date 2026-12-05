@@ -74,7 +74,6 @@ Risk classes behind actions: (L) low, (M) medium, (H) high, as in [02](02-identi
 | **Container** | Image and version, state, health check, restarts, resources | Actions: restart (M) |
 | **Database** | Engine and version, size and growth, connections, last backup, named counts the owner chose | Thresholds; which counts to show |
 | **Backup set** | What it covers, where it goes, last success, size, age against expectation, last restore test, drift between copies | Expected age; thresholds. Actions: run now (L), run a restore test (M) |
-| **Home device** | Available or not, battery, last seen, firmware | Hand-kept facts. Controls belong to a later Home module |
 
 ### AI
 
@@ -128,6 +127,21 @@ Risk classes behind actions: (L) low, (M) medium, (H) high, as in [02](02-identi
 | **Note** | Free text on any thing, by a person, an agent or the Concierge, with author and time | Edit and delete by its author or the owner |
 | **Log stream** | Recent lines of a service or job, redacted, with search and time range | How long it is kept; redaction rules |
 | **Logbook entry** | Who did what to which thing, through which channel, with what result | Never |
+
+### House
+
+| Kind | Shows | Can be changed / actions |
+|---|---|---|
+| **Home hub** (the home-automation system) | Reachable, version, update available, number of devices and how many are unavailable, last backup, the service and computer it runs on | Connection (H, through the vault); which rooms and kinds LED reads |
+| **Room / area** | Its devices; temperature, humidity and air quality where measured; lights on; open doors and windows; presence where the owner allows it | Name, order, steward; whether presence is shown |
+| **Home device** (lamp, plug, thermostat, sensor, blind, speaker, appliance) | Available or not, state, battery, last seen, firmware, room, how it is connected | Room, name, importance. Actions, later: switch or set (L) |
+| **Lock, alarm, garage door, gate** | State, last change and by what, battery | Actions, later: open, unlock, disarm (H, a person only); close, lock, arm (M) |
+| **Camera** | Online or not, last motion time. No images in LED: a link to the home system | — |
+| **Automation** | On or off, last run and result, what triggers it, which devices it touches | On or off (L). Editing stays in the home system |
+| **Scene** | Which devices and states it sets | Action, later: activate (L) |
+| **Energy meter, solar, battery, charger** | Use and return now, today and this month, cost where a price is known, peak, state of charge | Price and tariff kept by hand; thresholds |
+
+House carries the data class **personal**, like the Personal domain. The home-automation system stays the place where devices are paired and automations are written.
 
 ### Personal
 

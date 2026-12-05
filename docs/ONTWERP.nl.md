@@ -28,9 +28,16 @@ LED is ingedeeld in domeinen. Een domein beantwoordt één vraag van de eigenaar
 | **Studio** | Wat maken we, en hoe ver is het? | Projecten, repo's en CI, releases, huisstijl en artwork, ideeën |
 | **Beveiliging en privacy** | Wie kan waarbij, wat staat open, en wat verlaat mijn estate? | De kluis, toegang, wat van buiten bereikbaar is, privacy, wat verloopt |
 | **Kennis en logboek** | Hoe werkt dit, waarom besloten we dat, en wat is er gebeurd? | Handboek, draaiboeken, besluiten, het logboek, logs |
+| **Huis** | Wat doet mijn huis, en is het veilig, comfortabel en zuinig? | Domotica: kamers, apparaten en sensoren, automatiseringen en scènes, energie. Gelezen uit het domoticasysteem dat er al is; LED vervangt dat niet |
 | **Persoonlijk** | Wat is voor mij? | Nieuws, podcasts, leeslijst, en wat er later bij komt |
 
 Alles buiten een kleine kern is een **module** die aan of uit kan en in één domein thuishoort. Domeinen, tabs en volgorde zijn instellingen, geen code. De volledige uitwerking staat in [Domeinen en modules](design/11-domains.md).
+
+**Huis in het kort.** Netwerkapparatuur blijft bij Infrastructuur; lampen, sensoren, thermostaat, sloten en de energiemeter horen bij Huis. Gegevens over aanwezigheid gaan nooit naar een AI-aanbieder zonder jouw toestemming. Een lamp schakelen is een kleine handeling; een slot of alarm openen kan alleen een mens, met passkey, en de Conciërge nooit. Rook-, water- en alarmmeldingen gaan altijd door, ook in stille uren.
+
+## Wat bestaat er al
+
+LED als geheel hebben we niet gevonden: wel zeven families die elk een deel doen (startpagina's, monitoring, thuisserver-platforms, aanmelden en kluizen, catalogi, AI- en agentbeheer, domotica). Wat ze bieden, wat LED ervan leert en waar LED op aansluit in plaats van het na te bouwen staat in [Landschap](design/14-landscape.md).
 
 ## Objecten, beheerders en signalen
 

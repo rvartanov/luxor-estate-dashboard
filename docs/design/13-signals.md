@@ -58,6 +58,12 @@ Keeping them apart is the point. A signal exists whether or not anyone was told;
 | Person, access | New sign-in device; recovery used; passkey added or removed; failed sign-ins |
 | Document, runbook | Past its review date; linked thing no longer exists |
 | Project, repository | A pull request waits for the owner longer than N days; pipeline failing on the main branch; license missing |
+| Home hub | Unreachable; update available longer than N days; backup late |
+| Home device | Unavailable longer than N hours; battery low; firmware update available (severity 4) |
+| Smoke, water, alarm sensor | Triggered: severity 1, passes quiet hours, never grouped away. LED is a second route, not the only one |
+| Door, window, lock | Open or unlocked longer than N (off until the owner switches it on) |
+| Automation | Failed; did not run when expected |
+| Energy | Use far above the usual for this hour and day; return stopped while the sun shines; price threshold |
 | Feed (personal) | Has not updated in N days (severity 4 only, never pushed) |
 | LED itself | A source went silent; a module is down; backup of LED late; audit checkpoint missed; a signal could not be delivered |
 

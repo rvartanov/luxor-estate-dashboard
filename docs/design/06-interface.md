@@ -8,7 +8,7 @@ LED uses the MegaVibe design system and follows the interface decisions made in 
 
 One shell for the whole product. The separate shells of Laddy and Secrets Service go.
 
-- **Domains, not fixed homes.** LED is organised in domains: Reception in front, then Infrastructure, AI, Studio, Security and privacy, Knowledge and records, and Personal. The division, the words and the tabs per domain are in [11 Domains and modules](11-domains.md). On a wide screen the domains are the top bar. On a phone the bottom bar holds Reception, three pinned domains and "All", with icon and name, as in VibeSynergy. No hamburger for the main destinations.
+- **Domains, not fixed homes.** LED is organised in domains: Reception in front, then Infrastructure, AI, Studio, Security and privacy, Knowledge and records, House, and Personal. The division, the words and the tabs per domain are in [11 Domains and modules](11-domains.md). On a wide screen the domains are the top bar. On a phone the bottom bar holds Reception, three pinned domains and "All", with icon and name, as in VibeSynergy. No hamburger for the main destinations.
 - Each domain has at most five tabs in one row.
 
 - **Header**: the LED mark, search, the bell ("Waiting for you", with a count), the Concierge button, and More. On a phone the header is one row with the mark, the bell, the Concierge button and More; search moves into More.
@@ -72,6 +72,7 @@ The family story writes itself: **Luxor is a hotel, and the staff run it.**
 | (new) the caretaker with a clipboard | Walks the rounds | Infrastructure |
 | (new) the architect at a drawing table | Designs the next wing | Studio |
 | (new) the archivist | Keeps the books | Knowledge and records |
+| (new) the housekeeper with a ring of keys | Keeps the rooms | House |
 | (new) the guest in the lounge | Reads the paper | Personal |
 
 Rules, to be added to the design system as "Phosphor pixel":

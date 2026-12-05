@@ -2,6 +2,9 @@
 
 ## Unreleased / Niet uitgebracht
 
+- Added the House domain (home automation) and a survey of existing products with what LED learns from them.
+- Het domein Huis (domotica) toegevoegd, en een overzicht van bestaande producten met wat LED ervan leert.
+
 - Defined a standalone LED product, adapter boundaries and optional installation bundle.
 - Zelfstandig LED-product beschreven, inclusief grenzen voor koppelingen en de optionele installatiebundel.
 
