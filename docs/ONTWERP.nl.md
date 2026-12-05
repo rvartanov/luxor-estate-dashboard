@@ -32,6 +32,10 @@ LED is ingedeeld in domeinen. Een domein beantwoordt één vraag van de eigenaar
 | **Huis** | Wat doet mijn huis, en is het veilig, comfortabel en zuinig? | Domotica: kamers, apparaten en sensoren, automatiseringen en scènes, energie. Gelezen uit het domoticasysteem dat er al is; LED vervangt dat niet |
 | **Lounge** | Wat lees, kijk en luister ik? | Nieuws, podcasts, leeslijst, en wat er later bij komt |
 
+**Twee groepen.** De domeinen staan onder twee kopjes: **Estate** (wat ik beheer: Infrastructuur, AI, Studio, Beveiliging en privacy, Kennis en logboek) en **Privé** (mijn leven: Geheugen, Huis, Lounge). Alles onder Privé is dicht voor AI-aanbieders buiten het estate, tenzij jij het opent.
+
+**Twee soorten domeinen.** In een **dingdomein** wonen dingen (Infrastructuur, AI, Studio, Geheugen, Huis, Lounge). Een **kijkdomein** kijkt met één vraag over alle dingen heen: Beveiliging en privacy ("wie kan erbij, wat verloopt er") en Kennis en logboek ("wat staat erover geschreven, wat is ermee gebeurd"). Een certificaat woont in Infrastructuur; Beveiliging toont hetzelfde certificaat onder "verloopt binnenkort". Geen kopie, maar een tweede manier van kijken. Bij een nieuw soort ding kies je dus alleen in welk dingdomein het woont.
+
 Alles buiten een kleine kern is een **module** die aan of uit kan en in één domein thuishoort. Domeinen, tabs en volgorde zijn instellingen, geen code. De volledige uitwerking staat in [Domeinen en modules](design/11-domains.md).
 
 **Geheugen in het kort.** Kennis en logboek gaat over het estate, Lounge over wat je leest en luistert, Geheugen over de mensen zelf. Elk feit heeft een bron en een datum; wat een AI voorstelt blijft "onbevestigd" tot jij het aanneemt. Standaard gaat hier niets naar een AI-aanbieder buiten het estate; een lokaal model mag wel. Agents stellen een vraag en krijgen de passages die antwoord geven, geen bestanden. Elke eigenaar heeft een eigen ruimte. "Vergeet dit" haalt iets echt overal weg en kan alleen een mens. Zonder AI is het een wiki met zoeken. De bestanden blijven staan waar ze staan; LED kopieert ze niet.

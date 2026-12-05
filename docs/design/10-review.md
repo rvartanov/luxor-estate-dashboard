@@ -65,7 +65,7 @@ Documents 11 to 14 and the new threat-model section were reviewed by Codex (Astr
 | 7 | Safety signals could be delayed, lowered, muted or buried | Adopted: a fixed safety category ([15 §7](15-safeguards.md#7-safety-signals)) |
 | 8 | The module contract equated "changes nothing" with "safe" | Adopted: two axes, exact switch-off behaviour, a registration gate ([15 §8](15-safeguards.md#8-modules-stated-more-exactly)) |
 | 9 | Action classes undermined the policy (roll-back, pipeline re-run, agent scopes) | Adopted, with a full action catalogue as a phase 0 deliverable |
-| 10 | The domain division was not shown to be complete or free of overlap | Adopted: one identity per thing, two linked things for two purposes, a table of hard cases ([15 §9](15-safeguards.md#9-where-things-live-the-hard-cases)). The grouping and naming of domains is still with the owner |
+| 10 | The domain division was not shown to be complete or free of overlap | Adopted: one identity per thing, two linked things for two purposes, a table of hard cases ([15 §9](15-safeguards.md#9-where-things-live-the-hard-cases)). The owner then decided the grouping (Estate and Private), the two sorts of domain (thing and view) and the name Lounge; these are in 11 and have not been reviewed |
 | 11 | Daily phone use was only navigation; search was placed inconsistently | Adopted: search in the header everywhere; six flows as acceptance tests ([15 §10](15-safeguards.md#10-daily-use-on-a-phone-flows-that-must-pass)) |
 | 12 | Repository files and container labels could become authority | Adopted: suggestions only, staged, accepted by a person |
 | 13 | Scorecards, imported monitors, intended state and outside checks lacked rules | Adopted as advised |

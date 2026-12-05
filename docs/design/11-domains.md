@@ -45,6 +45,48 @@ Memory was added the same day, when the owner asked for a domain for the persona
 
 **A naming rule.** The domain is called **House**, never "Home", because "home domain" already means the one domain a thing lives in. In Dutch there is no clash: Huis and thuisdomein. The list can grow (a domain is a small description file, not code), but slowly: a new domain is justified only when things keep arriving that answer none of the existing questions. More detail belongs in modules and labels, not in more domains.
 
+### Two groups
+
+Decided by the owner on 5 December 2026, to keep eight domains easy to oversee. Reception stands in front of both.
+
+| Group | Domains | In a word |
+|---|---|---|
+| **Estate / Estate** (what I manage) | Infrastructure | it runs |
+| | AI | it works for me |
+| | Studio | we make it |
+| | Security and privacy | who may do what |
+| | Knowledge and records | how it works, what happened |
+| **Private / Privé** (my life) | Memory | about me |
+| | House | where I live |
+| | Lounge | what I read and listen to |
+
+The groups are headings in the "All" list and dividers in the wide bar. They are not a level in the model: a thing belongs to a domain, never to a group. One rule hangs on them: everything under Private is closed to model providers outside the estate unless the owner opens it ([15](15-safeguards.md#4-data-classes-travel-with-the-data)).
+
+### Two sorts of domain
+
+This is what keeps domains from overlapping.
+
+- A **thing domain / dingdomein** is where things live: Infrastructure, AI, Studio, Memory, House, Lounge. Every kind of thing has its home in exactly one of them.
+- A **view domain / kijkdomein** looks across all things with one question. There are two:
+  - **Security and privacy** asks of every thing: who can reach it, what is exposed, what expires?
+  - **Knowledge and records** asks of every thing: what is written about it, and what happened to it?
+
+A view domain shows things that live elsewhere, as lists that link to the thing's own page. A certificate lives in Infrastructure and is managed there; Security and privacy shows the same certificate under "expires soon". It is not a copy and not a second place: it is a second way of looking.
+
+A view domain owns only the few kinds that belong nowhere else:
+
+| View domain | Owns | Shows from everywhere |
+|---|---|---|
+| Security and privacy | The vault and its entries; access (people, passkeys, tokens, grants); data policies | Exposure, things that expire, findings, updates pending, backups and restore tests |
+| Knowledge and records | The handbook, runbooks, decisions, notes; the logbook | The documents, log and history of every thing |
+
+What this gives:
+
+- **A new kind needs one choice**: in which thing domain does it live? Both views then work for it without extra design.
+- The question "is this Security or Infrastructure?" disappears. If it can be managed, it lives in a thing domain; Security looks at it.
+- A view never shows more than the person may read in the thing's own domain. A view domain gives no access of its own.
+- A new view domain (for example "Costs") can be added later the same way, without moving a single thing.
+
 ### Where does it go? The test cases
 
 The division was checked against the awkward cases. Each has one home and links to its neighbours.
@@ -77,7 +119,7 @@ The division was checked against the awkward cases. Each has one home and links 
 | A podcast, a news feed | Lounge | Never sent to a model provider unless the owner allows that for the module |
 | A decision ("we use SQLite") | Knowledge and records | Linked from the project in Studio |
 
-Rule behind the table: **home is where the thing is managed; everywhere else it is a link to the same page.** There is still one page per thing.
+Rule behind the table, and the first rule of the whole division: **a thing lives where it is managed; everywhere else it is a link to the same page.** There is still one page per thing.
 
 ### Tabs per domain
 
@@ -102,7 +144,7 @@ Dutch short names for the bar: Receptie, Infra, AI, Studio, Beveiliging, Kennis,
 VibeSynergy's rule stays: five places in the bar, no hamburger for the main ones.
 
 - **Wide screen**: the domains are the top bar. When they no longer fit at the current width and language, the bar shows the pinned ones and "All", as on the phone. Nothing is ever cut off or scrolled sideways.
-- **Phone**: the bottom bar holds **Reception, three domains the owner pinned, and "All"**. "All" opens the full list of domains as large rows with their status (how many open incidents, how many items waiting). The default pins are Infrastructure, AI and Security and privacy.
+- **Phone**: the bottom bar holds **Reception, three domains the owner pinned, and "All"**. "All" opens the full list of domains under the two headings Estate and Private, as large rows with their status (how many open incidents, how many items waiting). The default pins are Infrastructure, AI and Security and privacy.
 - Search, the bell and the Concierge button stay in the header on every page.
 
 ## Modules
