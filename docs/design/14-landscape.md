@@ -6,6 +6,8 @@ Added on 5 December 2026 on the owner's question: does the idea of LED already e
 
 **How this was made, and how far to trust it.** A survey of public comparison articles and project pages on one evening, plus general knowledge of the better-known projects. No product was installed or tested. Many of the articles are written by vendors or by sites that earn from recommendations. Before LED adopts a format, connects to a product or depends on one, that product's own documentation and current state are checked first. Sources are listed at the end.
 
+> Reviewed on 5 December 2026. [15 Safeguards](15-safeguards.md) supplies the mechanisms behind this page and decides where the two disagree.
+
 ## The short answer
 
 LED as a whole was not found: one place for hardware, services, routes, secrets, AI providers, agents, projects, knowledge, the house and personal feeds, with one sign-in for people and agents, that also works without AI.
@@ -127,7 +129,9 @@ Cockpit, Portainer, Proxmox, Webmin.
 
 They manage one machine or one cluster in depth, often with a terminal in the browser. LED links into them ("open in…") from the thing's page and does not copy them. LED keeps its own rule: typed actions only, no free command line.
 
-## What only LED does
+## What LED combines
+
+Not found together in one product in this survey. That is a statement about the survey, not proof that no such product exists.
 
 - One identity and one policy table for people **and** agents, across every domain.
 - Every thing, in any domain, has a steward, and signals go to that steward, who may be an agent.
@@ -153,7 +157,7 @@ They manage one machine or one cluster in depth, often with a terminal in the br
 | L12 | Own routing in `led-egress`, or behind an existing gateway | Decide at phase 4 |
 | L13 | Location as a fact for every thing | Later |
 
-"Proposed" means: recommended by this design, not yet confirmed by the owner.
+"Proposed" meant: recommended by this design, not yet confirmed by the owner. **After the second review the decisions per lesson are in [15](15-safeguards.md#11-lessons-from-the-landscape-after-review); that table replaces the status column above.** "Sign in with LED" (L11) is no longer part of this design.
 
 ## Sources
 

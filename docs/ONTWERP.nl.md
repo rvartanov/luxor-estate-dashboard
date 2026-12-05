@@ -85,6 +85,19 @@ Een fase is klaar als de toets slaagt, niet als de code er staat.
 
 Zie de tabel met tien beslissingen in het [ontwerpoverzicht](design/README.md#decisions-that-need-the-owner). Bij elke staat een advies; het ontwerp gaat van dat advies uit tot je anders beslist.
 
+## Waarborgen na de tweede beoordeling
+
+Astra beoordeelde op 5 december ook de domeinen, de inventaris, de signalen en het landschap: "nog niet klaar", vijftien bevindingen. Alle zijn verwerkt in [Waarborgen](design/15-safeguards.md). De belangrijkste:
+
+- **Verantwoordelijk zijn geeft geen rechten.** Beheerder of volger van een ding zijn bepaalt alleen wie een signaal krijgt, niet wie iets mag zien of goedkeuren.
+- **Een handeling telt naar wat ze veroorzaakt.** Een scène die een deur ontgrendelt is zwaar, hoe ze ook heet. Dichtdoen is lichter dan opendoen.
+- **Geheugen krijgt een eigen bewaker**, zoals de kluis: jouw ruimte gaat alleen open met jouw passkey, en er is een leesbudget dat te klein is om het archief te kopiëren.
+- **Het privacyniveau reist mee** met samenvattingen, chatberichten en notities. Verzamelingen met gegevens van anderen (mail, berichten, foto's) gaan nooit naar een aanbieder buiten het estate.
+- **Vergeten is een vast verloop** met een lijst die voorkomt dat iets terugkomt na opnieuw inlezen of terugzetten.
+- **Een signaal geeft geen opdracht.** Een agent handelt alleen zelf volgens een regel die jij hebt goedgekeurd.
+- **Rook, water, gas en alarm** gaan altijd voor en blijven doormelden tot het veilig is.
+- **Huis en Geheugen komen elk achter eigen toetsen**, los van de fasen 1 tot 8.
+
 ## Onafhankelijke beoordeling
 
 Het eerste concept is dezelfde dag beoordeeld door Codex (model Astra). Het oordeel was: nog niet klaar, de sterkste veiligheidsbeloftes gingen verder dan wat het ontwerp waarmaakte. Alle acht bevindingen zijn verwerkt; wat er met elk punt is gedaan staat in het [reviewverslag](design/10-review.md). Nieuw sindsdien: een [dreigingsmodel](design/08-threat-model.md) dat ook zegt wat LED níet belooft, en [gebruiksscenario's](design/09-journeys.md) waar elke versie aan moet voldoen.

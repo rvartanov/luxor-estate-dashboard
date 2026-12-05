@@ -4,6 +4,8 @@
 
 Added on 5 December 2026 on the owner's request: for every part of LED, what can it be, what does it show, and what can be changed. This is the catalogue the module builders work from. It extends the short list in [03](03-modules.md#resources) and uses the words of [11](11-domains.md). How things ask for attention is in [13 Signals and notifications](13-signals.md).
 
+> Reviewed on 5 December 2026. [15 Safeguards](15-safeguards.md) supplies the mechanisms behind this page and decides where the two disagree.
+
 ## The levels
 
 | Level | What it is | Shows | Can be changed |
@@ -19,10 +21,11 @@ Every estate, domain and thing can have people or agents attached, in three role
 
 | Role (EN / NL) | Means | Gets |
 |---|---|---|
-| **Owner / Eigenaar** | Decides about it | Approvals; escalations |
+| **Accountable / Verantwoordelijke** | Decides about it. Always a person | Escalations. Approvals follow the policy table, not this role |
 | **Steward / Beheerder** | Keeps it working. A person or an agent | Its signals first; tasks that follow from them |
 | **Follower / Volger** | Wants to know | Its signals as information |
 
+- These roles say where signals go. They give **no access and no authority**: see [15](15-safeguards.md#1-three-things-that-were-mixed-up).
 - A thing without a steward inherits one from its parent, then its module, then its domain, then the estate owner. The page always shows who it resolved to and from where.
 - A thing marked **important** must have a steward of its own. If it has none, that is itself a signal ("no steward"). A domain must always have at least one steward.
 - An agent can be a steward. Its signals then arrive as tasks through the Hub, with a time limit after which a person is asked.
@@ -67,7 +70,7 @@ Risk classes behind actions: (L) low, (M) medium, (H) high, as in [02](02-identi
 | **Domain name** | Registrar, expiry date, automatic renewal, name servers, registered contacts present or missing, DNS records, which routes and services use it, stewards | Stewards; renewal reminders; notes. Later, with a registrar adapter: change a DNS record (H) |
 | **DNS record** | Name, type, value, where it points inside the estate, whether it still resolves as expected | Through the domain name |
 | **Certificate** | Names covered, issuer, expiry, how it renews, last renewal result, which routes use it | Reminders. Action: renew now (L) |
-| **Route** | Host name and path, target service, access level (local, private, public), state, certificate, last change and by whom | Through preview and apply (M; public H); roll back (M) |
+| **Route** | Host name and path, target service, access level (local, private, public), state, certificate, last change and by whom | Through preview and apply (M; public H); roll back (the class of the state it restores) |
 | **Service** | Running or not, since when, restarts, version, port, health check result, memory and processor use, the app or project it belongs to, its log | Health check settings; thresholds. Actions: restart (M), stop or start (M) |
 | **Application** | Address to open it, icon, description, version, the services, database, routes and backups behind it, its project in Studio | Catalogue entry (name, icon, description, order); links |
 | **Scheduled job / timer** | Schedule, last run, result and duration, next run, expected interval | Expected interval; thresholds. Action: run now (L or M, per job) |
@@ -83,7 +86,7 @@ Risk classes behind actions: (L) low, (M) medium, (H) high, as in [02](02-identi
 | **Subscription or allowance** | Plan, period, used and remaining where reported, reset date, price | Reminders; hand-kept price and renewal date |
 | **Model** | Provider, capabilities as tested (tools, structured answers, context size), price per unit where known, who uses it | Role assignment (conversation, background, fallback); "local only" marks |
 | **Local model runtime** | Running, models loaded, queue, memory, speed, which accelerator | Thresholds. Actions: load or unload a model (L), restart (M) |
-| **Agent** | Presence (active, idle, stale, offline, disabled), what it is working on, owner, role description, proven capabilities, current model, limits, tokens (count and expiry), usage and cost, recent results, things it is steward of | Description; limits; scopes; stewardships. Actions: pause (L), disable (M), revoke its tokens (M) |
+| **Agent** | Presence (active, idle, stale, offline, disabled), what it is working on, owner, role description, proven capabilities, current model, limits, tokens (count and expiry), usage and cost, recent results, things it is steward of | Description; limits and scopes (narrowing only; widening is a new grant by a person, H); stewardships. Actions: pause (L), disable (M), revoke its tokens (M) |
 | **Agent session** | Where it runs, since when, last activity, context use where reported | Action: end it (L), where the platform allows |
 | **Task** | Request, author, assignee, state, deadline, budget used, steps and results | Priority, deadline, assignee, budget. Actions: approve, cancel, reassign |
 | **Thread** | Members, last activity, linked tasks and things | Members; archive |
@@ -97,7 +100,7 @@ Risk classes behind actions: (L) low, (M) medium, (H) high, as in [02](02-identi
 |---|---|---|
 | **Project** | Goal, state (idea, design, alpha, beta, live, retired), owner and stewards, repositories, running services, roadmap position, open decisions, last release, what waits for the owner | State; goal; links; stewards |
 | **Repository** | Where it is hosted, public or private, default branch, last change, open pull requests and issues (counts, and those that wait for the owner), mirror state, license present or missing | Links; which counts matter |
-| **Pipeline (CI)** | Last run and result per branch, duration trend, queue | Action: run again (L) |
+| **Pipeline (CI)** | Last run and result per branch, duration trend, queue | Action: run again (L only when the pipeline has no deploy, publish or spending step; otherwise M) |
 | **Pull request, issue** | Title, state, who it waits for, age | Read from the host. Changes happen at the host |
 | **Release** | Version, date, kind (alpha, beta, stable), what changed, where it is deployed | Deployment marks (kept by hand or by a push from the release job) |
 | **Design system** | Version, which products vendor which version, drift found | — |
@@ -138,7 +141,7 @@ Risk classes behind actions: (L) low, (M) medium, (H) high, as in [02](02-identi
 | **Timeline event** | What, when, where, who, the items behind it | Correct; hide from the timeline |
 | **Contact** (another person) | Name, how the owner knows them, how to reach them, last contact, notes | Notes; merge duplicates. Marked as other people's data |
 | **Collection** (mail archive, photo library, documents, messages, an export from a service) | What it holds, number of items, size, period covered, last addition, the job that fills it, its sensitivity, which agents and providers may read it | Sensitivity; who may read (H); how long items are kept |
-| **Item** (a document, a photo, a message, a recording) | A preview where sensible, date, collection, what was extracted from it, where the original is | Label; link to a topic; forget (H, a person only) |
+| **Record** (a document, a photo, a message, a recording) | A preview where sensible, date, collection, what was extracted from it, where the original is | Label; link to a topic; forget (H, a person only) |
 | **Memory bank** (an index agents can ask) | What it is built from, number of entries, when it was last rebuilt, who asked it and how often | Rebuild (L); which collections feed it (H); who may ask it (H) |
 | **Agent memory about the owner** | The notes an agent keeps on the owner's preferences and agreements, per agent | Read, correct, delete, by the owner |
 | **Curation queue** | Proposed facts, merges and pages that wait for a person | Accept, change, reject |
@@ -152,10 +155,10 @@ Memory carries the data class **intimate**. See [11](11-domains.md#the-memory-do
 | **Home hub** (the home-automation system) | Reachable, version, update available, number of devices and how many are unavailable, last backup, the service and computer it runs on | Connection (H, through the vault); which rooms and kinds LED reads |
 | **Room / area** | Its devices; temperature, humidity and air quality where measured; lights on; open doors and windows; presence where the owner allows it | Name, order, steward; whether presence is shown |
 | **Home device** (lamp, plug, thermostat, sensor, blind, speaker, appliance) | Available or not, state, battery, last seen, firmware, room, how it is connected | Room, name, importance. Actions, later: switch or set (L) |
-| **Lock, alarm, garage door, gate** | State, last change and by what, battery | Actions, later: open, unlock, disarm (H, a person only); close, lock, arm (M) |
+| **Lock, alarm, garage door, gate** | State, last change and by what, battery | Actions, later: open, unlock, disarm (H, a person only); close, lock, arm (M). Direction decides: see [15](15-safeguards.md#2-actions-are-classed-by-what-they-cause) |
 | **Camera** | Online or not, last motion time. No images in LED: a link to the home system | — |
-| **Automation** | On or off, last run and result, what triggers it, which devices it touches | On or off (L). Editing stays in the home system |
-| **Scene** | Which devices and states it sets | Action, later: activate (L) |
+| **Automation** | On or off, last run and result, what triggers it, which devices it touches | On or off (the class of what the automation does; unknown effects are refused). Editing stays in the home system |
+| **Scene** | Which devices and states it sets | Action, later: activate (the highest class of anything it sets) |
 | **Energy meter, solar, battery, charger** | Use and return now, today and this month, cost where a price is known, peak, state of charge | Price and tariff kept by hand; thresholds |
 
 House carries the data class **personal**, like the Personal domain. The home-automation system stays the place where devices are paired and automations are written.

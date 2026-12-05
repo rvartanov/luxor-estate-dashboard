@@ -50,6 +50,30 @@ On scope: the reviewer advised proving one useful read-only installation before 
 
 [11 Domains and modules](11-domains.md) was written after the review, on the owner's request for a domain division, full modularity and LED as the base without AI. It changes how the interface is organised, not the security design. [12 Inventory of objects](12-inventory.md) and [13 Signals and notifications](13-signals.md) were added the same evening. On the owner's question the House domain (home automation) and the Memory domain (the personal database) were added to 11 to 13, with a section in the threat model, and [14 Landscape](14-landscape.md) records a survey of existing products. None of the four has been reviewed independently, and the survey rests on public comparison articles and project pages, not on running the products.
 
+## Second review, 5 December 2026
+
+Documents 11 to 14 and the new threat-model section were reviewed by Codex (Astra, read-only) with the owner's standing permission for a review after a large round of changes. Verdict: "Not ready to freeze." Fifteen findings, nine high. All were adopted; the mechanisms are in [15 Safeguards](15-safeguards.md).
+
+| # | Finding | Decision |
+|---|---|---|
+| 1 | House: a scene or automation could unlock or disarm at low risk | Adopted: actions classed by effect, unknown effects refused, approval bound to the revision ([15 §2](15-safeguards.md#2-actions-are-classed-by-what-they-cause)) |
+| 2 | Memory: "no bulk path" did not hold against a taken-over gateway | Adopted: a guarding worker, opening by passkey, read budgets; the remaining exposure stated ([15 §3](15-safeguards.md#3-memory-has-its-own-guard)) |
+| 3 | Responsibility and authorization were mixed; signals bypassed access checks | Adopted: three separate concepts; access checked before routing, search, counts and events ([15 §1](15-safeguards.md#1-three-things-that-were-mixed-up)) |
+| 4 | Data classes had no enforcement for derived content | Adopted: precedence, inheritance through labels, conversation-level restriction, local models under the same rules, other people's data ([15 §4](15-safeguards.md#4-data-classes-travel-with-the-data)) |
+| 5 | Forgetting was a report, not a mechanism | Adopted: lineage, durable jobs, a list of forgotten items ([15 §5](15-safeguards.md#5-forgetting-is-a-protocol)) |
+| 6 | A signal turned into an agent task was an execution trigger | Adopted: information or draft by default; standing rules approved by the owner ([15 §6](15-safeguards.md#6-a-signal-does-not-give-orders)) |
+| 7 | Safety signals could be delayed, lowered, muted or buried | Adopted: a fixed safety category ([15 §7](15-safeguards.md#7-safety-signals)) |
+| 8 | The module contract equated "changes nothing" with "safe" | Adopted: two axes, exact switch-off behaviour, a registration gate ([15 §8](15-safeguards.md#8-modules-stated-more-exactly)) |
+| 9 | Action classes undermined the policy (roll-back, pipeline re-run, agent scopes) | Adopted, with a full action catalogue as a phase 0 deliverable |
+| 10 | The domain division was not shown to be complete or free of overlap | Adopted: one identity per thing, two linked things for two purposes, a table of hard cases ([15 §9](15-safeguards.md#9-where-things-live-the-hard-cases)). The grouping and naming of domains is still with the owner |
+| 11 | Daily phone use was only navigation; search was placed inconsistently | Adopted: search in the header everywhere; six flows as acceptance tests ([15 §10](15-safeguards.md#10-daily-use-on-a-phone-flows-that-must-pass)) |
+| 12 | Repository files and container labels could become authority | Adopted: suggestions only, staged, accepted by a person |
+| 13 | Scorecards, imported monitors, intended state and outside checks lacked rules | Adopted as advised |
+| 14 | The survey could not carry architectural expansion or uniqueness claims | Adopted: L10 deferred, L11 removed from this design, L12 conditional, the claim softened |
+| 15 | Memory and House changed security scope without gates; phases were spread over pages | Adopted: separate gates, one place in the roadmap, irreversible actions supported |
+
+Document 15 itself has not been reviewed.
+
 ## Not yet reviewed
 
 - The revised version itself has not had a second independent pass.

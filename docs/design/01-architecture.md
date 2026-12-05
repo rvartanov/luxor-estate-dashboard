@@ -42,6 +42,8 @@ Three options were weighed.
 | `led-concierge` | unprivileged user, no network | The model loop and chat streams | Hold any right beyond its LED token; hold a provider credential; reach the network or the other workers |
 | `led-egress` | unprivileged user with outbound network | Calls to model providers and to hosted adapter APIs, each to a pinned destination with the credential the vault releases for exactly that destination | Call a destination that is not registered; follow a redirect to another host; return a credential to its caller |
 
+Added after the second review: a worker **`led-memory`** guards the personal database in the same way the vault guards secrets, and controls in the House domain run through a worker that verifies the passkey confirmation itself. Both are specified in [15 Safeguards](15-safeguards.md) and exist only from their own gates onward.
+
 Rules between processes:
 
 - Workers listen on Unix sockets in a private directory. Each side checks the peer's Unix user. There are no network listeners except the gateway on loopback and Caddy.

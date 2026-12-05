@@ -2,6 +2,9 @@
 
 ## Unreleased / Niet uitgebracht
 
+- Second independent review of the domain, inventory, signal and landscape pages; all fifteen findings adopted in a new Safeguards page.
+- Tweede onafhankelijke beoordeling van de pagina's over domeinen, inventaris, signalen en landschap; alle vijftien bevindingen verwerkt in een nieuwe pagina Waarborgen.
+
 - Added the Memory domain (the personal database of the owners).
 - Het domein Geheugen (de persoonlijke database van de eigenaren) toegevoegd.
 

@@ -6,6 +6,8 @@ Added on 5 December 2026, after the owner asked for a well-thought-out way to or
 
 This page replaces the five fixed homes of the first draft ([06](06-interface.md#the-shell)). The pages those homes held all still exist; they now live in domains.
 
+> Reviewed on 5 December 2026. [15 Safeguards](15-safeguards.md) supplies the mechanisms behind this page and decides where the two disagree.
+
 ## The words
 
 | Word (EN / NL) | Meaning | Example |
@@ -118,7 +120,7 @@ Everything in LED except the core is a module. That is what makes it easy to cha
 | Kinds of things it adds | With their fields and their home domain |
 | Pages and tabs | What it shows |
 | Adapters | What it can read, and with what reach |
-| Actions | What it can change, each with a risk class and an undo |
+| Actions | What it can change, each with a risk class and either an undo or the declaration that it is irreversible |
 | API paths and MCP tools | With the scopes they need |
 | Settings | Editable in the interface |
 | Data class | Public, private, personal, intimate or secret. Decides what may go to a model provider and how long it is kept. Intimate is personal data about a person's life (health, money, relations, messages, other people): see [Memory](#the-memory-domain-in-short) |
@@ -127,9 +129,9 @@ Everything in LED except the core is a module. That is what makes it easy to cha
 Rules that keep it modular in practice, each enforced by a test:
 
 - A module talks to another only through the core's service layer. No reaching into another module's storage or code.
-- Switching a module off removes its pages and tools and keeps its data. Switching it on again brings everything back.
+- Switching a module off removes its pages and tools, stops its workers and jobs, revokes its credentials, and keeps its data. Switching it on again brings pages and tools back; credentials are issued anew.
 - A module cannot widen the policy table, register a high-class action without the core's review flag, or add a way around sign-in.
-- Two tiers. **Display modules** (News, Podcasts, a handbook viewer, a project list) run inside the web application with no extra rights: cheap to write, safe to add. **Powered modules** (Vault, Routes, anything that changes the system) need a worker and go through the full design gate.
+- Two tiers, for modules that read only public or private data. A module that reads personal or intimate data needs a boundary of its own ([15](15-safeguards.md#8-modules-stated-more-exactly)). **Display modules** (News, Podcasts, a handbook viewer, a project list) run inside the web application with no extra rights: cheap to write, safe to add. **Powered modules** (Vault, Routes, anything that changes the system) need a worker and go through the full design gate.
 - Domains, tabs, the status words and the pinned bar are data. Reordering, renaming or adding a domain is an edit in Settings, not a release.
 - Third-party modules stay a later, deliberate step ([03](03-modules.md#adapters)); the module contract is designed for it from the start.
 
@@ -150,7 +152,7 @@ Rules that keep it modular in practice, each enforced by a test:
 | Handbook, Runbooks, Decisions | Knowledge and records | display | An existing handbook, read from its files |
 | Logbook | Knowledge and records | core | new |
 | Logs | Knowledge and records | display, with collectors and redaction | The current dashboard |
-| Memory (profiles, facts, topics, timeline, sources) | Memory | display first, reading from the personal archive through an adapter. Writing facts and forgetting come later as typed actions | An existing personal archive, later |
+| Memory (profiles, facts, topics, timeline, sources) | Memory | its own worker, `led-memory`, reading from the personal archive. Writing facts and forgetting come later as typed actions | An existing personal archive, later |
 | House (rooms, devices, automations, energy) | House | display first, reading from the home-automation system through an adapter. Controls come later as typed actions | new, later |
 | News, Podcasts, Reading list | Personal | display | later |
 
@@ -181,13 +183,13 @@ The owner's rule: when AI is unavailable, LED is the base where everything stand
 - **Other people.** Mail, messages and photos contain other people. Their data stays inside the estate, is never used to build a page about them beyond what the owner writes, and is left out of anything shared.
 - **Forgetting is real.** "Forget this" removes an item from the archive, the indexes and every memory bank built from it, and says what could not be removed (a backup that still holds it, until it expires). It is permanent, so only a person can do it, with a passkey.
 - **Without AI it is a wiki with search.** Pages, the timeline and full-text search work on the machine itself. AI adds summaries and proposes facts.
-- **After the vault, the most valuable thing in the estate.** It gets the same care: its own entry in the [threat model](08-threat-model.md#the-personal-database), encrypted backups, and no path by which the web application alone can dump it.
-- **Not in the first phases.** A display module after phase 2; agent access only after the Hub (phase 6).
+- **After the vault, the most valuable thing in the estate.** It gets the same shape of protection: a worker of its own that holds the grants, opens a space only on the owner's passkey and keeps read budgets ([15](15-safeguards.md#3-memory-has-its-own-guard)), and its own entry in the [threat model](08-threat-model.md#the-personal-database).
+- **Not in the first phases, and behind its own gates** ([15](15-safeguards.md#12-gates-for-memory-and-house)). Until its worker exists, LED shows only the list of collections, no content.
 
 ## The House domain in short
 
-- **Connect, do not rebuild.** A home-automation system (see [14](14-landscape.md#home-automation)) already knows thousands of devices. LED reads rooms, devices, states and automations from it through one adapter and shows them as things, with stewards and signals like everything else.
+- **Connect, do not rebuild.** A home-automation system (see [14](14-landscape.md#8-home-automation)) already knows thousands of devices. LED reads rooms, devices, states and automations from it through one adapter and shows them as things, with stewards and signals like everything else.
 - **Data class personal.** Presence, door and camera data say when someone is at home. Nothing from House goes to a model provider unless the owner allows it, per room or per thing.
-- **Controls are typed actions with a risk class.** A lamp or a scene is low. Heating schedules are medium. A lock, an alarm, a garage door or anything that opens the house is high: a person confirms it with a passkey, and the Concierge can never do it, in any mode.
+- **Controls are typed actions, classed by what they cause.** A lamp is low; a scene has the class of the most serious thing it sets. Heating schedules are medium. A lock, an alarm, a garage door or anything that opens the house is high: a person confirms it with a passkey, and the Concierge can never do it, in any mode.
 - **Safety signals pass everything.** Smoke, water and alarm signals are severity 1 and ignore quiet hours. LED is a second route for them, never the only one: the home system and the devices themselves keep their own alarms.
-- **Not in the first phases.** House is a display module that can be added after phase 2 without touching the powered modules.
+- **Not in the first phases, and behind its own gates** for reading and for controls ([15](15-safeguards.md#12-gates-for-memory-and-house)).

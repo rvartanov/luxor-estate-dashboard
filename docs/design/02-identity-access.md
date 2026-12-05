@@ -15,7 +15,7 @@ LED is the only place where people and agents prove who they are. The separate l
 
 An agent is a registered identity that can outlive any model, provider or session. A session, a chat window or a model name is never an identity. Nothing is trusted because a message says who sent it.
 
-Roles for people: **owner** (everything, including people and policy), **operator** (daily work, no people or policy changes), **viewer** (read only, no secrets). The first release has one owner; the data model has the roles from the start.
+Roles for people: **owner** (everything, including people and policy, except other people's Memory spaces: see [15](15-safeguards.md#1-three-things-that-were-mixed-up)), **operator** (daily work, no people or policy changes), **viewer** (read only, no secrets). The first release has one owner; the data model has the roles from the start.
 
 ## Sign-in for people
 

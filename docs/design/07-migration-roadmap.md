@@ -51,6 +51,10 @@ A phase is done when its gate passes, not when its code exists. Every phase ship
 
 Why this order: first prove one useful, read-only LED that installs, restores and upgrades cleanly, and let it run next to the existing dashboard. Only then does LED take on power: first the vault (its code exists, it is the most sensitive part, and provider keys and adapter credentials need it), then the rest. Reading before steering, for people and for the Concierge alike.
 
+## Gates for Memory and House
+
+The domains Memory and House ([11](11-domains.md)) change what LED protects, not only how it is organised. They are not part of phases 1 to 8. Each arrives behind its own gate, in this order at the earliest: House reading after phase 2; Memory reading after phase 3 (it reuses the vault's pattern of a guarding worker); House controls and Memory for agents after phase 7; forgetting together with Memory reading. The gates and what passes them are in [15 Safeguards](15-safeguards.md#12-gates-for-memory-and-house). This section is the one place that says when; other pages point here.
+
 ## What must be true before any release is called deployed
 
 - Built from the tested commit, artefact verified.

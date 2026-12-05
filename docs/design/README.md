@@ -49,6 +49,7 @@ LED is the house where an owner finds, checks and controls everything they run: 
 | [11 Domains and modules](11-domains.md) | How LED is organised: domains, modules, the words, and LED as the base without AI |
 | [12 Inventory of objects](12-inventory.md) | Every level and every kind of thing: what it shows, what can be changed, who looks after it |
 | [13 Signals and notifications](13-signals.md) | How anything asks for attention, who is told, and how |
+| [15 Safeguards across domains](15-safeguards.md) | The mechanisms behind 11 to 14 after the second review: roles and access, action classes, the guard on Memory, data classes, forgetting, safety signals, gates |
 | [14 Landscape](14-landscape.md) | What already exists that resembles LED, what each offers, and what LED learns, connects to or leaves alone |
 
 ## Decisions that need the owner

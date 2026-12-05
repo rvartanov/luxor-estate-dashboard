@@ -53,19 +53,21 @@ This page says what LED defends, against whom, and where its promises stop. A pr
 
 ## The personal database
 
-Added on 5 December 2026 with the [Memory domain](11-domains.md#the-memory-domain-in-short). Not yet reviewed.
+Added on 5 December 2026 with the [Memory domain](11-domains.md#the-memory-domain-in-short), and corrected after the second review: the mechanisms are in [15 Safeguards](15-safeguards.md).
 
 The personal database holds what an attacker needs to impersonate, pressure or embarrass a person: identity documents, health, money, messages, and other people's data. A secret can be rotated after a leak; a life cannot.
 
 | Threat | What stops it |
 |---|---|
-| A stolen browser session dumps the archive | The web application has no bulk path: it gets pages and search results, with limits per session; the archive's files are readable only by the archive's own process |
+| A stolen browser session, or a taken-over gateway, copies the archive | Only `led-memory` reads the archive. It opens a space on the owner's passkey, which it verifies itself, and keeps read budgets the gateway cannot raise. What remains: while a space is open, an attacker in the gateway can read as that person, up to the budget |
 | An agent with a token reads far more than its task needs | Scope per collection or topic; answers as passages, not files; limits per token; every read logged; unusual volume raises a signal |
-| A model provider receives intimate data | Default deny for every provider outside the estate; the egress worker checks the data class of what it sends, not the caller's word |
+| A model provider receives intimate data, directly or inside a summary | Default deny for every provider outside the estate. The class travels with derived content as a label set by the worker that produced it; the egress worker checks that label and refuses content without one. A conversation is as restricted as the most restricted thing it read |
 | Text inside a mail or document instructs an AI that reads it | Archive content is always data. The Concierge and agents receive it marked as untrusted, and no action can be approved from inside it |
 | One owner reads another's space | Spaces are separated in storage and in the policy table; the Concierge answers with the asker's rights only |
 | A wrong or planted "fact" steers later decisions | Every fact has a source and a confirmed mark; AI proposals stay unconfirmed until a person accepts them |
-| Forgetting that does not forget | The forget action reports per store what was removed and what remains until a backup expires |
+| Forgetting that does not forget | Lineage from every derived entry to its source, a durable deletion job, and a list of forgotten items that blocks re-import, re-index and restore ([15](15-safeguards.md#5-forgetting-is-a-protocol)) |
+| A scene or automation hides an unlock or a disarm | Actions are classed by their effects; unknown effects are refused ([15](15-safeguards.md#2-actions-are-classed-by-what-they-cause)) |
+| A source that may raise signals uses them to make an agent act | A signal gives no orders ([15](15-safeguards.md#6-a-signal-does-not-give-orders)) |
 
 What LED does not promise here: that data already sent to a provider with the owner's consent can be recalled, or that a backup made before a "forget" is clean before it expires.
 

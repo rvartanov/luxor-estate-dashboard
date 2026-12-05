@@ -4,6 +4,8 @@
 
 Added on 5 December 2026 on the owner's request: a notification and signal system that fits every object in the [inventory](12-inventory.md). It replaces the separate treatment of incidents, "needs you" items and notifications in [03](03-modules.md#reception-what-needs-you) with one model. Those remain as kinds of signal.
 
+> Reviewed on 5 December 2026. [15 Safeguards](15-safeguards.md) supplies the mechanisms behind this page and decides where the two disagree.
+
 ## Two words
 
 - A **signal / signaal** is anything in LED that asks for attention. It is always about one thing (or the estate itself), it lives in LED, and it has a state.
@@ -64,7 +66,7 @@ Keeping them apart is the point. A signal exists whether or not anyone was told;
 | Curation queue | More than N items waiting (severity 4, in the digest only) |
 | Home hub | Unreachable; update available longer than N days; backup late |
 | Home device | Unavailable longer than N hours; battery low; firmware update available (severity 4) |
-| Smoke, water, alarm sensor | Triggered: severity 1, passes quiet hours, never grouped away. LED is a second route, not the only one |
+| Smoke, water, gas, alarm sensor | The fixed **safety** category: opens on the first event, severity 1 as a floor, passes quiet hours, mutes, maintenance and the storm guard, and keeps escalating until clear. LED is a second route, not the only one |
 | Door, window, lock | Open or unlocked longer than N (off until the owner switches it on) |
 | Automation | Failed; did not run when expected |
 | Energy | Use far above the usual for this hour and day; return stopped while the sun shines; price threshold |
@@ -85,7 +87,7 @@ Routing is decided per signal by a short chain, and the signal's page shows the 
 2. **Followers** of the thing, of a label it carries, or of a view it appears in: as information.
 3. **Escalation**: if a severity 1 or 2 signal is not acknowledged within a set time, it goes one step up: domain steward, then estate owner. Each step is recorded.
 
-When the steward is an **agent**, the signal becomes a task for it in the Hub, with the typed next step attached and a time limit. The agent may acknowledge it, act within its scopes, or hand it back with a note. If the limit passes, or the next step needs a person, the signal goes to the human up the chain. An agent never closes a signal by saying so: it closes when the check recovers or a person answers.
+When the steward is an **agent**, the signal becomes a task for it in the Hub, for information or for a draft, with a time limit. It acts without a person only under a standing rule the owner approved ([15](15-safeguards.md#6-a-signal-does-not-give-orders)). The agent may acknowledge it, act within its scopes, or hand it back with a note. If the limit passes, or the next step needs a person, the signal goes to the human up the chain. An agent never closes a signal by saying so: it closes when the check recovers or a person answers.
 
 ## How it is delivered
 
@@ -105,7 +107,7 @@ Delivery is tracked: sent, delivered where the channel reports it, opened in LED
 
 ## In the interface
 
-- **Reception → Now** is the signal inbox: requests first, then problems, then deadlines, each worst first. Findings, changes and results are one line each with a count, opened on demand.
+- **Reception → Now** is the signal inbox: safety signals above everything ([15](15-safeguards.md#7-safety-signals)), then requests, then problems, then deadlines, each worst first. Findings, changes and results are one line each with a count, opened on demand.
 - **The bell** counts what waits for this person: requests, plus unacknowledged severity 1 and 2 signals addressed to them.
 - **Every thing's page** has its open signals at the top and its history below. Every domain shows its roll-up.
 - **One tap each**: acknowledge ("I have seen it, I am on it"), snooze until, answer a request, run the suggested action (through the normal action path), open the runbook.
@@ -122,7 +124,7 @@ With the Concierge on, it adds three things and takes none away: plain-language 
 
 | Tool or path | Scope | Notes |
 |---|---|---|
-| `signals_list`, `signal_get` | `estate:read` | Filter by thing, domain, kind, severity, state |
+| `signals_list`, `signal_get` | `estate:read`, and the scope of the thing's own domain for House and Memory | Filter by thing, domain, kind, severity, state. Only signals about things the caller may read |
 | `signal_raise` | `signals:raise:<source>` | Only about things that source is registered for; severity is capped per source |
 | `signal_acknowledge`, `signal_note` | `signals:work` | Only signals addressed to that agent |
 | `needs_ask` | `reception:ask` | Raises a request; unchanged from [05](05-api-mcp.md) |
