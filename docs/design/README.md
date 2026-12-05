@@ -25,11 +25,12 @@ LED is the house where an owner finds, checks and controls everything they run: 
 3. **One permission path.** A human click, an agent call and a Concierge proposal all become the same typed action, checked by the same policy, written to the same audit log.
 4. **Text never grants authority.** A message, a tool result, a web page or a model answer is data. Only signed-in people and scoped tokens carry rights.
 5. **Small trusted parts.** The web application holds no vault key and no system rights, and secret values and vault tokens never pass through it. Parts that hold power are small, separate, are the authority for their own grants, and accept only narrow commands.
-6. **Works without AI, better with it.** Every screen and every action works with the Concierge switched off.
+6. **The base without AI.** LED is where everything can be found and changed by hand. Every screen and every action works with the Concierge switched off, and no knowledge lives only in a model.
 7. **No vendor is required.** Any model provider, or none. A local open-weight model is a first-class option.
 8. **Reversible by default.** Preview, apply, roll back. Acts that cannot be undone need a fresh confirmation by a person.
 9. **One language of design.** One shell, one status vocabulary, one set of tokens and components, in English and Dutch.
-10. **A generic product.** The owner's own estate is one private profile. The repository holds only synthetic data.
+10. **Modular.** A small core; everything else is a module in a domain that can be switched on, off, changed or added without touching the rest.
+11. **A generic product.** The owner's own estate is one private profile. The repository holds only synthetic data.
 
 ## The documents
 
@@ -45,6 +46,7 @@ LED is the house where an owner finds, checks and controls everything they run: 
 | [08 Threat model](08-threat-model.md) | What LED defends, against whom, and what it does not promise |
 | [09 Journeys and acceptance](09-journeys.md) | First run, lost device, and the daily-use scenarios every release must pass |
 | [10 Review record](10-review.md) | The independent evaluation and what was done with each finding |
+| [11 Domains and modules](11-domains.md) | How LED is organised: domains, modules, the words, and LED as the base without AI |
 
 ## Decisions that need the owner
 

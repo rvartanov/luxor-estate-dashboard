@@ -8,23 +8,16 @@ LED uses the MegaVibe design system and follows the interface decisions made in 
 
 One shell for the whole product. The separate shells of Laddy and Secrets Service go.
 
-- **Five homes**, as in VibeSynergy: on a wide screen a top bar; on a phone a bottom bar with icon and name. No hamburger for the main destinations.
-
-| Home | Tabs (at most five, one row, remembered per home) |
-|---|---|
-| **Reception** | Now · Needs you · Incidents · Briefing · Activity |
-| **Estate** | Overview · Services and apps · Hardware · Network · Backups |
-| **Agents** | Agents · Tasks · Threads · Models and providers · Usage |
-| **Vault** | Secrets · Access · Consumers |
-| **Routes** | Routes · Domains · Certificates · Discovery |
+- **Domains, not fixed homes.** LED is organised in domains: Reception in front, then Infrastructure, AI, Studio, Security and privacy, Knowledge and records, and Personal. The division, the words and the tabs per domain are in [11 Domains and modules](11-domains.md). On a wide screen the domains are the top bar. On a phone the bottom bar holds Reception, three pinned domains and "All", with icon and name, as in VibeSynergy. No hamburger for the main destinations.
+- Each domain has at most five tabs in one row.
 
 - **Header**: the LED mark, search, the bell ("Waiting for you", with a count), the Concierge button, and More. On a phone the header is one row with the mark, the bell, the Concierge button and More; search moves into More.
-- **Fit is tested, not assumed.** Home names are one short word in both languages (Receptie, Estate, Agents, Kluis, Routes). Tab labels are at most 14 characters in either language. The tab row is checked at 320 pixels wide in Dutch and English in the browser tests; if a row cannot fit, it scrolls sideways with the active tab in view and a visible cue that there is more, and never wraps to two rows.
-- **One thing, one page.** Every resource, incident, agent, task, route, domain, certificate and secret entry has exactly one page with one address. Homes and tabs are views that link to those pages; they never hold a second copy with different details. A route's page links to its service and certificate; the Estate network tab lists routes and links to the same pages. There is **one Activity** (in Reception) with filters; "History" on a route or "Activity" on a vault folder is a link to that view with the filter set.
+- **Fit is tested, not assumed.** Domain names in the bar are one short word in both languages (Receptie, Infra, AI, Studio, Beveiliging, Kennis, Persoonlijk). Tab labels are at most 14 characters in either language. The tab row is checked at 320 pixels wide in Dutch and English in the browser tests; if a row cannot fit, it scrolls sideways with the active tab in view and a visible cue that there is more, and never wraps to two rows.
+- **One thing, one page.** Every resource, incident, agent, task, route, domain, certificate and secret entry has exactly one page with one address. Domains and tabs are views that link to those pages; they never hold a second copy with different details. A route's page links to its service and certificate; the Estate network tab lists routes and links to the same pages. There is **one Activity** (in Reception) with filters; "History" on a route or "Activity" on a vault folder is a link to that view with the filter set.
 - **More**: Search, Access (people, passkeys, tokens, the weekly review), Audit, Settings (Appearance, Language, Notifications, Concierge, Adapters, Backup and restore, About).
-- Tabs are page links with `aria-current`, not a tab widget. Addresses are stable and can be shared and bookmarked. A home opens on the tab used last, as in VibeSynergy; a link to a specific address always wins over the remembered tab, and Reception always opens on Now.
+- Tabs are page links with `aria-current`, not a tab widget. Addresses are stable and can be shared and bookmarked. A domain opens on the tab used last, as in VibeSynergy; a link to a specific address always wins over the remembered tab, and Reception always opens on Now.
 - Theme and language live in Settings → Appearance, not in the header.
-- A module that is switched off does not show its home. A module that is down shows its home with a plain "not available" state.
+- A module that is switched off does not show its pages. A module that is down shows them with a plain "not available" state.
 
 ## Page patterns
 
@@ -61,7 +54,7 @@ Proposal:
   - dark: a deep green-black page, slightly lighter surfaces, soft off-white text, the phosphor green of the artwork as accent for icons, large text and focus, a calmer green for buttons so text on them passes contrast, and the orange of the hotel sign reserved for "needs attention";
   - light: a warm paper page, the same greens darkened to pass contrast, the same orange.
 - **Follow the device** for light or dark, with a manual choice in Settings. Both are complete; neither is the lesser one.
-- **Module accents**: each home has a small accent used only for its icon and the active tab marker (Reception orange, Estate green, Agents cyan, Vault amber, Routes teal). Status colours are separate and never reused as accents.
+- **Domain accents**: each domain has a small accent used only for its icon and the active tab marker. Status colours are separate and never reused as accents.
 - The bright artwork green and VibeSynergy's gradient follow the same rule: for marks, icons and display text only. Never for status, body text or button backgrounds.
 - All combinations pass WCAG 2.2 AA in the design system's contrast tests before they are used.
 
@@ -74,9 +67,12 @@ The family story writes itself: **Luxor is a hotel, and the staff run it.**
 | Hotel Luxor | The building, at night, sign lit | LED itself: the mark, the sign-in page, the favicon (the sign) |
 | The robot concierge | At the desk | Concierge and Reception |
 | Laddy | The doorman with wrench and cable | Routes |
-| The secret agent with the keys | Keeper of the safe | Vault |
-| The switchboard operator | Connects the calls | Agents and Hub |
-| (new) the caretaker with a clipboard | Walks the rounds | Estate |
+| The secret agent with the keys | Keeper of the safe | Vault, and the Security and privacy domain |
+| The switchboard operator | Connects the calls | The Hub, and the AI domain |
+| (new) the caretaker with a clipboard | Walks the rounds | Infrastructure |
+| (new) the architect at a drawing table | Designs the next wing | Studio |
+| (new) the archivist | Keeps the books | Knowledge and records |
+| (new) the guest in the lounge | Reads the paper | Personal |
 
 Rules, to be added to the design system as "Phosphor pixel":
 

@@ -1,0 +1,152 @@
+# 11 Domains and modules
+
+[Back to the design index](README.md)
+
+Added on 5 December 2026, after the owner asked for a well-thought-out way to organise LED: by **domain**, so that personal things such as news and podcasts can join later, and so that everything is modular, easy to change, adjust and extend. He also set a rule that outranks every feature: **LED is the base that still stands when AI is unavailable.** Everything can be found and changed there by hand.
+
+This page replaces the five fixed homes of the first draft ([06](06-interface.md#the-shell)). The pages those homes held all still exist; they now live in domains.
+
+## The words
+
+| Word (EN / NL) | Meaning | Example |
+|---|---|---|
+| **Estate / Estate** | Everything of one owner | "My estate" |
+| **Domain / Domein** | A top-level area of the owner's world. A short, stable list | Infrastructure |
+| **Module / Module** | A building block that can be switched on or off. It brings pages, kinds of things, adapters, actions and tools | Vault, Routes, Podcasts |
+| **Thing / Ding** (in code: resource) | Anything registered in LED. Has one kind, one page, one home domain | A server, an agent, a certificate, a podcast |
+| **Kind / Soort** | What sort of thing it is. Decides its home domain | host, model, repository |
+| **Label / Label** | A free word the owner sticks on things, across domains | "running club", "client X" |
+| **View / Weergave** | A saved search or filter, possibly across domains | "Everything that expires this month" |
+| **Source, observation, action** | As in [03](03-modules.md) | |
+
+One clash is settled by rule: an internet domain is always called a **domain name / domeinnaam**. "Domain" alone always means an area of LED.
+
+## The domains
+
+A domain answers one question the owner asks. A thing has exactly one home domain, decided by its kind, so there is never doubt where to look or two places that disagree.
+
+| Domain | The owner's question | What lives here (modules) |
+|---|---|---|
+| **Reception / Receptie** | What needs me, and is anything wrong? | Not a domain but the front desk in front of all of them: needs you, approvals, incidents, briefing, search, views |
+| **Infrastructure / Infrastructuur** | What do I run, where, and is it healthy? | Hardware, network, routes with domain names and certificates (Laddy), running services and apps, scheduled jobs, storage and backups, home devices as hardware |
+| **AI / AI** | Who works for me, on what, with which models, at what cost? | Agents, tasks and threads (the Hub), providers, models and local runtimes, usage and cost, MCP servers, the Concierge and its settings |
+| **Studio / Studio** | What are we making, and how far is it? | Projects, repositories and CI, releases and versions, the design system and artwork, product ideas and roadmaps. MegaVibe's workshop |
+| **Security and privacy / Beveiliging en privacy** | Who can reach what, what is exposed, and what leaves my estate? | The Vault, access (people, passkeys, tokens, the weekly review), exposure (everything reachable from outside, in one list), privacy (which data may go to which provider, retention, what was sent), security posture (updates, things that expire, open findings) |
+| **Knowledge and records / Kennis en logboek** | How does this work, why did we decide that, and what happened? | The handbook and documentation, runbooks, decisions, notes, the logbook (one record of who did what, including the audit trail), logs of services |
+| **Personal / Persoonlijk** | What is for me? | News, podcasts, reading list, and whatever personal module comes next |
+
+Seven names, six domains plus Reception. The list can grow (a domain is a small description file, not code), but slowly: a new domain is justified only when things keep arriving that answer none of the existing questions. More detail belongs in modules and labels, not in more domains.
+
+### Where does it go? The test cases
+
+The division was checked against the awkward cases. Each has one home and links to its neighbours.
+
+| Thing | Home | Why, and where it also shows up as a link |
+|---|---|---|
+| A running app | Infrastructure | It runs. Its page links to its project in Studio and its runbook in Knowledge |
+| The app's repository | Studio | It is being made there. Links to the running service |
+| A certificate, a domain name, a route | Infrastructure | Part of how things are reached. Exposure in Security lists the public ones by link |
+| An API key | Security and privacy | A secret. The service that uses it shows "uses 1 secret", never the value |
+| A token for an agent | Security and privacy | Access. The agent's page in AI links to it |
+| An agent | AI | Its tokens are in Security, its work in Studio projects, by link |
+| A model subscription and its cost | AI | Cost of AI is an AI question |
+| The audit trail | Knowledge and records (logbook) | One record of what happened. Security opens the same logbook with a filter |
+| A service's log | Knowledge and records | Opened from the service's page |
+| A runbook | Knowledge and records | Linked from every incident and thing it covers |
+| A backup | Infrastructure | Restore tests appear in the Security posture by link |
+| A smart-home device | Infrastructure | It is hardware. A later "Home" module in Personal can offer its controls |
+| The design system | Studio | Linked from every product that uses it |
+| A podcast, a news feed | Personal | Never sent to a model provider unless the owner allows that for the module |
+| A decision ("we use SQLite") | Knowledge and records | Linked from the project in Studio |
+
+Rule behind the table: **home is where the thing is managed; everywhere else it is a link to the same page.** There is still one page per thing.
+
+### Tabs per domain
+
+At most five tabs each, as in VibeSynergy. Modules fill them; a domain with one module shows that module's pages directly.
+
+| Domain | Tabs |
+|---|---|
+| Reception | Now · Needs you · Incidents · Briefing · Views |
+| Infrastructure | Overview · Hardware · Network and routes · Services · Backups |
+| AI | Agents · Tasks · Threads · Models · Usage |
+| Studio | Projects · Repositories · Releases · Design · Ideas |
+| Security and privacy | Overview · Vault · Access · Exposure · Privacy |
+| Knowledge and records | Handbook · Runbooks · Decisions · Logbook · Logs |
+| Personal | One tab per personal module (News · Podcasts · Reading list · …) |
+
+Dutch short names for the bar: Receptie, Infra, AI, Studio, Beveiliging, Kennis, Persoonlijk.
+
+### Navigation with more than five destinations
+
+VibeSynergy's rule stays: five places in the bar, no hamburger for the main ones.
+
+- **Wide screen**: all domains fit in the top bar.
+- **Phone**: the bottom bar holds **Reception, three domains the owner pinned, and "All"**. "All" opens the full list of domains as large rows with their status (how many open incidents, how many items waiting). The default pins are Infrastructure, AI and Security and privacy.
+- Search, the bell and the Concierge button stay in the header on every page.
+
+## Modules
+
+Everything in LED except the core is a module. That is what makes it easy to change, adjust and extend.
+
+**The core** is small and always there: sign-in and tokens, the policy table, the register of things and observations, Reception, search, the logbook, the shell, settings, backup. Nothing else is assumed.
+
+**A module declares, in one description file:**
+
+| It declares | Meaning |
+|---|---|
+| Name, icon, accent, in both languages | How it appears |
+| Its home domain | Where its pages go |
+| Kinds of things it adds | With their fields and their home domain |
+| Pages and tabs | What it shows |
+| Adapters | What it can read, and with what reach |
+| Actions | What it can change, each with a risk class and an undo |
+| API paths and MCP tools | With the scopes they need |
+| Settings | Editable in the interface |
+| Data class | Public, private, personal or secret. Decides what may go to a model provider and how long it is kept |
+| What it needs | A worker of its own (and why), network access, other modules |
+
+Rules that keep it modular in practice, each enforced by a test:
+
+- A module talks to another only through the core's service layer. No reaching into another module's storage or code.
+- Switching a module off removes its pages and tools and keeps its data. Switching it on again brings everything back.
+- A module cannot widen the policy table, register a high-class action without the core's review flag, or add a way around sign-in.
+- Two tiers. **Display modules** (News, Podcasts, a handbook viewer, a project list) run inside the web application with no extra rights: cheap to write, safe to add. **Powered modules** (Vault, Routes, anything that changes the system) need a worker and go through the full design gate.
+- Domains, tabs, the status words and the pinned bar are data. Reordering, renaming or adding a domain is an edit in Settings, not a release.
+- Third-party modules stay a later, deliberate step ([03](03-modules.md#adapters)); the module contract is designed for it from the start.
+
+### The first modules
+
+| Module | Domain | Tier | From |
+|---|---|---|---|
+| Estate register, checks, incidents | core | — | LED |
+| Hardware and hosts, Network, Services, Backups | Infrastructure | display, with collectors | The current dashboard |
+| Routes | Infrastructure | powered | Laddy |
+| Agents and Hub | AI | display, write actions through policy | Simple A2A Hub |
+| Models and usage | AI | display, calls through egress | new |
+| Concierge | AI | powered (own process, no rights) | new |
+| Projects, Repositories and CI, Releases | Studio | display | new |
+| Design | Studio | display | The design system |
+| Vault | Security and privacy | powered | Secrets Service |
+| Access, Exposure, Privacy, Posture | Security and privacy | core views | new |
+| Handbook, Runbooks, Decisions | Knowledge and records | display | An existing handbook, read from its files |
+| Logbook | Knowledge and records | core | new |
+| Logs | Knowledge and records | display, with collectors and redaction | The current dashboard |
+| News, Podcasts, Reading list | Personal | display | later |
+
+## LED without AI
+
+The owner's rule: when AI is unavailable, LED is the base where everything stands and can be changed. That is a requirement on every module, checked at every phase gate:
+
+- **Everything is findable without a model.** Search over all things, pages, settings and documents works on the machine itself, in both languages, with filters by domain, kind, label and status. Every thing is reachable in at most three steps from its domain, and directly by search.
+- **Everything is changeable by hand.** Whatever an agent or the Concierge can do, a person can do in the interface. No setting exists only in a prompt or a conversation.
+- **Knowledge lives in LED, not in a model's memory.** Runbooks, decisions and the handbook are in Knowledge and records, readable offline from the estate. What the Concierge has learned is a visible list of notes there.
+- **Each thing's page is the manual for that thing**: what it is, where it runs, how to restart it, where its logs and runbook are, who or what manages it.
+- **The Concierge is a module in the AI domain** and can be off, paused or broken without any other page changing. The briefing falls back to its fixed form.
+- **A paper trail for bad days**: `led export` writes the whole register, the runbooks and the settings as plain text files, so the estate can be understood even when LED itself is down.
+
+## What this changes elsewhere in the design
+
+- [06 Interface](06-interface.md): the shell shows domains instead of five fixed homes. Everything else on that page stands.
+- [07 Roadmap](07-migration-roadmap.md): phase 1 delivers the core, the module contract, the domain shell and the Infrastructure display modules. Knowledge and records (handbook viewer, logbook) joins phase 2, because "the base without AI" needs it early. Studio and Personal modules are display modules and can be added at any time after phase 1 without waiting for the powered ones.
+- [02 Identity](02-identity-access.md): scopes keep their names; a module's data class is an extra input to the policy table.

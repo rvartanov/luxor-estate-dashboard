@@ -46,6 +46,10 @@ Missing parts that were added: the [threat model](08-threat-model.md); the suppo
 
 On scope: the reviewer advised proving one useful read-only installation before LED takes on any operational power. **Adopted**: phase 1 is read-only and includes backup, restore, upgrade and rollback; the vault moved behind the complete Estate; the extended artwork set and long history moved later.
 
+## Added after the review
+
+[11 Domains and modules](11-domains.md) was written after the review, on the owner's request for a domain division, full modularity and LED as the base without AI. It changes how the interface is organised, not the security design. It has not been reviewed independently.
+
 ## Not yet reviewed
 
 - The revised version itself has not had a second independent pass.

@@ -2,7 +2,7 @@
 
 [Back to the design index](README.md)
 
-LED has five homes that a person sees (Reception, Estate, Agents, Vault, Routes) and one helper that is present everywhere (the Concierge, in [04](04-concierge.md)). This document describes what each module holds and does.
+This document describes what the main modules hold and do. How they are grouped into domains, and what a module is, is in [11 Domains and modules](11-domains.md). The Concierge is in [04](04-concierge.md).
 
 ## Estate: the register of everything
 

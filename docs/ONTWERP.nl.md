@@ -16,17 +16,23 @@ LED was één van vier losse hulpmiddelen. Vanaf nu is LED het ene product waar 
 
 LED is het huis waar je alles terugvindt, controleert en bestuurt: AI-aanbieders, modellen, agents, hardware, netwerk, diensten, software, domeinen, back-ups, geheimen en routes. Mensen gebruiken de webinterface. Agents gebruiken de API en MCP met een eigen token. De Conciërge kijkt mee. LED maakt samenwerking tussen al die onderdelen mogelijk, makkelijk en veilig.
 
-## De vijf plekken in LED
+## Domeinen
 
-| Plek | Wat je er vindt |
-|---|---|
-| **Receptie** | Wat jou nodig heeft: vragen van agents, goedkeuringen, storingen, de dagelijkse briefing |
-| **Estate** | Alles wat draait: diensten en apps, hardware, netwerk, back-ups, met status, tijdstip en verloop |
-| **Agents** | Je agents, hun taken en gesprekken, modellen en aanbieders, verbruik |
-| **Kluis** | Geheimen, wie waarbij mag, en wat er gelezen is |
-| **Routes** | Routes, domeinen en certificaten, met voorvertoning en terugdraaien |
+LED is ingedeeld in domeinen. Een domein beantwoordt één vraag van de eigenaar, en elk ding heeft precies één thuisdomein. Een internetdomein heet in LED altijd een **domeinnaam**, zodat "domein" maar één betekenis heeft.
 
-De **Conciërge** is op elke pagina te openen.
+| Domein | De vraag | Wat er staat |
+|---|---|---|
+| **Receptie** | Wat heeft mij nodig, en is er iets mis? | Geen domein maar de balie vóór alle domeinen: vragen, goedkeuringen, storingen, briefing, zoeken |
+| **Infrastructuur** | Wat draait er, waar, en is het gezond? | Hardware, netwerk, routes met domeinnamen en certificaten, diensten en apps, back-ups |
+| **AI** | Wie werkt er voor mij, waaraan, met welke modellen, tegen welke kosten? | Agents, taken en gesprekken, aanbieders en modellen, verbruik, de Conciërge |
+| **Studio** | Wat maken we, en hoe ver is het? | Projecten, repo's en CI, releases, huisstijl en artwork, ideeën |
+| **Beveiliging en privacy** | Wie kan waarbij, wat staat open, en wat verlaat mijn estate? | De kluis, toegang, wat van buiten bereikbaar is, privacy, wat verloopt |
+| **Kennis en logboek** | Hoe werkt dit, waarom besloten we dat, en wat is er gebeurd? | Handboek, draaiboeken, besluiten, het logboek, logs |
+| **Persoonlijk** | Wat is voor mij? | Nieuws, podcasts, leeslijst, en wat er later bij komt |
+
+Alles buiten een kleine kern is een **module** die aan of uit kan en in één domein thuishoort. Domeinen, tabs en volgorde zijn instellingen, geen code. De volledige uitwerking staat in [Domeinen en modules](design/11-domains.md).
+
+**LED zonder AI.** Als AI uitvalt is LED de basis waar alles staat: alles is te vinden met zoeken en in hooguit drie stappen, alles wat een agent kan doen kun je ook met de hand, en kennis staat in LED en niet alleen in het geheugen van een model.
 
 ## De belangrijkste keuzes
 
