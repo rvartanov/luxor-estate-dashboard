@@ -34,13 +34,13 @@ Three options were weighed.
 
 | Process | Runs as | Owns | May not |
 |---|---|---|---|
-| `led-gateway` | unprivileged `led` user | Sign-in, sessions, tokens, policy, web interface, API, MCP, estate register, hub, reception, audit | Hold the vault key, run host commands, change routes, call model providers |
+| `led-gateway` | unprivileged `led` user | Sign-in, sessions, tokens, policy, web interface, API, MCP, estate register, hub, reception, audit | Hold the vault key, run host commands, change routes, call model providers or any other outside destination |
 | `led-vault` | its own dynamic user | The vault database and the master key (from a systemd credential) | Listen on the network; reveal a value without its own check of the token or of a fresh passkey confirmation |
 | `led-proxy` | a user with Tailscale operator rights | LED's own Caddy, route state, Tailscale Serve and Funnel mappings it created | Touch the system's own web server, port 443, or mappings it does not own; route to LED's own internal ports |
 | `led-collector` | read-only user, with the group rights each adapter needs | Running adapters on a schedule, turning results into observations | Change anything on the host; receive secrets other than the scoped credential of an adapter |
 | `led-operator` | a user with a short, explicit list of rights | Typed system actions such as "restart this listed unit" or "run this listed timer now" | Run a command that is not on its list; accept free text as a command |
 | `led-concierge` | unprivileged user, no network | The model loop and chat streams | Hold any right beyond its LED token; hold a provider credential; reach the network or the other workers |
-| `led-egress` | unprivileged user with outbound network | Calls to model providers and to hosted adapter APIs, each to a pinned destination with the credential the vault releases for exactly that destination | Call a destination that is not registered; follow a redirect to another host; return a credential to its caller |
+| `led-egress` | unprivileged user with outbound network | Every call LED makes to the outside: from phase 1 its own notices (Web Push, the outside heartbeat, audit checkpoints); from phase 3 also model providers and hosted adapter APIs. Each goes to a registered, pinned destination; from phase 3 with the credential the vault releases for exactly that destination | Call a destination that is not registered; follow a redirect to another host; return a credential to its caller |
 
 Added after the second review: a worker **`led-memory`** guards the personal database in the same way the vault guards secrets, and controls in the House domain run through a worker that verifies the passkey confirmation itself. Both are specified in [15 Safeguards](15-safeguards.md) and exist only from their own gates onward.
 
@@ -127,4 +127,4 @@ One Linux machine with systemd, Python 3.11 or later, 2 processor cores, 2 GB of
 - **Blank**: an empty estate and a first-run guide.
 - **Private profile**: the owner's real configuration, kept outside the repository. The owner's own estate is one such profile and nothing in the code depends on it.
 
-No telemetry. No outbound calls except those an adapter or a model provider connection was set up to make.
+No telemetry. No outbound calls except those an adapter, a model provider connection, a notification channel, the heartbeat or an audit checkpoint was set up to make, all through `led-egress`.

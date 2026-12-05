@@ -52,6 +52,7 @@ LED is the house where an owner finds, checks and controls everything they run: 
 | [13 Signals and notifications](13-signals.md) | How anything asks for attention, who is told, and how |
 | [15 Safeguards across domains](15-safeguards.md) | The mechanisms behind 11 to 14 after the second and third review: roles and access, action classes, the guard on Memory, data classes, forgetting, safety signals, gates, and where each promise is proven |
 | [16 Action catalogue](16-action-catalogue.md) | Every action with its effects, class, executor and who may do it; the file the permission checks are generated from |
+| [Phase 1 plan](../plan/phase-1.md) | The pieces of phase 1, their order and what each must prove |
 | [14 Landscape](14-landscape.md) | What already exists that resembles LED, what each offers, and what LED learns, connects to or leaves alone |
 
 ## Ideas waiting for research
