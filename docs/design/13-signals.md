@@ -58,6 +58,10 @@ Keeping them apart is the point. A signal exists whether or not anyone was told;
 | Person, access | New sign-in device; recovery used; passkey added or removed; failed sign-ins |
 | Document, runbook | Past its review date; linked thing no longer exists |
 | Project, repository | A pull request waits for the owner longer than N days; pipeline failing on the main branch; license missing |
+| Collection (memory) | Its job is late or failed; nothing new for longer than usual; grew or shrank abruptly; became readable for a new agent or provider (change) |
+| Fact, document (memory) | Valid-until date within 90, 30, 7 days (a passport, a contract, an insurance); two confirmed facts disagree; unconfirmed for longer than N days (severity 4) |
+| Memory bank | Rebuild failed; older than its sources; asked far more than usual by one agent (finding) |
+| Curation queue | More than N items waiting (severity 4, in the digest only) |
 | Home hub | Unreachable; update available longer than N days; backup late |
 | Home device | Unavailable longer than N hours; battery low; firmware update available (severity 4) |
 | Smoke, water, alarm sensor | Triggered: severity 1, passes quiet hours, never grouped away. LED is a second route, not the only one |

@@ -33,10 +33,13 @@ A domain answers one question the owner asks. A thing has exactly one home domai
 | **Studio / Studio** | What are we making, and how far is it? | Projects, repositories and CI, releases and versions, the design system and artwork, product ideas and roadmaps. MegaVibe's workshop |
 | **Security and privacy / Beveiliging en privacy** | Who can reach what, what is exposed, and what leaves my estate? | The Vault, access (people, passkeys, tokens, the weekly review), exposure (everything reachable from outside, in one list), privacy (which data may go to which provider, retention, what was sent), security posture (updates, things that expire, open findings) |
 | **Knowledge and records / Kennis en logboek** | How does this work, why did we decide that, and what happened? | The handbook and documentation, runbooks, decisions, notes, the logbook (one record of who did what, including the audit trail), logs of services |
+| **Memory / Geheugen** | What is known about me and my life, and where is it? | The personal database of the owner or owners: profiles, facts, people and places, a timeline, topic pages (a personal wiki), and the collections they come from (mail, photos, documents, messages, exports). Read from the personal archive the owner already keeps |
 | **House / Huis** | What is my house doing, and is it safe, comfortable and frugal? | Home automation: rooms, devices and sensors, automations and scenes, energy. Read from the home-automation system the owner already runs; LED does not replace it |
 | **Personal / Persoonlijk** | What is for me? | News, podcasts, reading list, and whatever personal module comes next |
 
-Eight names, seven domains plus Reception. House was added on 5 December 2026 when the owner asked whether home automation is a domain. It is: it answers a question none of the others answer, it has its own kinds of things (a room, a scene), its own stewards and its own risks (a door lock is not a web service).
+Nine names, eight domains plus Reception. House was added on 5 December 2026 when the owner asked whether home automation is a domain. It is: it answers a question none of the others answer, it has its own kinds of things (a room, a scene), its own stewards and its own risks (a door lock is not a web service).
+
+Memory was added the same day, when the owner asked for a domain for the personal database: everything about the owner or owners, "a kind of mega memory and wiki". It differs from its neighbours by its question. **Knowledge and records** is about the estate: how things work and what happened to them. **Personal** is what the owner reads and listens to. **Memory** is about the people themselves.
 
 **A naming rule.** The domain is called **House**, never "Home", because "home domain" already means the one domain a thing lives in. In Dutch there is no clash: Huis and thuisdomein. The list can grow (a domain is a small description file, not code), but slowly: a new domain is justified only when things keep arriving that answer none of the existing questions. More detail belongs in modules and labels, not in more domains.
 
@@ -63,6 +66,12 @@ The division was checked against the awkward cases. Each has one home and links 
 | The energy meter, solar panels, a car charger | House | Energy is a house question. A UPS stays in Infrastructure |
 | A camera, an alarm | House | Images stay in the home system; LED shows state and links. Security and privacy lists them under exposure when reachable from outside |
 | The design system | Studio | Linked from every product that uses it |
+| A fact about the owner ("passport valid until…", "allergic to…") | Memory | With its source and date. A document that expires raises a deadline like a certificate does |
+| The owner's mail archive, photo library, chat exports | Memory (as a collection) | The files stay where they are; LED knows the collection, its freshness and its size |
+| The job that fetches a collection | Infrastructure | A scheduled job like any other, linked from the collection |
+| What an agent remembers about how the owner likes to work | Memory | Visible and editable by the owner, not hidden in the agent |
+| What the Concierge learned about the estate | Knowledge and records | It is about the estate, not about a person |
+| A contact (another person) | Memory | Other people's data: never leaves the estate, never shown to another owner by default |
 | A podcast, a news feed | Personal | Never sent to a model provider unless the owner allows that for the module |
 | A decision ("we use SQLite") | Knowledge and records | Linked from the project in Studio |
 
@@ -80,16 +89,17 @@ At most five tabs each, as in VibeSynergy. Modules fill them; a domain with one 
 | Studio | Projects · Repositories · Releases · Design · Ideas |
 | Security and privacy | Overview · Vault · Access · Exposure · Privacy |
 | Knowledge and records | Handbook · Runbooks · Decisions · Logbook · Logs |
+| Memory | Overview · People · Topics · Timeline · Sources |
 | House | Overview · Rooms · Devices · Automations · Energy |
 | Personal | One tab per personal module (News · Podcasts · Reading list · …) |
 
-Dutch short names for the bar: Receptie, Infra, AI, Studio, Beveiliging, Kennis, Huis, Persoonlijk.
+Dutch short names for the bar: Receptie, Infra, AI, Studio, Beveiliging, Kennis, Geheugen, Huis, Persoonlijk.
 
 ### Navigation with more than five destinations
 
 VibeSynergy's rule stays: five places in the bar, no hamburger for the main ones.
 
-- **Wide screen**: all domains fit in the top bar.
+- **Wide screen**: the domains are the top bar. When they no longer fit at the current width and language, the bar shows the pinned ones and "All", as on the phone. Nothing is ever cut off or scrolled sideways.
 - **Phone**: the bottom bar holds **Reception, three domains the owner pinned, and "All"**. "All" opens the full list of domains as large rows with their status (how many open incidents, how many items waiting). The default pins are Infrastructure, AI and Security and privacy.
 - Search, the bell and the Concierge button stay in the header on every page.
 
@@ -111,7 +121,7 @@ Everything in LED except the core is a module. That is what makes it easy to cha
 | Actions | What it can change, each with a risk class and an undo |
 | API paths and MCP tools | With the scopes they need |
 | Settings | Editable in the interface |
-| Data class | Public, private, personal or secret. Decides what may go to a model provider and how long it is kept |
+| Data class | Public, private, personal, intimate or secret. Decides what may go to a model provider and how long it is kept. Intimate is personal data about a person's life (health, money, relations, messages, other people): see [Memory](#the-memory-domain-in-short) |
 | What it needs | A worker of its own (and why), network access, other modules |
 
 Rules that keep it modular in practice, each enforced by a test:
@@ -140,6 +150,7 @@ Rules that keep it modular in practice, each enforced by a test:
 | Handbook, Runbooks, Decisions | Knowledge and records | display | An existing handbook, read from its files |
 | Logbook | Knowledge and records | core | new |
 | Logs | Knowledge and records | display, with collectors and redaction | The current dashboard |
+| Memory (profiles, facts, topics, timeline, sources) | Memory | display first, reading from the personal archive through an adapter. Writing facts and forgetting come later as typed actions | An existing personal archive, later |
 | House (rooms, devices, automations, energy) | House | display first, reading from the home-automation system through an adapter. Controls come later as typed actions | new, later |
 | News, Podcasts, Reading list | Personal | display | later |
 
@@ -159,6 +170,19 @@ The owner's rule: when AI is unavailable, LED is the base where everything stand
 - [06 Interface](06-interface.md): the shell shows domains instead of five fixed homes. Everything else on that page stands.
 - [07 Roadmap](07-migration-roadmap.md): phase 1 delivers the core, the module contract, the domain shell and the Infrastructure display modules. Knowledge and records (handbook viewer, logbook) joins phase 2, because "the base without AI" needs it early. Studio and Personal modules are display modules and can be added at any time after phase 1 without waiting for the powered ones.
 - [02 Identity](02-identity-access.md): scopes keep their names; a module's data class is an extra input to the policy table.
+
+## The Memory domain in short
+
+- **Connect, do not rebuild, do not copy.** A personal archive can be tens of gigabytes and has its own collectors and curation. LED reads its catalogue, its pages and its search through one adapter. The files stay where they are.
+- **Every fact has a source.** A fact names the person it is about, where it comes from (a document, a message, the owner's own word), when it was true, and whether a person confirmed it. A fact proposed by an AI is marked as unconfirmed until the owner accepts it. Facts that disagree are shown side by side, never silently merged.
+- **Data class intimate.** The default is: nothing goes to a model provider outside the estate. A local model may read it. The owner can open one collection or topic to one provider, as a recorded decision with an end date.
+- **Agents ask, they do not browse.** An agent gets a scope per collection or topic and asks a question; it receives the passages that answer it, with their source. No bulk export through the API or MCP. Every read is in the logbook, and an unusual amount of reading is a signal.
+- **More than one owner.** Each person has a space of their own. A shared space exists only for what both put there. One owner cannot read another's space, also not through the Concierge.
+- **Other people.** Mail, messages and photos contain other people. Their data stays inside the estate, is never used to build a page about them beyond what the owner writes, and is left out of anything shared.
+- **Forgetting is real.** "Forget this" removes an item from the archive, the indexes and every memory bank built from it, and says what could not be removed (a backup that still holds it, until it expires). It is permanent, so only a person can do it, with a passkey.
+- **Without AI it is a wiki with search.** Pages, the timeline and full-text search work on the machine itself. AI adds summaries and proposes facts.
+- **After the vault, the most valuable thing in the estate.** It gets the same care: its own entry in the [threat model](08-threat-model.md#the-personal-database), encrypted backups, and no path by which the web application alone can dump it.
+- **Not in the first phases.** A display module after phase 2; agent access only after the Hub (phase 6).
 
 ## The House domain in short
 

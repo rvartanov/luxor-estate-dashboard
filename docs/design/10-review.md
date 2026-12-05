@@ -48,7 +48,7 @@ On scope: the reviewer advised proving one useful read-only installation before 
 
 ## Added after the review
 
-[11 Domains and modules](11-domains.md) was written after the review, on the owner's request for a domain division, full modularity and LED as the base without AI. It changes how the interface is organised, not the security design. [12 Inventory of objects](12-inventory.md) and [13 Signals and notifications](13-signals.md) were added the same evening. On the owner's question the House domain (home automation) was added to 11 to 13, and [14 Landscape](14-landscape.md) records a survey of existing products. None of the four has been reviewed independently, and the survey rests on public comparison articles and project pages, not on running the products.
+[11 Domains and modules](11-domains.md) was written after the review, on the owner's request for a domain division, full modularity and LED as the base without AI. It changes how the interface is organised, not the security design. [12 Inventory of objects](12-inventory.md) and [13 Signals and notifications](13-signals.md) were added the same evening. On the owner's question the House domain (home automation) and the Memory domain (the personal database) were added to 11 to 13, with a section in the threat model, and [14 Landscape](14-landscape.md) records a survey of existing products. None of the four has been reviewed independently, and the survey rests on public comparison articles and project pages, not on running the products.
 
 ## Not yet reviewed
 

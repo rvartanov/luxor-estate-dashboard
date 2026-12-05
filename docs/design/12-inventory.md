@@ -128,6 +128,23 @@ Risk classes behind actions: (L) low, (M) medium, (H) high, as in [02](02-identi
 | **Log stream** | Recent lines of a service or job, redacted, with search and time range | How long it is kept; redaction rules |
 | **Logbook entry** | Who did what to which thing, through which channel, with what result | Never |
 
+### Memory
+
+| Kind | Shows | Can be changed / actions |
+|---|---|---|
+| **Person profile** (an owner, a household member) | Name, the facts known, grouped by subject; documents that expire; open questions; who may read this space | Facts (add, correct, confirm); who may read (H) |
+| **Fact** | The statement, about whom, the source, valid from and until, confirmed by a person or proposed by which model, sensitivity, other facts it disagrees with | Confirm, correct, retire. A correction is a new entry; the old one stays visible as replaced |
+| **Topic page** (a person, a place, an event, a period, a subject) | Text, the facts and items it draws on, last change and by whom or what | Text; links; pin |
+| **Timeline event** | What, when, where, who, the items behind it | Correct; hide from the timeline |
+| **Contact** (another person) | Name, how the owner knows them, how to reach them, last contact, notes | Notes; merge duplicates. Marked as other people's data |
+| **Collection** (mail archive, photo library, documents, messages, an export from a service) | What it holds, number of items, size, period covered, last addition, the job that fills it, its sensitivity, which agents and providers may read it | Sensitivity; who may read (H); how long items are kept |
+| **Item** (a document, a photo, a message, a recording) | A preview where sensible, date, collection, what was extracted from it, where the original is | Label; link to a topic; forget (H, a person only) |
+| **Memory bank** (an index agents can ask) | What it is built from, number of entries, when it was last rebuilt, who asked it and how often | Rebuild (L); which collections feed it (H); who may ask it (H) |
+| **Agent memory about the owner** | The notes an agent keeps on the owner's preferences and agreements, per agent | Read, correct, delete, by the owner |
+| **Curation queue** | Proposed facts, merges and pages that wait for a person | Accept, change, reject |
+
+Memory carries the data class **intimate**. See [11](11-domains.md#the-memory-domain-in-short) for the rules.
+
 ### House
 
 | Kind | Shows | Can be changed / actions |

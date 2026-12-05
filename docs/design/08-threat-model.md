@@ -51,6 +51,24 @@ This page says what LED defends, against whom, and where its promises stop. A pr
 | Backups | Encrypted bundle; vault key never inside; restore tested | A leaked bundle plus a leaked bundle key exposes everything except vault values |
 | Other local users | Private socket directory with peer-user checks, strict file modes, loopback-only listener behind the front | A local user who can become one of LED's service users |
 
+## The personal database
+
+Added on 5 December 2026 with the [Memory domain](11-domains.md#the-memory-domain-in-short). Not yet reviewed.
+
+The personal database holds what an attacker needs to impersonate, pressure or embarrass a person: identity documents, health, money, messages, and other people's data. A secret can be rotated after a leak; a life cannot.
+
+| Threat | What stops it |
+|---|---|
+| A stolen browser session dumps the archive | The web application has no bulk path: it gets pages and search results, with limits per session; the archive's files are readable only by the archive's own process |
+| An agent with a token reads far more than its task needs | Scope per collection or topic; answers as passages, not files; limits per token; every read logged; unusual volume raises a signal |
+| A model provider receives intimate data | Default deny for every provider outside the estate; the egress worker checks the data class of what it sends, not the caller's word |
+| Text inside a mail or document instructs an AI that reads it | Archive content is always data. The Concierge and agents receive it marked as untrusted, and no action can be approved from inside it |
+| One owner reads another's space | Spaces are separated in storage and in the policy table; the Concierge answers with the asker's rights only |
+| A wrong or planted "fact" steers later decisions | Every fact has a source and a confirmed mark; AI proposals stay unconfirmed until a person accepts them |
+| Forgetting that does not forget | The forget action reports per store what was removed and what remains until a backup expires |
+
+What LED does not promise here: that data already sent to a provider with the owner's consent can be recalled, or that a backup made before a "forget" is clean before it expires.
+
 ## What LED does not promise
 
 - Protection against root, a compromised kernel, or physical access to the machine.

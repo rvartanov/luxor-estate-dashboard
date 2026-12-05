@@ -2,6 +2,9 @@
 
 ## Unreleased / Niet uitgebracht
 
+- Added the Memory domain (the personal database of the owners).
+- Het domein Geheugen (de persoonlijke database van de eigenaren) toegevoegd.
+
 - Added the House domain (home automation) and a survey of existing products with what LED learns from them.
 - Het domein Huis (domotica) toegevoegd, en een overzicht van bestaande producten met wat LED ervan leert.
 
