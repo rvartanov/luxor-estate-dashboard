@@ -32,4 +32,19 @@ Since 5 December 2026 LED is the single product: Laddy the Caddy (routes), Secre
 - [Synthetic example observation](examples/observation.json)
 - [MIT license](LICENSE)
 
+## Development
+
+LED is managed with [uv](https://docs.astral.sh/uv/). Python 3.11 or later; the code lives in `led/`, the tests in `tests/`.
+
+```sh
+uv sync --locked              # install LED and the development tools from uv.lock
+uv run pytest                 # the tests
+uv run ruff check             # lint
+uv run ruff format --check    # formatting
+uv run mypy                   # type check (strict for the led package)
+uv run led --version
+```
+
+CI runs the same checks on every pull request, on x86-64 and arm64 with Python 3.11 and 3.13, plus a check that `uv.lock` is current and a dependency scan with pip-audit. The tests include three that guard the design: a package may import only `led.common` and itself, every text exists in English and Dutch, and no stylesheet or template outside `led/design/` uses a raw colour.
+
 The first standalone install will document prerequisites, configuration, backups and restoration. Do not copy private URLs, credentials, usage exports, model logs or device details into issues or pull requests.
