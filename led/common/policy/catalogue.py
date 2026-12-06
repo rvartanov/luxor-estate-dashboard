@@ -187,6 +187,15 @@ GRANT_SCOPES = frozenset(
         "Memory grant for that collection or topic",
     }
 )
+# A medium act is never open to a token or the Concierge without approval
+# (02 Policy), except where a standing approval given by a person stands in for
+# it. Each exception carries its reason; keep this list short.
+MEDIUM_OPEN_TO_AGENTS: Mapping[str, str] = {
+    "vault.entry.put": (
+        "the vault write grant for that folder is the standing approval, given by a person "
+        "with a passkey (16 Open questions)"
+    ),
+}
 _ID = re.compile(r"[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+")
 _SCOPE = re.compile(r"[a-z]+(:([a-z0-9_.-]+|<[a-z]+>))+")
 
@@ -361,6 +370,10 @@ def rule_problems(action: Action) -> list[str]:
         floor = max((f for f in floors if f is not None), key=lambda c: c.rank)
         if action.action_class.rank < floor.rank:
             problems.append(f"class {action.action_class} is below its effects' floor {floor}")
+    if action.action_class == ActionClass.MEDIUM and action.id not in MEDIUM_OPEN_TO_AGENTS:
+        for actor in (ActorKind.TOKEN_AGENT, ActorKind.CONCIERGE):
+            if who.of(actor) == Permission.ALLOWED:
+                problems.append(f"a medium action needs approval for {actor.value}")
     if who.token_agent == Permission.ALLOWED_WITH_PASSKEY:
         problems.append("a token never does an act that needs a passkey")
     if who.token_agent != Permission.NEVER and action.scope is None:
@@ -423,6 +436,16 @@ def validate(
     whats = [n.what for n in not_offered]
     for what in sorted({w for w in whats if whats.count(w) > 1}):
         problems.append(f"not_offered: duplicate {what!r}")
+
+    by_id = {a.id: a for a in actions}
+    for action_id in sorted(MEDIUM_OPEN_TO_AGENTS):
+        row = by_id.get(action_id)
+        open_to_agent = row is not None and Permission.ALLOWED in (
+            row.who.token_agent,
+            row.who.concierge,
+        )
+        if row is None or row.action_class != ActionClass.MEDIUM or not open_to_agent:
+            problems.append(f"{action_id}: listed as a medium exception but it is not one")
 
     if derived_rules is not None:
         derived = {a.id for a in actions if a.action_class == ActionClass.DERIVED}

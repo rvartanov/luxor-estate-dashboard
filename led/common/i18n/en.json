@@ -29,5 +29,9 @@
   "policy.reason.not_available": "This action cannot be carried out yet.",
   "policy.reason.confirmed": "Allowed after a fresh passkey confirmation of this exact act.",
   "policy.reason.approved": "Allowed: a person approved this exact act.",
-  "policy.reason.approval_void": "The approval no longer covers this act: it changed, or the approval expired. Ask again."
+  "policy.reason.approval_void": "The approval no longer covers this act: it changed, or the approval expired. Ask again.",
+  "policy.reason.unknown_actor": "LED does not know who is asking.",
+  "policy.reason.approval_used": "This approval was used already. Ask again.",
+  "policy.reason.self_approval": "You cannot approve your own request.",
+  "policy.reason.passkey_needed": "Confirm this with your passkey first."
 }

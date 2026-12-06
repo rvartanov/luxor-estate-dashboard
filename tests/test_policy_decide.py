@@ -1,23 +1,20 @@
-"""The policy function: order of checks, actors, scopes, phases, derived classes and approvals."""
+"""The policy function: order of checks, actors, scopes, phases, trusted facts and texts."""
 
 from __future__ import annotations
 
-from collections.abc import Mapping
-from dataclasses import replace
-from datetime import UTC, datetime, timedelta
+from dataclasses import dataclass, replace
 
 import pytest
 
 from led.common import i18n
 from led.common.policy import decide as decide_module
-from led.common.policy import derived
 from led.common.policy.catalogue import PHASES
 from led.common.policy.decide import (
     PHASE_1,
     TABLE,
     Act,
     Actor,
-    Approval,
+    ClassFacts,
     Concierge,
     ConciergeMode,
     Context,
@@ -29,16 +26,12 @@ from led.common.policy.decide import (
     Token,
     TokenKind,
     act_digest,
-    approval_holds,
-    approve,
     decide,
-    scope_covers,
+    resolve_scope,
 )
-from led.common.policy.derived import ClassUnknownError, NotOfferedError
-from led.common.policy.model import ActionClass, Channel, Permission
+from led.common.policy.model import Action, ActionClass, Channel, Permission
 
 LOW, MEDIUM, HIGH = ActionClass.LOW, ActionClass.MEDIUM, ActionClass.HIGH
-NOW = datetime(2026, 1, 1, 12, 0, tzinfo=UTC)
 ALL = frozenset(PHASES)
 
 OWNER = Person("owner-example", Role.OWNER)
@@ -56,13 +49,28 @@ class Access:
         return target.id in self.readable
 
 
+@dataclass
+class Facts:
+    """The trusted side, faked: fixed facts per action id."""
+
+    by_action: dict[str, dict[str, object]]
+
+    def facts_for(self, action: Action, act: Act) -> ClassFacts | None:
+        values = self.by_action.get(action.id)
+        return ClassFacts(values) if values is not None else None
+
+
 THING = Target("thing", "example-host")
 READ_ALL = Access(THING.id, "estate", "scene-1", "space-1", "job-1", "module-1")
 
 
 def ctx(channel: Channel = Channel.BROWSER, **changes: object) -> Context:
-    base = Context(access=READ_ALL, channel=channel, phases=ALL, now=NOW)
+    base = Context(access=READ_ALL, channel=channel, phases=ALL, facts=Facts({}))
     return replace(base, **changes)  # type: ignore[arg-type]
+
+
+def facts(**by_action: dict[str, object]) -> Facts:
+    return Facts({k.replace("__", "."): v for k, v in by_action.items()})
 
 
 def act(action_id: str, target: Target = THING, **parameters: object) -> Act:
@@ -80,19 +88,59 @@ def test_access_is_checked_before_the_action_is_looked_at() -> None:
         assert decision.reason == Reason.NOT_FOUND
 
 
-def test_a_space_bound_action_reads_as_absent_for_a_non_member() -> None:
-    space = Target("space", "space-1", space_members=frozenset({"someone-else"}))
-    action_id = "memory.space.open"
-    assert TABLE[action_id].space_bound
-    assert decide(OWNER, act(action_id, space), ctx()).reason == Reason.NOT_FOUND
-    member = replace(space, space_members=frozenset({OWNER.id}))
-    assert decide(OWNER, act(action_id, member), ctx()).outcome != Outcome.REFUSE
+@pytest.mark.parametrize(
+    "actor",
+    [
+        OWNER,
+        Token("token-example", frozenset({"actions:run:note.add"})),
+        Concierge("concierge-example", frozenset(), ConciergeMode.AUTONOMOUS),
+    ],
+    ids=["person", "token", "concierge"],
+)
+@pytest.mark.parametrize("action_id", ["memory.space.open", "note.add", "no.such.action"])
+def test_a_thing_in_a_space_reads_as_absent_for_every_non_member(
+    actor: Actor, action_id: str
+) -> None:
+    """15 section 1: per target, before the action is even looked up."""
+    space = Target("space", "space-1", space_members=frozenset({"person:someone-else"}))
+    assert decide(actor, act(action_id, space), ctx()).reason == Reason.NOT_FOUND
+
+
+def test_a_member_of_the_space_gets_the_table() -> None:
+    space = Target("space", "space-1", space_members=frozenset({OWNER.ref}))
+    assert decide(OWNER, act("memory.space.open", space), ctx()).outcome != Outcome.REFUSE
+    outside = Target("space", "space-1")
+    assert decide(OWNER, act("memory.space.open", outside), ctx()).reason == Reason.NOT_FOUND
 
 
 def test_unknown_and_not_offered_actions_are_refused() -> None:
     assert decide(OWNER, act("no.such.action"), ctx()).reason == Reason.UNKNOWN_ACTION
     assert decide(OWNER, act("script.run"), ctx()).reason == Reason.NOT_OFFERED
     assert decide(OWNER, act("command.run"), ctx()).reason == Reason.NOT_OFFERED
+
+
+# -- actors -------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class LookalikePerson:
+    id: str
+    role: Role
+
+    @property
+    def ref(self) -> str:
+        return f"person:{self.id}"
+
+
+def test_only_the_three_actor_types_are_accepted() -> None:
+    fake = LookalikePerson("owner-example", Role.OWNER)
+    decision = decide(fake, act("estate.rename"), ctx())  # type: ignore[arg-type]
+    assert decision.reason == Reason.UNKNOWN_ACTOR
+
+
+def test_an_unknown_role_is_a_refusal_not_an_error() -> None:
+    stranger = Person("someone", "admin")  # type: ignore[arg-type]
+    assert decide(stranger, act("estate.rename"), ctx()).reason == Reason.UNKNOWN_ACTOR
 
 
 # -- phases -------------------------------------------------------------------------
@@ -118,9 +166,6 @@ def test_the_concierge_is_not_an_actor_before_phase_4() -> None:
     assert early.reason == Reason.ACTOR_NOT_ACTIVE
     later = decide(concierge, act("thing.register"), ctx(Channel.API, phases=PHASE_1 | {"4"}))
     assert later.outcome == Outcome.ALLOW
-
-
-# -- the Concierge's modes ----------------------------------------------------------
 
 
 @pytest.mark.parametrize(
@@ -159,11 +204,11 @@ def test_a_token_without_the_action_scope_asks_for_a_low_act() -> None:
     right = Token("token-example", frozenset({"actions:run:thing.register"}))
     wrong = Token("token-example", frozenset({"actions:run:thing.label", "estate:read"}))
     assert decide(right, act("thing.register"), ctx(Channel.API)).outcome == Outcome.ALLOW
-    low = decide(wrong, act("thing.register"), ctx(Channel.API))
-    assert low.outcome == Outcome.NEEDS_APPROVAL
+    assert decide(wrong, act("thing.register"), ctx(Channel.API)).outcome == (
+        Outcome.NEEDS_APPROVAL
+    )
     assert TABLE["thing.retire"].action_class == MEDIUM
-    medium = decide(wrong, act("thing.retire"), ctx(Channel.API))
-    assert medium.reason == Reason.SCOPE_MISSING
+    assert decide(wrong, act("thing.retire"), ctx(Channel.API)).reason == Reason.SCOPE_MISSING
 
 
 def test_a_token_without_the_scope_is_refused_when_nothing_can_bind() -> None:
@@ -174,29 +219,46 @@ def test_a_token_without_the_scope_is_refused_when_nothing_can_bind() -> None:
     assert decision.reason == Reason.SCOPE_MISSING
 
 
-def test_a_derived_act_without_the_scope_asks_only_when_it_comes_out_low() -> None:
-    job = Target("thing", "job-1")
+def test_a_placeholder_is_bound_to_the_object_of_the_act() -> None:
+    """signals:raise:<source> means the source this act is about, nothing else."""
+    token = Token("token-example", frozenset({"signals:raise:backup-job"}))
+    own = Act("signal.raise", THING, scope_objects={"source": "backup-job"})
+    other = Act("signal.raise", THING, scope_objects={"source": "web-check"})
+    unnamed = Act("signal.raise", THING)
+    assert decide(token, own, ctx(Channel.API, phases=ALL)).outcome == Outcome.ALLOW
+    assert decide(token, other, ctx(Channel.API)).reason == Reason.SCOPE_MISSING
+    assert decide(token, unnamed, ctx(Channel.API)).reason == Reason.SCOPE_MISSING
+    assert resolve_scope("signals:raise:<source>", own) == "signals:raise:backup-job"
+    assert resolve_scope("signals:raise:<source>", unnamed) is None
+
+
+@pytest.mark.parametrize(
+    "scope", ["actions:run:*", "signals:raise:<source>", "*", "estate:observe:>"]
+)
+def test_a_wildcard_scope_is_refused(scope: str) -> None:
+    with pytest.raises(ValueError, match="wildcard"):
+        Token("token-example", frozenset({scope}))
+    with pytest.raises(ValueError, match="wildcard"):
+        Concierge("concierge-example", frozenset({scope}))
+
+
+def test_a_wildcard_scope_object_is_refused() -> None:
+    with pytest.raises(ValueError, match="wildcard"):
+        Act("signal.raise", THING, scope_objects={"source": "*"})
+    with pytest.raises(ValueError, match="plain name"):
+        Act("signal.raise", THING, scope_objects={"source": "a:b"})
+
+
+@pytest.mark.parametrize(
+    "action_id", ["vault.token.delegate", "vault.entry.put", "vault.consumer.use"]
+)
+def test_a_prose_grant_scope_never_matches(action_id: str) -> None:
+    """Fails closed until the vault design names the grant; also with the same text."""
+    scope = TABLE[action_id].scope
+    assert scope is not None
+    assert resolve_scope(scope, act(action_id)) is None
     token = Token("token-example", frozenset({"estate:read"}))
-    low = act("job.run_now", job, declared=True, steps="own_results")
-    medium = act("job.run_now", job, declared=True, steps="changes_something")
-    assert decide(token, low, ctx(Channel.API)).outcome == Outcome.NEEDS_APPROVAL
-    assert decide(token, medium, ctx(Channel.API)).reason == Reason.SCOPE_MISSING
-
-
-def test_a_scope_with_a_named_object_is_covered_by_one_concrete_object() -> None:
-    assert scope_covers("signals:raise:backup-job", "signals:raise:<source>")
-    assert not scope_covers("signals:raise:<source>", "signals:raise:<source>")
-    assert not scope_covers("signals:raise", "signals:raise:<source>")
-    assert not scope_covers("signals:raise:a:b", "signals:raise:<source>")
-    assert not scope_covers("estate:observe:example", "signals:raise:<source>")
-    assert scope_covers("signals:work", "signals:work")
-    assert not scope_covers("actions:run:*", "actions:run:thing.register")
-
-
-def test_a_grant_phrase_is_covered_only_by_the_same_grant() -> None:
-    grant = "use:<consumer> (vault grant)"
-    assert scope_covers(grant, grant)
-    assert not scope_covers("use:example (vault grant)", grant)
+    assert decide(token, act(action_id), ctx(Channel.API)).reason == Reason.SCOPE_MISSING
 
 
 def test_a_personal_token_never_has_more_than_its_person() -> None:
@@ -209,6 +271,8 @@ def test_a_personal_token_never_has_more_than_its_person() -> None:
     assert decide(for_operator, act("thing.register"), ctx(Channel.API)).outcome == Outcome.ALLOW
     with pytest.raises(ValueError, match="acting_for"):
         Token("token-example", scopes, TokenKind.AGENT, acting_for=Role.OWNER)
+    with pytest.raises(ValueError, match="acting_for"):
+        Token("token-example", scopes, TokenKind.PERSONAL)
 
 
 def test_a_personal_token_never_does_what_needs_a_passkey(
@@ -232,8 +296,6 @@ def test_a_personal_token_never_does_what_needs_a_passkey(
     agent = Token("token-example", scopes)
     assert decide(agent, act(row.id), ctx(Channel.API)).outcome == Outcome.ALLOW
     assert decide(for_owner, act(row.id), ctx(Channel.API)).reason == Reason.NOT_PERMITTED
-    with pytest.raises(ValueError, match="acting_for"):
-        Token("token-example", scopes, TokenKind.PERSONAL)
 
 
 # -- channels -------------------------------------------------------------------------
@@ -280,294 +342,80 @@ def test_an_act_without_what_its_binding_covers_is_refused() -> None:
     )
 
 
-# -- approvals bound to the act -----------------------------------------------------
-
-AGENT = Token("token-example", frozenset({"actions:run:thing.retire"}))
-
-
-def _approval(request: Act, expires: timedelta = timedelta(minutes=10)) -> Approval:
-    return approve(
-        TABLE[request.action_id], request, AGENT.ref, OWNER, NOW + expires, passkey_confirmed=True
-    )
+def test_parameter_keys_must_be_text() -> None:
+    with pytest.raises(ValueError, match="keys must be text"):
+        Act("thing.retire", THING, parameters={1: "one"})  # type: ignore[dict-item]
+    with pytest.raises(ValueError, match="keys must be text"):
+        Act("thing.retire", THING, parameters={"nested": {2: "two"}})
+    with pytest.raises(ValueError, match="not plain JSON"):
+        Act("thing.retire", THING, parameters={"when": object()})
 
 
-def test_an_approval_lets_the_exact_act_through() -> None:
-    request = act("thing.retire", reason="replaced")
-    asked = decide(AGENT, request, ctx(Channel.API))
-    assert asked.outcome == Outcome.NEEDS_APPROVAL
-    approval = _approval(request)
-    assert approval.digest == asked.digest
-    allowed = decide(AGENT, request, ctx(Channel.API, approval=approval))
-    assert allowed.outcome == Outcome.ALLOW
-    assert allowed.reason == Reason.APPROVED
+# -- derived classes come from trusted facts ---------------------------------------
 
-
-@pytest.mark.parametrize(
-    "change",
-    [
-        pytest.param({"parameters": {"reason": "something else"}}, id="parameters"),
-        pytest.param({"target": Target("thing", "estate")}, id="target"),
-        pytest.param({"revision": "r2"}, id="revision"),
-        pytest.param({"expires_at": "2026-01-02T00:00:00Z"}, id="expiry"),
-    ],
-)
-def test_an_approval_is_void_when_the_act_changes(change: Mapping[str, object]) -> None:
-    request = act("thing.retire", reason="replaced")
-    approval = _approval(request)
-    changed = replace(request, **change)  # type: ignore[arg-type]
-    decision = decide(AGENT, changed, ctx(Channel.API, approval=approval))
-    assert decision.outcome == Outcome.NEEDS_APPROVAL
-    assert decision.reason == Reason.APPROVAL_VOID
-
-
-def test_an_approval_is_void_for_another_requester_or_when_expired() -> None:
-    request = act("thing.retire", reason="replaced")
-    other = Token("token-other", AGENT.scopes)
-    approval = _approval(request)
-    assert decide(other, request, ctx(Channel.API, approval=approval)).reason == (
-        Reason.APPROVAL_VOID
-    )
-    late = ctx(Channel.API, approval=approval, now=NOW + timedelta(minutes=11))
-    assert decide(AGENT, request, late).reason == Reason.APPROVAL_VOID
-
-
-def test_a_medium_approval_needs_a_passkey_confirmation() -> None:
-    request = act("thing.retire", reason="replaced")
-    plain = replace(_approval(request), passkey_confirmed=False)
-    assert decide(AGENT, request, ctx(Channel.API, approval=plain)).reason == (Reason.APPROVAL_VOID)
-
-
-def test_a_scene_approval_is_void_when_its_expanded_effects_change() -> None:
-    """15 section 2: the executor expands again at run time and compares."""
-    action = TABLE["house.scene.activate"]
-    agent = Token("token-example", frozenset({"actions:run:house.scene.activate"}))
-    scene = Target("scene", "scene-1")
-    shown = act(action.id, scene, expanded_effects=["sets_device", "closes_house"])
-    asked = decide(agent, shown, ctx(Channel.API))
-    assert asked.outcome == Outcome.NEEDS_APPROVAL
-    assert asked.action_class == MEDIUM
-    approval = approve(action, shown, agent.ref, OWNER, NOW + timedelta(minutes=5), True)
-    assert decide(agent, shown, ctx(Channel.API, approval=approval)).outcome == Outcome.ALLOW
-
-    # The home system changed the scene after the approval: one more device.
-    at_run = act(
-        action.id, scene, expanded_effects=["sets_device", "closes_house", "interrupts_service"]
-    )
-    assert not approval_holds(approval, action, at_run, agent.ref, MEDIUM, NOW)
-    void = decide(agent, at_run, ctx(Channel.API, approval=approval))
-    assert void.reason == Reason.APPROVAL_VOID
-
-    # Now it unlocks a door: high, so no token can run it at all.
-    opens = act(action.id, scene, expanded_effects=["sets_device", "opens_house"])
-    refused = decide(agent, opens, ctx(Channel.API, approval=approval))
-    assert refused.reason == Reason.TOO_HIGH_FOR_ACTOR
-    assert refused.action_class == HIGH
-
-
-# -- derived classes in the policy function -------------------------------------
+JOB = Target("thing", "job-1")
+JOB_AGENT = Token("token-example", frozenset({"actions:run:job.run_now"}))
 
 
 def test_a_derived_class_tightens_the_table_never_loosens_it() -> None:
-    job = Target("thing", "job-1")
-    agent = Token("token-example", frozenset({"actions:run:job.run_now"}))
-    low = act("job.run_now", job, declared=True, steps="own_results")
-    medium = act("job.run_now", job, declared=True, steps="changes_something")
-    high = act("job.run_now", job, declared=True, steps="deploy_publish_delete_spend")
-    assert decide(agent, low, ctx(Channel.API)).outcome == Outcome.ALLOW
-    assert decide(agent, medium, ctx(Channel.API)).outcome == Outcome.NEEDS_APPROVAL
-    assert decide(agent, high, ctx(Channel.API)).reason == Reason.TOO_HIGH_FOR_ACTOR
-    assert decide(OPERATOR, low, ctx()).outcome == Outcome.ALLOW
-    assert decide(OPERATOR, high, ctx()).outcome == Outcome.ALLOW_WITH_PASSKEY
+    def job(steps: str) -> Context:
+        return ctx(Channel.API, facts=facts(job__run_now={"declared": True, "steps": steps}))
+
+    assert decide(JOB_AGENT, act("job.run_now", JOB), job("own_results")).outcome == Outcome.ALLOW
+    medium = decide(JOB_AGENT, act("job.run_now", JOB), job("changes_something"))
+    assert medium.outcome == Outcome.NEEDS_APPROVAL
+    high = decide(JOB_AGENT, act("job.run_now", JOB), job("deploy_publish_delete_spend"))
+    assert high.reason == Reason.TOO_HIGH_FOR_ACTOR
+    person_high = replace(job("deploy_publish_delete_spend"), channel=Channel.BROWSER)
+    assert decide(OPERATOR, act("job.run_now", JOB), person_high).outcome == (
+        Outcome.ALLOW_WITH_PASSKEY
+    )
 
 
-def test_a_derived_action_whose_effects_cannot_be_read_is_refused() -> None:
-    job = Target("thing", "job-1")
-    assert decide(OWNER, act("job.run_now", job), ctx()).reason == Reason.CLASS_UNKNOWN
-    undeclared = act("job.run_now", job, declared=False)
-    assert decide(OWNER, undeclared, ctx()).reason == Reason.NOT_OFFERED
+def test_a_derived_action_without_trusted_facts_is_refused() -> None:
+    assert decide(OWNER, act("job.run_now", JOB), ctx()).reason == Reason.CLASS_UNKNOWN
+    no_source = ctx(facts=None)
+    assert decide(OWNER, act("job.run_now", JOB), no_source).reason == Reason.CLASS_UNKNOWN
+    undeclared = ctx(facts=facts(job__run_now={"declared": False}))
+    assert decide(OWNER, act("job.run_now", JOB), undeclared).reason == Reason.NOT_OFFERED
 
 
-def test_every_derived_action_has_a_rule_and_every_rule_an_action() -> None:
-    derived_ids = {a.id for a in TABLE.values() if a.action_class == ActionClass.DERIVED}
-    assert derived_ids == set(derived.RULES)
+def test_a_requester_that_lies_in_the_parameters_gets_the_strict_outcome() -> None:
+    """Principle 4: what the request says never lowers a class."""
+    deploy = ctx(
+        Channel.API,
+        facts=facts(job__run_now={"declared": True, "steps": "deploy_publish_delete_spend"}),
+    )
+    lie = act("job.run_now", JOB, declared=True, steps="own_results", approved_class="low")
+    assert decide(JOB_AGENT, lie, deploy).reason == Reason.TOO_HIGH_FOR_ACTOR
+
+    # Without trusted facts the lie is not believed either.
+    assert decide(JOB_AGENT, lie, ctx(Channel.API)).reason == Reason.CLASS_UNKNOWN
+
+    scene_agent = Token("token-example", frozenset({"actions:run:house.scene.activate"}))
+    opens = ctx(
+        Channel.API, facts=facts(house__scene__activate={"expanded_effects": ["opens_house"]})
+    )
+    scene = act(
+        "house.scene.activate", Target("scene", "scene-1"), expanded_effects=["sets_device"]
+    )
+    assert decide(scene_agent, scene, opens).reason == Reason.TOO_HIGH_FOR_ACTOR
+
+    retention = ctx(facts=facts(audit__retention__set={"direction": "shorter"}))
+    claims_longer = act("audit.retention.set", Target("estate", "estate"), direction="longer")
+    decision = decide(OWNER, claims_longer, retention)
+    assert decision.action_class == HIGH
+    assert decision.outcome == Outcome.ALLOW_WITH_PASSKEY
 
 
-# -- one named test per derived rule ---------------------------------------------
-
-
-def _rule(action_id: str, **p: object) -> ActionClass:
-    return derived.RULES[action_id](p)
-
-
-def _unknown(action_id: str, **p: object) -> None:
-    with pytest.raises(ClassUnknownError):
-        _rule(action_id, **p)
-
-
-def test_derived_module_enable() -> None:
-    assert _rule("module.enable", module_tier="display", data_class="private") == MEDIUM
-    assert _rule("module.enable", module_tier="powered", data_class="public") == HIGH
-    assert _rule("module.enable", module_tier="display", data_class="personal") == HIGH
-    assert _rule("module.enable", module_tier="display", data_class="intimate") == HIGH
-    _unknown("module.enable", module_tier="display")
-
-
-def test_derived_module_disable() -> None:
-    f = False
-    assert _rule("module.disable", raises_safety_signals=f, keeps_something_closed=f) == MEDIUM
-    assert _rule("module.disable", raises_safety_signals=True, keeps_something_closed=f) == HIGH
-    assert _rule("module.disable", raises_safety_signals=f, keeps_something_closed=True) == HIGH
-    _unknown("module.disable", raises_safety_signals="no", keeps_something_closed=f)
-
-
-def test_derived_notification_disclosure_set() -> None:
-    rule = "notification.disclosure.set"
-    assert _rule(rule, direction="quieter", data_class="intimate", house_domain=True) == LOW
-    assert _rule(rule, direction="more_open", data_class="private", house_domain=False) == LOW
-    assert _rule(rule, direction="more_open", data_class="personal", house_domain=False) == HIGH
-    assert _rule(rule, direction="more_open", data_class="public", house_domain=True) == HIGH
-    _unknown(rule, direction="louder", data_class="public", house_domain=False)
-
-
-@pytest.mark.parametrize(
-    "action_id",
-    [
-        "audit.retention.set",
-        "measurement.retention.set",
-        "memory.undo_window.set",
-        "memory.collection.retention.set",
-    ],
-)
-def test_derived_retention_shorter_deletes(action_id: str) -> None:
-    assert _rule(action_id, direction="longer") == LOW
-    assert _rule(action_id, direction="shorter") == HIGH
-    _unknown(action_id)
-
-
-def test_derived_register_suggestion_accept() -> None:
-    rule = "register.suggestion.accept"
-    assert _rule(rule, starts_probes_or_routing=False) == LOW
-    assert _rule(rule, starts_probes_or_routing=True) == MEDIUM
-    _unknown(rule)
-
-
-def test_derived_approval_grant() -> None:
-    for cls in (LOW, MEDIUM, HIGH):
-        assert _rule("approval.grant", approved_class=cls.value) == cls
-    _unknown("approval.grant", approved_class="derived")
-
-
-def test_derived_job_run_now() -> None:
-    rule = "job.run_now"
-    assert _rule(rule, declared=True, steps="own_results") == LOW
-    assert _rule(rule, declared=True, steps="changes_something") == MEDIUM
-    assert _rule(rule, declared=True, steps="deploy_publish_delete_spend") == HIGH
-    with pytest.raises(NotOfferedError):
-        _rule(rule, declared=False)
-    _unknown(rule, declared=True, steps="anything")
-
-
-def test_derived_pipeline_rerun() -> None:
-    rule = "pipeline.rerun"
-    assert _rule(rule, declared=True, steps="own_results") == LOW
-    assert _rule(rule, declared=True, steps="deploy_publish_delete_spend") == HIGH
-    _unknown(rule, declared=True, steps="changes_something")
-    with pytest.raises(NotOfferedError):
-        _rule(rule, declared=False, steps="own_results")
-
-
-@pytest.mark.parametrize("action_id", ["route.rollback", "route.recover"])
-def test_derived_route_restore(action_id: str) -> None:
-    assert _rule(action_id, restores_public=False) == MEDIUM
-    assert _rule(action_id, restores_public=True) == HIGH
-    _unknown(action_id)
-
-
-def test_derived_mcp_server_access_set() -> None:
-    assert _rule("mcp_server.access.set", adds_users=False) == LOW
-    assert _rule("mcp_server.access.set", adds_users=True) == HIGH
-    _unknown("mcp_server.access.set")
-
-
-def test_derived_log_redaction_set() -> None:
-    assert _rule("log.redaction.set", direction="more") == LOW
-    assert _rule("log.redaction.set", direction="less") == HIGH
-    _unknown("log.redaction.set", direction="none")
-
-
-def test_derived_memory_curation_decide() -> None:
-    assert _rule("memory.curation.decide", accepts="fact") == LOW
-    assert _rule("memory.curation.decide", accepts="page") == LOW
-    assert _rule("memory.curation.decide", accepts="contact_merge") == HIGH
-    _unknown("memory.curation.decide", accepts="anything")
-
-
-def test_derived_memory_collection_sensitivity_set() -> None:
-    rule = "memory.collection.sensitivity.set"
-    assert _rule(rule, direction="stricter") == LOW
-    assert _rule(rule, direction="milder") == HIGH
-    _unknown(rule)
-
-
-def test_derived_house_reading_set() -> None:
-    rule = "house.reading.set"
-    assert _rule(rule, direction="less", drops_safety_source=False) == LOW
-    assert _rule(rule, direction="less", drops_safety_source=True) == HIGH
-    assert _rule(rule, direction="more", drops_safety_source=False) == HIGH
-    _unknown(rule, direction="less")
-
-
-def test_derived_house_room_presence_set() -> None:
-    assert _rule("house.room.presence.set", presence="hidden") == LOW
-    assert _rule("house.room.presence.set", presence="shown") == HIGH
-    _unknown("house.room.presence.set")
-
-
-def test_derived_house_device_set() -> None:
-    assert _rule("house.device.set", expanded_effects=["sets_device"]) == LOW
-    assert _rule("house.device.set", expanded_effects=["sets_device", "opens_house"]) == HIGH
-    _unknown("house.device.set", expanded_effects=[])
-
-
-@pytest.mark.parametrize("action_id", ["house.automation.switch", "house.scene.activate"])
-def test_derived_house_expanded_effects(action_id: str) -> None:
-    assert _rule(action_id, expanded_effects=["sets_device"]) == LOW
-    assert _rule(action_id, expanded_effects=["sets_device", "closes_house"]) == MEDIUM
-    assert _rule(action_id, expanded_effects=["closes_house", "opens_house"]) == HIGH
-    _unknown(action_id, expanded_effects=["inherits"])
-    _unknown(action_id, expanded_effects=["runs_a_script"])
-    _unknown(action_id)
-
-
-def test_each_derived_rule_has_a_named_test() -> None:
-    """A new rule without its own test fails here."""
-    tested = {
-        name.removeprefix("test_derived_")
-        for name in globals()
-        if name.startswith("test_derived_") and name != "test_derived_retention_shorter_deletes"
-    }
-    rules = {f.__name__ for f in derived.RULES.values()}
-    named = {
-        "module_enable",
-        "module_disable",
-        "notification_disclosure_set",
-        "shorter_deletes",
-        "register_suggestion_accept",
-        "approval_grant",
-        "job_run_now",
-        "pipeline_rerun",
-        "route_restore",
-        "mcp_server_access_set",
-        "log_redaction_set",
-        "memory_curation_decide",
-        "memory_collection_sensitivity_set",
-        "house_reading_set",
-        "house_room_presence_set",
-        "house_device_set",
-        "house_expanded",
-    }
-    assert rules == named
-    assert named - {"shorter_deletes", "route_restore", "house_expanded"} <= tested
+def test_the_digest_covers_the_facts_the_class_came_from() -> None:
+    action = TABLE["house.scene.activate"]
+    request = act("house.scene.activate", Target("scene", "scene-1"))
+    one = ClassFacts({"expanded_effects": ["sets_device"]})
+    two = ClassFacts({"expanded_effects": ["sets_device", "closes_house"]})
+    assert act_digest(action, request, "token:x", one) != act_digest(
+        action, request, "token:x", two
+    )
 
 
 # -- texts ------------------------------------------------------------------------

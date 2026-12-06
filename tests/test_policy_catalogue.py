@@ -11,7 +11,7 @@ from typing import Any
 import pytest
 
 from led.common.policy import generate, table
-from led.common.policy.catalogue import CatalogueError, validate
+from led.common.policy.catalogue import MEDIUM_OPEN_TO_AGENTS, CatalogueError, validate
 from led.common.policy.derived import RULES
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -209,3 +209,23 @@ def test_every_problem_is_reported_at_once(parsed: dict[str, Any]) -> None:
     message = str(CatalogueError(_problems(data)))
     assert re.search(r"estate\.rename: unknown class", message)
     assert re.search(r"module\.register: kind must be a non-empty text", message)
+
+
+@pytest.mark.parametrize("actor", ["token_agent", "concierge"])
+def test_a_medium_act_open_to_an_agent_without_approval_is_refused(
+    parsed: dict[str, Any], actor: str
+) -> None:
+    data = copy.deepcopy(parsed)
+    row = _row(data, "thing.retire")
+    assert row["class"] == "medium"
+    row["who"][actor] = "allowed"
+    expected = f"thing.retire: a medium action needs approval for {actor}"
+    assert any(p.endswith(expected) for p in _problems(data))
+
+
+def test_the_one_medium_exception_is_the_vault_write_grant(parsed: dict[str, Any]) -> None:
+    assert set(MEDIUM_OPEN_TO_AGENTS) == {"vault.entry.put"}
+    assert "standing approval" in MEDIUM_OPEN_TO_AGENTS["vault.entry.put"]
+    data = copy.deepcopy(parsed)
+    _row(data, "vault.entry.put")["who"]["token_agent"] = "needs_approval"
+    assert "vault.entry.put: listed as a medium exception but it is not one" in _problems(data)

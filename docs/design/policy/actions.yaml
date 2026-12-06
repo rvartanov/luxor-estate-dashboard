@@ -3042,7 +3042,7 @@ actions:
     executor: led-memory
     who: {person_owner: allowed, person_operator: allowed, person_viewer: never, token_agent: never, concierge: never}
     scope: "none"
-    approval_binds_to: none
+    approval_binds_to: act
     phase: "memory-reading"
     source: "12 Memory (Curation queue)"
     space_bound: true

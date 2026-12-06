@@ -6,6 +6,7 @@ import os
 import sqlite3
 import stat
 import threading
+import time
 from pathlib import Path
 
 import pytest
@@ -277,3 +278,35 @@ def test_other_errors_are_not_retried() -> None:
     with pytest.raises(sqlite3.OperationalError, match="no such table"):
         retry_busy(broken)
     assert calls == [1]
+
+
+def test_same_connection_locked_is_not_retried() -> None:
+    calls: list[int] = []
+
+    def locked_table() -> None:
+        calls.append(1)
+        exc = sqlite3.OperationalError("database table is locked")
+        exc.sqlite_errorcode = sqlite3.SQLITE_LOCKED
+        raise exc
+
+    with pytest.raises(sqlite3.OperationalError, match="table is locked"):
+        retry_busy(locked_table)
+    assert calls == [1]
+
+
+def test_the_whole_busy_wait_stays_within_the_timeout(tmp_path: Path) -> None:
+    """The busy handler's own wait counts: about the timeout in all, not twice it."""
+    path = tmp_path / "state" / "demo.db"
+    holder = Store(path, [Schema("demo", (ITEMS_V1,))])
+    waiter = sqlite3.connect(path, timeout=5.0, isolation_level=None)
+    try:
+        with holder.transaction():
+            started = time.monotonic()
+            with pytest.raises(sqlite3.OperationalError, match="locked"):
+                retry_busy(lambda: waiter.execute("BEGIN IMMEDIATE"), waiter, timeout_ms=300)
+            elapsed = time.monotonic() - started
+        assert elapsed < 1.0, elapsed
+        assert waiter.execute("PRAGMA busy_timeout").fetchone()[0] == 5000
+    finally:
+        waiter.close()
+        holder.close()

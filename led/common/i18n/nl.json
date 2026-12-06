@@ -29,5 +29,9 @@
   "policy.reason.not_available": "Deze handeling kan nog niet worden uitgevoerd.",
   "policy.reason.confirmed": "Toegestaan na een nieuwe bevestiging met een passkey van precies deze handeling.",
   "policy.reason.approved": "Toegestaan: een mens heeft precies deze handeling goedgekeurd.",
-  "policy.reason.approval_void": "De goedkeuring dekt deze handeling niet meer: ze is veranderd of de goedkeuring is verlopen. Vraag opnieuw."
+  "policy.reason.approval_void": "De goedkeuring dekt deze handeling niet meer: ze is veranderd of de goedkeuring is verlopen. Vraag opnieuw.",
+  "policy.reason.unknown_actor": "LED weet niet wie dit vraagt.",
+  "policy.reason.approval_used": "Deze goedkeuring is al gebruikt. Vraag opnieuw.",
+  "policy.reason.self_approval": "Je kunt je eigen verzoek niet goedkeuren.",
+  "policy.reason.passkey_needed": "Bevestig dit eerst met je passkey."
 }
