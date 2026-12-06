@@ -487,7 +487,11 @@ def call(
     else:
         sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
         sock.settimeout(timeout)
-        sock.connect(str(target))
+        try:
+            sock.connect(str(target))
+        except BaseException:
+            sock.close()
+            raise
     with sock:
         sock.settimeout(timeout)
         check_peer(sock, allowed_uids)
