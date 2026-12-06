@@ -38,4 +38,19 @@ Koppel bestaande diensten met alleen-lezen adapters. Of installeer één pakket 
 - [Fictieve voorbeeldmeting](examples/observation.json)
 - [MIT-licentie](LICENSE)
 
+## Ontwikkelen
+
+LED wordt beheerd met [uv](https://docs.astral.sh/uv/). Python 3.11 of nieuwer; de code staat in `led/`, de tests in `tests/`.
+
+```sh
+uv sync --locked              # LED en de ontwikkeltools installeren uit uv.lock
+uv run pytest                 # de tests
+uv run ruff check             # lint
+uv run ruff format --check    # opmaak
+uv run mypy                   # typecontrole (strikt voor het pakket led)
+uv run led --version
+```
+
+CI draait dezelfde controles bij elke pull request, op x86-64 en arm64 met Python 3.11 en 3.13, plus een controle dat `uv.lock` actueel is en een scan van de afhankelijkheden met pip-audit. Drie tests bewaken het ontwerp: een pakket mag alleen `led.common` en zichzelf importeren, elke tekst bestaat in het Engels en het Nederlands, en geen stylesheet of template buiten `led/design/` gebruikt een losse kleurwaarde.
+
 De eerste zelfstandige installatie beschrijft vereisten, configuratie, back-up en herstel. Plaats geen privé-URL's, geheimen, verbruiksexports, modellogs of apparaatgegevens in issues of pull requests.
