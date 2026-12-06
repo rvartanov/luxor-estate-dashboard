@@ -49,8 +49,9 @@ uv run ruff check             # lint
 uv run ruff format --check    # opmaak
 uv run mypy                   # typecontrole (strikt voor het pakket led)
 uv run led --version
+uv run python -m led.common.policy.generate   # de beleidstabel opnieuw maken na een wijziging in actions.yaml
 ```
 
-CI draait dezelfde controles bij elke pull request, op x86-64 en arm64 met Python 3.11 en 3.13, plus een controle dat `uv.lock` actueel is en een scan van de afhankelijkheden met pip-audit. Drie tests bewaken het ontwerp: een pakket mag alleen `led.common` en zichzelf importeren, elke tekst bestaat in het Engels en het Nederlands, en geen stylesheet of template buiten `led/design/` gebruikt een losse kleurwaarde.
+CI draait dezelfde controles bij elke pull request, op x86-64 en arm64 met Python 3.11 en 3.13, plus een controle dat `uv.lock` actueel is, een controle dat de beleidstabel klopt met de [handelingencatalogus](docs/design/policy/actions.yaml) (zie [docs/design/policy](docs/design/policy/README.md)), en een scan van de afhankelijkheden met pip-audit. Tests bewaken het ontwerp: een pakket mag alleen `led.common` en zichzelf importeren, elke tekst bestaat in het Engels en het Nederlands, geen stylesheet of template buiten `led/design/` gebruikt een losse kleurwaarde, elke handeling uit de catalogus heeft per uitvoerder een test die slaagt en een die weigert, en geen code gaat om de ene beleidsfunctie heen.
 
 De eerste zelfstandige installatie beschrijft vereisten, configuratie, back-up en herstel. Plaats geen privé-URL's, geheimen, verbruiksexports, modellogs of apparaatgegevens in issues of pull requests.

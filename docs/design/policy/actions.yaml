@@ -3198,7 +3198,7 @@ actions:
     class: high
     reversible: "yes"
     undo: "memory.record.forget"
-    executor: [led-memory, led restore]
+    executor: [led-memory, led-cli]
     who: {person_owner: allowed_with_passkey, person_operator: allowed_with_passkey, person_viewer: never, token_agent: never, concierge: never}
     scope: "none"
     approval_binds_to: exact_act

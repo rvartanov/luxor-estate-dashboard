@@ -2,6 +2,9 @@
 
 ## Unreleased / Niet uitgebracht
 
+- Phase 1, piece 2: the policy. A generator turns the action catalogue into a checked-in policy table; one policy function decides every action (allow, allow with passkey, needs approval, draft only, or refuse with a reason in English and Dutch); approvals bind to the digest of the exact act; one registry for action handlers; decisions go to the audit chain; a permission test per action and actor.
+- Fase 1, stuk 2: het beleid. Een generator maakt van de handelingencatalogus een vastgelegde beleidstabel; één beleidsfunctie beslist over elke handeling (toestaan, toestaan met passkey, goedkeuring nodig, alleen voorstel, of weigeren met een reden in het Engels en Nederlands); goedkeuringen zijn gebonden aan de digest van precies die handeling; één register voor handelingen; beslissingen gaan naar de auditketen; een rechtentest per handeling en uitvoerder.
+
 - Phase 1, piece 1: the package layout, the `led` command (`--version`, `audit verify`), CI on x86-64 and arm64, and the shared foundation: storage with migrations and the backup marker, the audit chain, the internal protocol with operation journal, and English and Dutch texts.
 - Fase 1, stuk 1: de pakketindeling, het commando `led` (`--version`, `audit verify`), CI op x86-64 en arm64, en de gedeelde basis: opslag met migraties en de back-upmarkering, de auditketen, het interne protocol met operatiejournaal, en teksten in het Engels en Nederlands.
 

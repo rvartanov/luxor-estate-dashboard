@@ -305,6 +305,35 @@ def test_an_op_id_reused_for_another_request_is_refused(journal_path: Path) -> N
     assert counter.runs == 1
 
 
+def test_an_op_id_reused_for_another_action_is_refused(journal_path: Path) -> None:
+    first, second = Counter(), Counter()
+    worker = _worker(journal_path, {"demo.echo": first, "demo.other": second})
+    op_id = new_op_id()
+    _call(worker, "demo.echo", {"n": 1}, op_id)
+    answer = _call(worker, "demo.other", {"n": 1}, op_id)
+    assert answer["status"] == "refused"
+    assert answer["error"]["code"] == "op_id_reused"
+    assert "replayed" not in answer
+    assert (first.runs, second.runs) == (1, 0)
+
+
+def test_an_op_id_reused_while_its_outcome_is_unknown_is_refused(journal_path: Path) -> None:
+    """A different request never gets the old answer, not even needs_reconciliation."""
+    calls = []
+
+    def broken(body: dict[str, Any]) -> dict[str, Any]:
+        calls.append(body)
+        raise RuntimeError("half done")
+
+    worker = _worker(journal_path, {"demo.broken": broken})
+    op_id = new_op_id()
+    assert _call(worker, "demo.broken", {"n": 1}, op_id)["status"] == "needs_reconciliation"
+    answer = _call(worker, "demo.broken", {"n": 2}, op_id)
+    assert answer["status"] == "refused"
+    assert answer["error"]["code"] == "op_id_reused"
+    assert len(calls) == 1
+
+
 def test_a_crash_between_journal_and_answer_replays_after_restart(
     journal_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

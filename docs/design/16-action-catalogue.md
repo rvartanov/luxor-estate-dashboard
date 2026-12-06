@@ -8,7 +8,7 @@ Written on 5 December 2026 as the phase 0 deliverable that [15](15-safeguards.md
 
 One entry for every change LED can make: every "can be changed" and every action in [12](12-inventory.md), the acts of [02](02-identity-access.md), the vault, routes, Hub and Concierge acts of [03](03-modules.md) and [04](04-concierge.md), the signal acts of [13](13-signals.md), and the mechanisms of [15](15-safeguards.md). Reading is not an action and is not listed.
 
-**In phase 1 the permission checks and their tests are generated from this file**: every entry gets a passing and a refusing test for each actor. Nothing is written twice. **Where [12](12-inventory.md) and this file differ, this file decides.** Where this file and [15](15-safeguards.md) differ, the file is wrong and is fixed.
+**In phase 1 the permission checks and their tests are generated from this file**: every entry gets a passing and a refusing test for each actor. Nothing is written twice. How the table is generated and what the policy function answers is on [policy/README.md](policy/README.md). **Where [12](12-inventory.md) and this file differ, this file decides.** Where this file and [15](15-safeguards.md) differ, the file is wrong and is fixed.
 
 ## The fields
 
