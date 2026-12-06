@@ -168,3 +168,25 @@ def test_checkpoint_json_round_trip() -> None:
 def test_empty_fields_are_refused(chain: AuditChain) -> None:
     with pytest.raises(ValueError, match="actor"):
         chain.append("", "thing.label.set", "thing:x", "ok")
+
+
+def test_reordered_entries_are_detected(chain: AuditChain, db: Path) -> None:
+    """Entries 2 and 3 swap places: each keeps its own fields under the other seq."""
+    two, three = chain.entries()[1:3]
+
+    def as_seq(seq: int, e: audit.Entry) -> str:
+        return (
+            f"INSERT INTO audit_log VALUES ({seq}, '{e.time}', '{e.actor}', '{e.action}', "
+            f"'{e.target}', '{e.outcome}', '{e.prev_hash}', '{e.hash}')"
+        )
+
+    _tamper(
+        db,
+        "DELETE FROM audit_log WHERE seq IN (2, 3)",
+        as_seq(2, three),
+        as_seq(3, two),
+    )
+    kinds = _kinds(verify_file(db))
+    assert ("hash_mismatch", 2) in kinds
+    assert ("hash_mismatch", 3) in kinds
+    assert ("broken_link", 2) in kinds

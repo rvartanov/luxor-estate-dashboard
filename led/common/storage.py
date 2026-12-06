@@ -96,7 +96,8 @@ _SYSTEM_STATEMENTS = (
     ) STRICT""",
     """CREATE TABLE IF NOT EXISTS led_snapshot_marker (
         marker TEXT PRIMARY KEY,
-        taken_at TEXT NOT NULL
+        taken_at TEXT NOT NULL,
+        completed_at TEXT
     ) STRICT""",
 )
 
@@ -252,6 +253,10 @@ class Store:
         first and no write slips in between the marker and the copy. The copy
         is written with mode 0600 into a private directory and contains the
         marker row itself.
+
+        A marker whose copy did not complete may be used again: a failed
+        snapshot removes its partial copy and can be retried with the same
+        marker. A marker with a completed copy is refused.
         """
         if not marker or len(marker) > 200 or not marker.isprintable():
             raise SnapshotError("a marker is a short printable text")
@@ -262,22 +267,39 @@ class Store:
             raise SnapshotError(f"{destination} already holds data")
         with self._lock:
             taken_at = utc_now()
+            with self.transaction() as conn:
+                row = conn.execute(
+                    "SELECT completed_at FROM led_snapshot_marker WHERE marker = ?", (marker,)
+                ).fetchone()
+                if row is not None and row[0] is not None:
+                    raise SnapshotError(f"marker {marker!r} was used before")
+                conn.execute(
+                    "INSERT INTO led_snapshot_marker (marker, taken_at) VALUES (?, ?) "
+                    "ON CONFLICT (marker) DO UPDATE SET taken_at = excluded.taken_at",
+                    (marker, taken_at),
+                )
             try:
-                with self.transaction() as conn:
-                    conn.execute(
-                        "INSERT INTO led_snapshot_marker (marker, taken_at) VALUES (?, ?)",
-                        (marker, taken_at),
-                    )
-            except sqlite3.IntegrityError as exc:
-                raise SnapshotError(f"marker {marker!r} was used before") from exc
-            target = sqlite3.connect(destination)
-            try:
-                self._conn.backup(target)
-            finally:
-                target.close()
+                self._copy_to(destination)
+            except BaseException:
+                for leftover in (destination, *destination.parent.glob(destination.name + "-*")):
+                    leftover.unlink(missing_ok=True)
+                raise
+            with self.transaction() as conn:
+                conn.execute(
+                    "UPDATE led_snapshot_marker SET completed_at = ? WHERE marker = ?",
+                    (utc_now(), marker),
+                )
             schemas = recorded_versions(self._conn)
         digest = hashlib.sha256(destination.read_bytes()).hexdigest()
         return SnapshotInfo(marker, destination, taken_at, schemas, digest)
+
+    def _copy_to(self, destination: Path) -> None:
+        """The online copy with the SQLite backup API; the lock is held."""
+        target = sqlite3.connect(destination)
+        try:
+            self._conn.backup(target)
+        finally:
+            target.close()
 
 
 def open_read_only(path: Path) -> sqlite3.Connection:

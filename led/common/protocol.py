@@ -8,13 +8,22 @@ or type is refused. Today there are two types, ``request`` and ``answer``:
 one request, one answer, then the connection closes. A stream type can be
 added later under its own ``type``.
 
-Each side checks the peer's Unix user with ``SO_PEERCRED`` against an
-allow-list before anything else is read or sent.
+Workers run as different Unix users. The socket directory is 0710 and the
+socket 0660, both with a shared group, so the group's members can connect;
+each side then checks the peer's Unix user with ``SO_PEERCRED`` against an
+allow-list before anything else is read or sent. That check is the real gate.
+A refused peer gets no answer: the connection is closed and the refusal is
+logged with the peer's user id, never with a payload.
+
+Each message has one total deadline: a peer that drips bytes slowly cannot
+keep a connection open longer than that.
 
 Every request carries an operation id. The worker writes it to a durable
 journal (:class:`OperationJournal`) before running the operation and records
 the outcome after. A request repeated with a known id returns the recorded
-outcome and never runs twice; an id that started but has no outcome answers
+outcome and never runs twice; an id that is still running in this same
+worker process answers ``in_progress``; an id that started under an earlier
+process start (another boot id) and has no outcome answers
 ``needs_reconciliation`` and waits for a person.
 
 Only JSON is ever decoded: no pickle, no eval, no code from the wire.
@@ -30,13 +39,14 @@ import re
 import socket
 import stat
 import struct
+import time
 import uuid
 from collections.abc import Callable, Collection, Mapping
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from led.common.paths import ensure_private_dir
+from led.common.paths import ensure_private_dir, ensure_shared_dir, resolve_group
 from led.common.storage import Migration, Schema, Store, utc_now
 
 log = logging.getLogger(__name__)
@@ -53,8 +63,13 @@ KNOWN_TYPES = frozenset({TYPE_REQUEST, TYPE_ANSWER})
 STATUS_OK = "ok"
 STATUS_ERROR = "error"  # the operation ran and failed cleanly, with no effect
 STATUS_REFUSED = "refused"  # the request was not accepted; nothing ran
+STATUS_IN_PROGRESS = "in_progress"  # the same live worker is still running it
 STATUS_NEEDS_RECONCILIATION = "needs_reconciliation"
-STATUSES = frozenset({STATUS_OK, STATUS_ERROR, STATUS_REFUSED, STATUS_NEEDS_RECONCILIATION})
+STATUSES = frozenset(
+    {STATUS_OK, STATUS_ERROR, STATUS_REFUSED, STATUS_IN_PROGRESS, STATUS_NEEDS_RECONCILIATION}
+)
+SOCKET_MODE = 0o660
+SOCKET_PRIVATE_MODE = 0o600
 
 _OP_ID = re.compile(r"[A-Za-z0-9_-]{16,128}")
 _ACTION = re.compile(r"[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)*")
@@ -90,6 +105,14 @@ class ConnectionClosedError(ProtocolError):
 
 class PeerRefusedError(ProtocolError):
     code = "peer_refused"
+
+    def __init__(self, message: str, uid: int | None = None) -> None:
+        super().__init__(message)
+        self.uid = uid
+
+
+class MessageTimeoutError(ProtocolError):
+    code = "timeout"
 
 
 class HandlerError(Exception):
@@ -140,28 +163,67 @@ def decode_body(body: bytes) -> Json:
     return message
 
 
-def _recv_exact(sock: socket.socket, size: int) -> bytes:
+def _deadline(timeout: float | None) -> float | None:
+    return None if timeout is None else time.monotonic() + timeout
+
+
+def _arm(sock: socket.socket, deadline: float | None) -> None:
+    """Give the next socket call only the time left until ``deadline``."""
+    if deadline is None:
+        sock.settimeout(None)
+        return
+    remaining = deadline - time.monotonic()
+    if remaining <= 0:
+        raise MessageTimeoutError("the message did not complete in time")
+    sock.settimeout(remaining)
+
+
+def _recv_exact(sock: socket.socket, size: int, deadline: float | None) -> bytes:
     chunks = bytearray()
     while len(chunks) < size:
-        chunk = sock.recv(min(size - len(chunks), 65536))
+        _arm(sock, deadline)
+        try:
+            chunk = sock.recv(min(size - len(chunks), 65536))
+        except TimeoutError as exc:
+            raise MessageTimeoutError("the message did not complete in time") from exc
         if not chunk:
             raise ConnectionClosedError("peer closed the connection mid-message")
         chunks += chunk
     return bytes(chunks)
 
 
-def send_message(sock: socket.socket, message: Json, max_bytes: int = MAX_MESSAGE_BYTES) -> None:
-    sock.sendall(encode(message, max_bytes))
+def send_message(
+    sock: socket.socket,
+    message: Json,
+    max_bytes: int = MAX_MESSAGE_BYTES,
+    timeout: float | None = DEFAULT_TIMEOUT,
+) -> None:
+    """Send one message within one total deadline."""
+    data = encode(message, max_bytes)
+    _arm(sock, _deadline(timeout))
+    try:
+        sock.sendall(data)  # the socket timeout bounds the whole sendall
+    except TimeoutError as exc:
+        raise MessageTimeoutError("the message could not be sent in time") from exc
 
 
-def recv_message(sock: socket.socket, max_bytes: int = MAX_MESSAGE_BYTES) -> Json:
-    """Read one message. A length above ``max_bytes`` is refused unread."""
-    (length,) = HEADER.unpack(_recv_exact(sock, HEADER.size))
+def recv_message(
+    sock: socket.socket,
+    max_bytes: int = MAX_MESSAGE_BYTES,
+    timeout: float | None = DEFAULT_TIMEOUT,
+) -> Json:
+    """Read one message within one total deadline.
+
+    A length above ``max_bytes`` is refused unread. ``timeout`` bounds the
+    whole message, not each read, so a slow-drip peer is cut off.
+    """
+    deadline = _deadline(timeout)
+    (length,) = HEADER.unpack(_recv_exact(sock, HEADER.size, deadline))
     if length > max_bytes:
         raise MessageTooLargeError(f"announced length {length} exceeds {max_bytes}")
     if length == 0:
         raise InvalidMessageError("empty message")
-    message = decode_body(_recv_exact(sock, length))
+    message = decode_body(_recv_exact(sock, length, deadline))
     check_envelope(message)
     return message
 
@@ -199,19 +261,32 @@ def check_peer(sock: socket.socket, allowed_uids: Collection[int]) -> PeerCreden
         raise PeerRefusedError("only Unix sockets are accepted")
     creds = peer_credentials(sock)
     if creds.uid not in allowed_uids:
-        raise PeerRefusedError(f"peer user {creds.uid} is not allowed")
+        raise PeerRefusedError(f"peer user {creds.uid} is not allowed", uid=creds.uid)
     return creds
 
 
-def socket_path(directory: Path, name: str) -> Path:
+def socket_path(directory: Path, name: str, gid: int | None = None) -> Path:
     if not re.fullmatch(r"[a-z][a-z0-9-]{0,31}", name):
         raise ValueError(f"bad socket name {name!r}")
-    return ensure_private_dir(Path(directory)) / f"{name}.sock"
+    directory = Path(directory)
+    if gid is None:
+        return ensure_private_dir(directory) / f"{name}.sock"
+    return ensure_shared_dir(directory, gid) / f"{name}.sock"
 
 
-def bind_unix_socket(directory: Path, name: str, backlog: int = 16) -> socket.socket:
-    """Listen on ``<directory>/<name>.sock``; the directory is private (0700)."""
-    path = socket_path(directory, name)
+def bind_unix_socket(
+    directory: Path, name: str, group: int | str | None = None, backlog: int = 16
+) -> socket.socket:
+    """Listen on ``<directory>/<name>.sock``.
+
+    With ``group`` (a name or id, from the installer's configuration) the
+    directory is 0710 and the socket 0660, both owned by that group, so
+    workers running as other users in the group can connect; the peer-user
+    allow-list then decides. Without a group, both are private to this user
+    (0700 and 0600), which suits a single-user test setup.
+    """
+    gid = None if group is None else resolve_group(group)
+    path = socket_path(directory, name, gid)
     try:
         st = os.lstat(path)
     except FileNotFoundError:
@@ -223,7 +298,9 @@ def bind_unix_socket(directory: Path, name: str, backlog: int = 16) -> socket.so
     listener = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
     try:
         listener.bind(str(path))
-        os.chmod(path, 0o600)
+        if gid is not None:
+            os.chown(path, -1, gid)
+        os.chmod(path, SOCKET_PRIVATE_MODE if gid is None else SOCKET_MODE)
         listener.listen(backlog)
     except BaseException:
         listener.close()
@@ -312,8 +389,20 @@ JOURNAL_SCHEMA = Schema(
                 ) STRICT""",
             ),
         ),
+        Migration(
+            2,
+            "record the owner of each operation",
+            (
+                "ALTER TABLE op_journal ADD COLUMN owner_boot TEXT NOT NULL DEFAULT ''",
+                "ALTER TABLE op_journal ADD COLUMN owner_pid INTEGER NOT NULL DEFAULT 0",
+            ),
+        ),
     ),
 )
+
+# A recorded status without an outcome: the operation failed in a way that
+# leaves its effect unknown. It always needs a person.
+UNKNOWN = "unknown"
 
 
 @dataclass(frozen=True)
@@ -325,21 +414,31 @@ class JournalEntry:
     finished_at: str | None
     status: str | None
     outcome: Json | None
+    owner_boot: str
+    owner_pid: int
 
 
 class OperationJournal:
-    """The worker's record of every operation, written before and after it runs."""
+    """The worker's record of every operation, written before and after it runs.
+
+    Each journal object stands for one start of the worker process and has its
+    own ``boot_id``; the boot id and the pid are recorded as the owner of every
+    operation it begins. An operation without an outcome is ``in_progress``
+    while its owner is this same start, and needs reconciliation otherwise.
+    """
 
     def __init__(self, store: Store) -> None:
         if JOURNAL_SCHEMA.name not in {s.name for s in store.schemas}:
             raise ValueError("the store was opened without the journal schema")
         self._store = store
+        self.boot_id = uuid.uuid4().hex
+        self.pid = os.getpid()
 
     def get(self, op_id: str) -> JournalEntry | None:
         with self._store.reading() as conn:
             row = conn.execute(
-                "SELECT op_id, action, request_digest, started_at, finished_at, status, outcome "
-                "FROM op_journal WHERE op_id = ?",
+                "SELECT op_id, action, request_digest, started_at, finished_at, status, outcome, "
+                "owner_boot, owner_pid FROM op_journal WHERE op_id = ?",
                 (op_id,),
             ).fetchone()
         if row is None:
@@ -353,6 +452,8 @@ class OperationJournal:
             finished_at=row[4],
             status=row[5],
             outcome=outcome,
+            owner_boot=str(row[7]),
+            owner_pid=int(row[8]),
         )
 
     def begin(self, op_id: str, action: str, digest: str) -> JournalEntry | None:
@@ -361,29 +462,43 @@ class OperationJournal:
             row = conn.execute("SELECT 1 FROM op_journal WHERE op_id = ?", (op_id,)).fetchone()
             if row is None:
                 conn.execute(
-                    "INSERT INTO op_journal (op_id, action, request_digest, started_at) "
-                    "VALUES (?, ?, ?, ?)",
-                    (op_id, action, digest, utc_now()),
+                    "INSERT INTO op_journal "
+                    "(op_id, action, request_digest, started_at, owner_boot, owner_pid) "
+                    "VALUES (?, ?, ?, ?, ?, ?)",
+                    (op_id, action, digest, utc_now(), self.boot_id, self.pid),
                 )
                 return None
         return self.get(op_id)
 
-    def finish(self, op_id: str, status: str, outcome: Json) -> None:
-        text = json.dumps(outcome, sort_keys=True, separators=(",", ":"), allow_nan=False)
+    def _close(self, op_id: str, status: str, outcome: str | None) -> None:
         with self._store.transaction() as conn:
             changed = conn.execute(
                 "UPDATE op_journal SET finished_at = ?, status = ?, outcome = ? "
                 "WHERE op_id = ? AND status IS NULL",
-                (utc_now(), status, text, op_id),
+                (utc_now(), status, outcome, op_id),
             ).rowcount
         if changed != 1:
             raise ProtocolError(f"operation {op_id} was not open in the journal")
 
+    def finish(self, op_id: str, status: str, outcome: Json) -> None:
+        """Record the outcome of an operation that ran."""
+        text = json.dumps(outcome, sort_keys=True, separators=(",", ":"), allow_nan=False)
+        self._close(op_id, status, text)
+
+    def mark_unknown(self, op_id: str) -> None:
+        """Record that the operation ended without an outcome anyone can trust."""
+        self._close(op_id, UNKNOWN, None)
+
+    def is_running_here(self, entry: JournalEntry) -> bool:
+        return entry.status is None and entry.owner_boot == self.boot_id
+
     def unresolved(self) -> list[str]:
-        """Operation ids that started and have no recorded outcome."""
+        """Operations that need a person: no outcome, and not running in this start."""
         with self._store.reading() as conn:
             rows = conn.execute(
-                "SELECT op_id FROM op_journal WHERE status IS NULL ORDER BY started_at"
+                "SELECT op_id FROM op_journal "
+                "WHERE (status IS NULL AND owner_boot != ?) OR status = ? ORDER BY started_at",
+                (self.boot_id, UNKNOWN),
             ).fetchall()
         return [str(r[0]) for r in rows]
 
@@ -423,6 +538,8 @@ class Worker:
         if earlier is not None:
             if earlier.request_digest != digest or earlier.action != action:
                 return _refusal(op_id, "op_id_reused", "this id was used for another request")
+            if self.journal.is_running_here(earlier):
+                return make_answer(op_id, STATUS_IN_PROGRESS)
             if earlier.status is None or earlier.outcome is None:
                 return make_answer(op_id, STATUS_NEEDS_RECONCILIATION)
             return {**earlier.outcome, "replayed": True}
@@ -436,29 +553,42 @@ class Worker:
             # The effect may or may not have happened: no outcome is recorded,
             # so a person reconciles it and a retry never runs it again.
             log.exception("operation %s (%s) failed without a known outcome", op_id, action)
+            self.journal.mark_unknown(op_id)
             return make_answer(op_id, STATUS_NEEDS_RECONCILIATION)
         else:
             answer = make_answer(op_id, STATUS_OK, body=result)
+        # An answer that cannot be sent must not be recorded as delivered.
+        # The replayed form carries one more field, so it is measured too.
+        try:
+            encode({**answer, "replayed": True}, self.max_bytes)
+        except MessageTooLargeError:
+            log.warning("operation %s (%s) produced an answer that is too large", op_id, action)
+            answer = make_answer(
+                op_id,
+                STATUS_ERROR,
+                error={"code": "answer_too_large", "detail": "the operation ran; see the log"},
+            )
         self.journal.finish(op_id, str(answer["status"]), answer)
         return answer
 
     def serve_connection(self, conn: socket.socket, timeout: float = DEFAULT_TIMEOUT) -> None:
         """Check the peer, read one request, answer it and close."""
         with conn:
-            conn.settimeout(timeout)
             try:
                 check_peer(conn, self.allowed_uids)
             except PeerRefusedError as exc:
-                log.warning("refused connection: %s", exc)
-                return  # nothing is read from or sent to a refused peer
+                # Nothing is read from or sent to a refused peer; the log gets
+                # its user id and never a payload.
+                log.warning("refused a peer: uid=%s", exc.uid)
+                return
             try:
-                message = recv_message(conn, self.max_bytes)
-            except ConnectionClosedError:
+                message = recv_message(conn, self.max_bytes, timeout)
+            except (ConnectionClosedError, MessageTimeoutError):
                 return
             except ProtocolError as exc:
-                send_message(conn, _refusal(None, exc.code, str(exc)))
+                send_message(conn, _refusal(None, exc.code, str(exc)), timeout=timeout)
                 return
-            send_message(conn, self.handle(message), self.max_bytes)
+            send_message(conn, self.handle(message), self.max_bytes, timeout)
 
     def serve_forever(self, listener: socket.socket) -> None:  # pragma: no cover - loop
         while True:
@@ -493,10 +623,9 @@ def call(
             sock.close()
             raise
     with sock:
-        sock.settimeout(timeout)
         check_peer(sock, allowed_uids)
-        send_message(sock, make_request(action, body, op_id), max_bytes)
-        answer = recv_message(sock, max_bytes)
+        send_message(sock, make_request(action, body, op_id), max_bytes, timeout)
+        answer = recv_message(sock, max_bytes, timeout)
     if answer.get("type") != TYPE_ANSWER or answer.get("status") not in STATUSES:
         raise InvalidMessageError("expected an answer")
     return answer

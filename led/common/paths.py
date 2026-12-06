@@ -9,6 +9,7 @@ it may belong to someone else, and changing it could hide a mistake.
 from __future__ import annotations
 
 import contextlib
+import grp
 import os
 import stat
 from pathlib import Path
@@ -68,4 +69,41 @@ def ensure_private_file(path: Path) -> Path:
     if stat.S_ISLNK(st.st_mode) or not stat.S_ISREG(st.st_mode):
         raise InsecurePathError(f"{path} is not a regular file")
     _check(path, st, FILE_MODE, "file")
+    return path
+
+
+SHARED_DIR_MODE = 0o710
+
+
+def resolve_group(group: int | str) -> int:
+    """A group id from a number or a group name."""
+    if isinstance(group, int):
+        return group
+    return grp.getgrnam(group).gr_gid
+
+
+def ensure_shared_dir(path: Path, gid: int) -> Path:
+    """Create ``path`` with mode 0710 and group ``gid``, or check it.
+
+    Members of the group may pass through the directory to reach a socket in
+    it, but not list it; others get nothing. Only directories owned by the
+    current user are accepted; an existing one may be 0710 or 0750.
+    """
+    path = Path(path)
+    try:
+        st = os.lstat(path)
+    except FileNotFoundError:
+        path.parent.mkdir(mode=DIR_MODE, parents=True, exist_ok=True)
+        with contextlib.suppress(FileExistsError):
+            os.mkdir(path, DIR_MODE)
+        os.chown(path, -1, gid)
+        os.chmod(path, SHARED_DIR_MODE)
+        st = os.lstat(path)
+    if stat.S_ISLNK(st.st_mode) or not stat.S_ISDIR(st.st_mode):
+        raise InsecurePathError(f"{path} is not a plain directory")
+    _check(path, st, 0o750, "directory")
+    if st.st_gid != gid:
+        raise InsecurePathError(f"directory {path} has group {st.st_gid}, expected {gid}")
+    if not st.st_mode & stat.S_IXGRP:
+        raise InsecurePathError(f"directory {path} does not let its group reach the sockets")
     return path

@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 import sqlite3
 import stat
+import threading
 from pathlib import Path
 
 import pytest
@@ -177,3 +178,67 @@ def test_snapshot_refuses_an_existing_copy(tmp_path: Path) -> None:
     target.chmod(0o600)
     with Store(tmp_path / "demo.db", []) as store, pytest.raises(SnapshotError):
         store.snapshot("m1", target)
+
+
+def test_a_failed_snapshot_can_be_retried_with_the_same_marker(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    target = tmp_path / "bundle" / "demo.db"
+    with Store(tmp_path / "demo.db", [Schema("demo", (ITEMS_V1,))]) as store:
+        real_copy = store._copy_to
+
+        def failing_copy(destination: Path) -> None:
+            destination.write_bytes(b"partial")
+            raise OSError("disk full")
+
+        monkeypatch.setattr(store, "_copy_to", failing_copy)
+        with pytest.raises(OSError, match="disk full"):
+            store.snapshot("backup-0002", target)
+        assert not target.exists(), "a partial copy is removed"
+
+        monkeypatch.setattr(store, "_copy_to", real_copy)
+        info = store.snapshot("backup-0002", target)
+        assert info.path == target
+        with pytest.raises(SnapshotError, match="used before"):
+            store.snapshot("backup-0002", tmp_path / "bundle" / "again.db")
+        with store.reading() as conn:
+            rows = conn.execute(
+                "SELECT marker, completed_at IS NOT NULL FROM led_snapshot_marker"
+            ).fetchall()
+    assert rows == [("backup-0002", 1)]
+    copy = sqlite3.connect(target)
+    try:
+        assert copy.execute("SELECT marker FROM led_snapshot_marker").fetchall() == [
+            ("backup-0002",)
+        ]
+    finally:
+        copy.close()
+
+
+def test_concurrent_openers_migrate_a_store_exactly_once(tmp_path: Path) -> None:
+    path = tmp_path / "state" / "demo.db"
+    schemas = [Schema("demo", (ITEMS_V1, ITEMS_V2))]
+    openers = 8
+    barrier = threading.Barrier(openers)
+    errors: list[BaseException] = []
+
+    def open_store() -> None:
+        try:
+            barrier.wait(5.0)
+            Store(path, schemas).close()
+        except Exception as exc:  # noqa: BLE001 - collected and asserted below
+            errors.append(exc)
+
+    threads = [threading.Thread(target=open_store) for _ in range(openers)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join(30.0)
+    assert errors == []
+    with Store(path, schemas) as store, store.reading() as conn:
+        rows = conn.execute(
+            "SELECT version FROM led_schema WHERE schema_name = 'demo' ORDER BY version"
+        ).fetchall()
+        columns = [r[1] for r in conn.execute("PRAGMA table_info(items)")]
+    assert rows == [(1,), (2,)]
+    assert columns == ["id", "name", "size"]
