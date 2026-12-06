@@ -18,6 +18,7 @@ from led.common.storage import (
     SchemaTooNewError,
     SnapshotError,
     Store,
+    retry_busy,
 )
 
 ITEMS_V1 = Migration(1, "create items", ("CREATE TABLE items (id INTEGER PRIMARY KEY, name TEXT)",))
@@ -242,3 +243,37 @@ def test_concurrent_openers_migrate_a_store_exactly_once(tmp_path: Path) -> None
         columns = [r[1] for r in conn.execute("PRAGMA table_info(items)")]
     assert rows == [(1,), (2,)]
     assert columns == ["id", "name", "size"]
+
+
+def test_a_busy_answer_is_retried_within_the_timeout() -> None:
+    """SQLite can answer BUSY without waiting; the step is tried again."""
+    answers: list[str] = []
+
+    def busy_twice() -> str:
+        answers.append("try")
+        if len(answers) < 3:
+            raise sqlite3.OperationalError("database is locked")
+        return "wal"
+
+    assert retry_busy(busy_twice) == "wal"
+    assert len(answers) == 3
+
+
+def test_a_busy_retry_gives_up_after_the_timeout() -> None:
+    def always_busy() -> None:
+        raise sqlite3.OperationalError("database is locked")
+
+    with pytest.raises(sqlite3.OperationalError, match="locked"):
+        retry_busy(always_busy, timeout_ms=20)
+
+
+def test_other_errors_are_not_retried() -> None:
+    calls: list[int] = []
+
+    def broken() -> None:
+        calls.append(1)
+        raise sqlite3.OperationalError("no such table: missing")
+
+    with pytest.raises(sqlite3.OperationalError, match="no such table"):
+        retry_busy(broken)
+    assert calls == [1]

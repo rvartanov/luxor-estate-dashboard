@@ -33,8 +33,8 @@ Every action goes through one function, `decide(actor, act, context)` in `led/co
 2. **The action.** Unknown ids are refused (`unknown_action`), things LED does not offer too (`not_offered`). An action whose phase is not switched on is refused (`not_in_this_phase`). Phase 1 switches on only `phase: 1`; later phases add to the set. The Concierge is not an actor before phase 4 (`actor_not_active`).
 3. **The table.** The `who` value for the actor. `never` is refused (`not_permitted`). A personal token gets at most what its person's role allows, and never an act that needs a passkey.
 4. **The channel.** `channel: browser` needs a person in a signed-in browser, `channel: machine` the `led` command on the machine (`wrong_channel`).
-5. **The scope.** A token must hold a scope that covers the action's `scope` (`scope_missing`). A `<source>` part is matched by one concrete name. The Concierge acts itself only in mode Autonomous, with the action on its list and the scope held; otherwise its request becomes a proposal. Mode Off is refused (`concierge_off`).
-6. **The class.** A derived action gets its class from its rule, per request. Inputs that are missing or unreadable are refused (`class_unknown`); an undeclared job or pipeline is `not_offered`. On top of the table: at medium a token needs approval and the Concierge only proposes; at high a person needs a passkey and a token or the Concierge is refused (`too_high_for_actor`).
+5. **The class.** A derived action gets its class from its rule, per request. Inputs that are missing or unreadable are refused (`class_unknown`); an undeclared job or pipeline is `not_offered`.
+6. **The scope.** A token acts itself only with a scope that covers the action's `scope`. A `<source>` part is matched by one concrete name. Without the scope, a **low** act becomes an approval request (`needs_approval`), as 02 and the catalogue header say; a medium or high act, or a low act that binds to `none`, is refused (`scope_missing`). The Concierge acts itself only in mode Autonomous, with the action on its list and the scope held; otherwise its request becomes a proposal, and a proposal needs no scope. Mode Off is refused (`concierge_off`). Then, for a derived action, 02 applies on top of the class it came out at: at medium a token needs approval and the Concierge only proposes; at high a person needs a passkey and a token or the Concierge is refused (`too_high_for_actor`).
 7. **Confirmation and approval.** See below.
 
 ### The decision values
@@ -49,7 +49,7 @@ Every action goes through one function, `decide(actor, act, context)` in `led/co
 
 ### Approvals bound to the act
 
-The digest covers the action, the target, every parameter, the object revision, the requester, the expiry and what was shown. `approval_binds_to` names what must be in it besides the act: the preview digest (`act_preview`), the expanded effects (`effects_expanded`, as the parameter `expanded_effects`), the task, the grant, the forget scope, or the digest of the approved request. `act` and `exact_act` need nothing more. When anything in the act changes after the approval, for example a scene that now sets one more device, the digest differs and the approval is void. A medium or high approval also needs a passkey confirmation.
+The digest covers the action, the target, every parameter, the object revision, the requester, the expiry and what was shown. `approval_binds_to` names what must be in it besides the act: the preview digest (`act_preview`), the expanded effects (`effects_expanded`, as the parameter `expanded_effects`), the task, the grant, the forget scope, or the digest of the approved request. `act` needs nothing more. When anything in the act changes after the approval, for example a scene that now sets one more device, the digest differs and the approval is void. A medium or high approval also needs a passkey confirmation.
 
 ## Handlers and the audit log
 
@@ -60,3 +60,7 @@ Every decision, allowed or refused, can be written with `led.common.policy.recor
 ## Tests
 
 `tests/test_policy_table.py` runs over the table: for every action and every actor one test that the table's value comes out, one that the actor is refused once the one thing that lets it in is taken away, and per action one test that access comes first and one that only phase 1 is on by default. Each case has its own test id, `<action>-<actor>`.
+
+## Open points
+
+- Four scopes in the catalogue are written as prose, not as machine names: `vault grant that may delegate`, `write:<folder> (vault grant)`, `use:<consumer> (vault grant)` and `Memory grant for that collection or topic`. Until the vault and Memory designs give them machine names, a token covers one only by holding exactly that text.

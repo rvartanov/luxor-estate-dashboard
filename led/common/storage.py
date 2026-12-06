@@ -17,15 +17,19 @@ from __future__ import annotations
 import hashlib
 import sqlite3
 import threading
-from collections.abc import Iterator, Sequence
+import time
+from collections.abc import Callable, Iterator, Sequence
 from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import TypeVar
 
 from led.common.paths import ensure_private_dir, ensure_private_file
 
 BUSY_TIMEOUT_MS = 5000
+
+T = TypeVar("T")
 
 
 class StorageError(Exception):
@@ -107,15 +111,49 @@ def utc_now() -> str:
     return datetime.now(UTC).isoformat(timespec="microseconds")
 
 
+def _is_busy(exc: sqlite3.OperationalError) -> bool:
+    code = getattr(exc, "sqlite_errorcode", None)
+    if isinstance(code, int):
+        return code & 0xFF in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED)
+    return "locked" in str(exc) or "busy" in str(exc)
+
+
+def retry_busy(step: Callable[[], T], timeout_ms: int = BUSY_TIMEOUT_MS) -> T:
+    """Run ``step`` again while SQLite answers BUSY, for at most ``timeout_ms``.
+
+    SQLite skips the busy handler in a few cases and answers SQLITE_BUSY at
+    once: above all when a connection that holds a shared lock needs a
+    stronger one while another connection is doing the same, which would
+    deadlock. Switching a new file to write-ahead logging is such a case when
+    several processes open it at the same moment. Only a step that has not
+    changed anything yet may be retried: a pragma or ``BEGIN IMMEDIATE``.
+    """
+    deadline = time.monotonic() + timeout_ms / 1000
+    pause = 0.001
+    while True:
+        try:
+            return step()
+        except sqlite3.OperationalError as exc:
+            if not _is_busy(exc) or time.monotonic() + pause > deadline:
+                raise
+        time.sleep(pause)
+        pause = min(pause * 2, 0.05)
+
+
 def _connect(path: Path) -> sqlite3.Connection:
     conn = sqlite3.connect(
         path,
-        timeout=BUSY_TIMEOUT_MS / 1000,
+        timeout=BUSY_TIMEOUT_MS / 1000,  # the busy handler, set when the file opens
         isolation_level=None,  # autocommit; transactions are explicit
         check_same_thread=False,  # guarded by the store's lock
     )
-    conn.execute(f"PRAGMA busy_timeout = {BUSY_TIMEOUT_MS}")
-    mode = conn.execute("PRAGMA journal_mode = WAL").fetchone()[0]
+    try:
+        # The busy timeout comes before every other pragma.
+        conn.execute(f"PRAGMA busy_timeout = {BUSY_TIMEOUT_MS}")
+        mode = retry_busy(lambda: conn.execute("PRAGMA journal_mode = WAL").fetchone()[0])
+    except BaseException:
+        conn.close()
+        raise
     if str(mode).lower() != "wal":
         conn.close()
         raise StorageError(f"could not enable write-ahead logging on {path}")
@@ -186,7 +224,7 @@ class Store:
         with self._lock:
             if self._conn.in_transaction:
                 raise StorageError("transactions do not nest")
-            self._conn.execute("BEGIN IMMEDIATE")
+            retry_busy(lambda: self._conn.execute("BEGIN IMMEDIATE"))
             try:
                 yield self._conn
             except BaseException:

@@ -319,7 +319,7 @@ actions:
     executor: led-gateway
     who: {person_owner: allowed_with_passkey, person_operator: allowed_with_passkey, person_viewer: allowed_with_passkey, token_agent: never, concierge: never}
     scope: "none"
-    approval_binds_to: exact_act
+    approval_binds_to: act
     phase: 1
     source: "15 section 10 (decided 5 December 2026); moved to phase 1 with the first channel, see docs/plan/phase-1.md P4"
   - id: heartbeat.destination.set
@@ -3170,7 +3170,7 @@ actions:
     executor: led-memory
     who: {person_owner: allowed_with_passkey, person_operator: allowed_with_passkey, person_viewer: never, token_agent: never, concierge: never}
     scope: "none"
-    approval_binds_to: exact_act
+    approval_binds_to: act
     phase: "memory-forgetting"
     source: "15 section 5 (undo window; decided 5 December 2026)"
     space_bound: true
@@ -3201,7 +3201,7 @@ actions:
     executor: [led-memory, led-cli]
     who: {person_owner: allowed_with_passkey, person_operator: allowed_with_passkey, person_viewer: never, token_agent: never, concierge: never}
     scope: "none"
-    approval_binds_to: exact_act
+    approval_binds_to: act
     phase: "memory-forgetting"
     source: "15 section 5 (decided 5 December 2026)"
     space_bound: true
@@ -3218,7 +3218,7 @@ actions:
     executor: led-memory
     who: {person_owner: allowed_with_passkey, person_operator: allowed_with_passkey, person_viewer: never, token_agent: never, concierge: never}
     scope: "none"
-    approval_binds_to: exact_act
+    approval_binds_to: act
     phase: "memory-forgetting"
     source: "15 section 5"
     space_bound: true

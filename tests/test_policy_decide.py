@@ -154,11 +154,33 @@ def test_the_concierge_without_the_scope_only_proposes() -> None:
 # -- tokens and scopes ----------------------------------------------------------------
 
 
-def test_a_token_needs_the_exact_action_scope() -> None:
+def test_a_token_without_the_action_scope_asks_for_a_low_act() -> None:
+    """02 Policy: low by scope, else approval; medium and high stay refused."""
     right = Token("token-example", frozenset({"actions:run:thing.register"}))
-    wrong = Token("token-example", frozenset({"actions:run:thing.retire", "estate:read"}))
+    wrong = Token("token-example", frozenset({"actions:run:thing.label", "estate:read"}))
     assert decide(right, act("thing.register"), ctx(Channel.API)).outcome == Outcome.ALLOW
-    assert decide(wrong, act("thing.register"), ctx(Channel.API)).reason == Reason.SCOPE_MISSING
+    low = decide(wrong, act("thing.register"), ctx(Channel.API))
+    assert low.outcome == Outcome.NEEDS_APPROVAL
+    assert TABLE["thing.retire"].action_class == MEDIUM
+    medium = decide(wrong, act("thing.retire"), ctx(Channel.API))
+    assert medium.reason == Reason.SCOPE_MISSING
+
+
+def test_a_token_without_the_scope_is_refused_when_nothing_can_bind() -> None:
+    """signal.acknowledge binds to nothing, so it cannot become an approval request."""
+    assert TABLE["signal.acknowledge"].action_class == LOW
+    token = Token("token-example", frozenset({"estate:read"}))
+    decision = decide(token, act("signal.acknowledge"), ctx(Channel.API))
+    assert decision.reason == Reason.SCOPE_MISSING
+
+
+def test_a_derived_act_without_the_scope_asks_only_when_it_comes_out_low() -> None:
+    job = Target("thing", "job-1")
+    token = Token("token-example", frozenset({"estate:read"}))
+    low = act("job.run_now", job, declared=True, steps="own_results")
+    medium = act("job.run_now", job, declared=True, steps="changes_something")
+    assert decide(token, low, ctx(Channel.API)).outcome == Outcome.NEEDS_APPROVAL
+    assert decide(token, medium, ctx(Channel.API)).reason == Reason.SCOPE_MISSING
 
 
 def test_a_scope_with_a_named_object_is_covered_by_one_concrete_object() -> None:

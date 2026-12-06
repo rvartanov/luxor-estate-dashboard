@@ -59,7 +59,6 @@ class Binding(StrEnum):
     """What a confirmation or an approval covers (``approval_binds_to``)."""
 
     ACT = "act"
-    EXACT_ACT = "exact_act"
     ACT_PREVIEW = "act_preview"
     EFFECTS_EXPANDED = "effects_expanded"
     TASK = "task"

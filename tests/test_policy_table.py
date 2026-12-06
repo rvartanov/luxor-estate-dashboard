@@ -10,7 +10,8 @@ own test id (``<action>-<actor>``):
   for ``never``;
 - ``test_the_table_refuses`` takes away the one thing that lets the actor in
   (the scope for a token, the mode for the Concierge, the channel or the
-  phase for a person) and expects a refusal with the matching reason. A
+  phase for a person; the phase for a token whose low act would otherwise
+  become an approval request) and expects a refusal with the matching reason. A
   ``never`` cell stays refused even when the actor holds every scope.
 
 Per row there is also one test that access comes first (``not_found`` for
@@ -44,7 +45,8 @@ from led.common.policy.decide import (
     Token,
     decide,
 )
-from led.common.policy.model import Action, ActorKind, Channel, Permission
+from led.common.policy.derived import RULES
+from led.common.policy.model import Action, ActionClass, ActorKind, Binding, Channel, Permission
 
 ALL_PHASES = frozenset(PHASES)
 PERSON_ID = "person-example"
@@ -162,20 +164,49 @@ def test_the_table_decides(action: Action, kind: ActorKind) -> None:
         assert len(decision.digest) == 64
 
 
+def _asks_without_scope(action: Action) -> bool:
+    """A token without the scope may ask for a low act that an approval can bind to."""
+    lowest = action.action_class
+    if lowest == ActionClass.DERIVED:
+        lowest = RULES[action.id](LOWEST[action.id])
+    return lowest == ActionClass.LOW and action.approval_binds_to != Binding.NONE
+
+
+TOKEN_ROWS = [
+    pytest.param(action, id=action.id)
+    for action in TABLE.values()
+    if action.who.token_agent != Permission.NEVER
+]
+
+
+@pytest.mark.parametrize("action", TOKEN_ROWS)
+def test_a_token_without_the_scope(action: Action) -> None:
+    """Low becomes an approval request; medium, high and unbindable acts are refused."""
+    others = EVERY_SCOPE - _concrete(action.scope)
+    actor = _actor(action, ActorKind.TOKEN_AGENT, others)
+    decision = decide(actor, _act(action), _context(action, ActorKind.TOKEN_AGENT))
+    if _asks_without_scope(action):
+        assert decision.outcome == Outcome.NEEDS_APPROVAL, decision
+        assert decision.digest is not None
+    else:
+        assert decision.outcome == Outcome.REFUSE, decision
+        assert decision.reason == Reason.SCOPE_MISSING
+
+
 def _refusal(action: Action, kind: ActorKind) -> tuple[Decision, Reason]:
     act = _act(action)
     if action.who.of(kind) == Permission.NEVER:
         everything = EVERY_SCOPE | _concrete(action.scope)
         actor = _actor(action, kind, everything)
         return decide(actor, act, _context(action, kind)), Reason.NOT_PERMITTED
-    if kind == ActorKind.TOKEN_AGENT:
+    if kind == ActorKind.TOKEN_AGENT and not _asks_without_scope(action):
         others = EVERY_SCOPE - _concrete(action.scope)
         actor = _actor(action, kind, others)
         return decide(actor, act, _context(action, kind)), Reason.SCOPE_MISSING
     if kind == ActorKind.CONCIERGE:
         actor = Concierge("concierge-example", _concrete(action.scope), ConciergeMode.OFF)
         return decide(actor, act, _context(action, kind)), Reason.CONCIERGE_OFF
-    if action.channel is not None:
+    if kind.is_person and action.channel is not None:
         context = _context(action, kind, channel=Channel.API)
         return decide(_actor(action, kind), act, context), Reason.WRONG_CHANNEL
     context = _context(action, kind, phases=ALL_PHASES - {action.phase})

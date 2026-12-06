@@ -15,8 +15,8 @@ The order of the checks is fixed. **Access comes first**: an actor that may
 not read the target gets ``not_found``, the same answer as for a target that
 does not exist, before anything about the action is looked at. Then the action
 itself (known, offered, switched on in this phase), the actor (active, and
-what the table allows it), the channel, the scope, the class of a derived
-action, and last the confirmation or approval.
+what the table allows it), the channel, the class of a derived action, the scope,
+and last the confirmation or approval.
 
 The policy never trusts text (principle 4): only the actor object, built by
 the gateway from a signed-in session or a checked token, carries rights.
@@ -201,7 +201,6 @@ class Act:
 # What each binding needs beyond the act itself, and where it is read from.
 BINDING_NEEDS: Mapping[Binding, tuple[str, str] | None] = {
     Binding.ACT: None,
-    Binding.EXACT_ACT: None,
     Binding.ACT_PREVIEW: ("shown", "preview_digest"),
     Binding.EFFECTS_EXPANDED: ("parameters", "expanded_effects"),
     Binding.TASK: ("shown", "task"),
@@ -499,9 +498,23 @@ def decide(actor: Actor, act: Act, context: Context) -> Decision:
     if action.channel == Channel.MACHINE and context.channel != Channel.MACHINE:
         return _refuse(act, Reason.WRONG_CHANNEL)
 
-    # 5. The scope.
+    # 5. The class, settled per request for a derived action.
+    action_class = action.action_class
+    if action_class == ActionClass.DERIVED:
+        try:
+            action_class = RULES[action.id](act.parameters)
+        except ClassUnknownError:
+            return _refuse(act, Reason.CLASS_UNKNOWN)
+        except NotOfferedError:
+            return _refuse(act, Reason.NOT_OFFERED)
+
+    # 6. The scope. A token without it may still ask a person for a low act
+    # (02 Policy, catalogue header): the request becomes an approval request.
     if isinstance(actor, Token) and not holds_scope(actor.scopes, action.scope):
-        return _refuse(act, Reason.SCOPE_MISSING)
+        # Medium and high stay refused, and so does an act no approval can bind to.
+        if action_class != ActionClass.LOW or action.approval_binds_to == Binding.NONE:
+            return _refuse(act, Reason.SCOPE_MISSING, action_class)
+        value = _stricter(value, Permission.NEEDS_APPROVAL)
     if isinstance(actor, Concierge):
         if actor.mode == ConciergeMode.OFF:
             return _refuse(act, Reason.CONCIERGE_OFF)
@@ -512,15 +525,8 @@ def decide(actor: Actor, act: Act, context: Context) -> Decision:
         ):
             value = Permission.DRAFT_ONLY  # it becomes a proposal
 
-    # 6. The class, settled per request for a derived action.
-    action_class = action.action_class
-    if action_class == ActionClass.DERIVED:
-        try:
-            action_class = RULES[action.id](act.parameters)
-        except ClassUnknownError:
-            return _refuse(act, Reason.CLASS_UNKNOWN)
-        except NotOfferedError:
-            return _refuse(act, Reason.NOT_OFFERED)
+    # 02 Policy on top of the table, for the class a derived action came out at.
+    if action.action_class == ActionClass.DERIVED:
         value = _at_class(value, actor.kind, action_class)
         if value == Permission.NEVER:
             return _refuse(act, Reason.TOO_HIGH_FOR_ACTOR, action_class)
