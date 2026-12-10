@@ -125,6 +125,6 @@ One Linux machine with systemd, Python 3.11 or later, 2 processor cores, 2 GB of
 
 - **Demo**: a synthetic estate with made-up hosts, agents and incidents. Used for screenshots, tests and trying LED out.
 - **Blank**: an empty estate and a first-run guide.
-- **Private profile**: the owner's real configuration, kept outside the repository. The owner's own estate is one such profile and nothing in the code depends on it.
+- **Private profile**: the owner's real configuration, kept outside the repository. The maintainer's own estate is one such profile and nothing in the code depends on it.
 
 No telemetry. No outbound calls except those an adapter, a model provider connection, a notification channel, the heartbeat or an audit checkpoint was set up to make, all through `led-egress`.

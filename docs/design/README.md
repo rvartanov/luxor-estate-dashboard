@@ -12,7 +12,7 @@ Until today LED was one of four separate tools: a read-only dashboard next to La
 - One place where everything runs: **one sign-in**, one API with API tokens, one MCP server.
 - A new part, the **Concierge**: an AI that watches the estate, explains it and steers it, with a chat window in LED. Model providers are connected by API key or OAuth.
 - Design, artwork and themes must flow together as one family.
-- The current live dashboard of the owner's own estate is the reference for which information belongs in LED.
+- The current live dashboard of the maintainer's own estate is the reference for which information belongs in LED.
 
 ## The product in one paragraph
 
@@ -30,7 +30,7 @@ LED is the house where an owner finds, checks and controls everything they run: 
 8. **Reversible by default.** Preview, apply, roll back. Acts that cannot be undone need a fresh confirmation by a person.
 9. **One language of design.** One shell, one status vocabulary, one set of tokens and components, in English and Dutch.
 10. **Modular.** A small core; everything else is a module in a domain that can be switched on, off, changed or added without touching the rest.
-11. **A generic product.** The owner's own estate is one private profile. The repository holds only synthetic data.
+11. **A generic product.** The maintainer's own estate is one private profile. The repository holds only synthetic data.
 12. **Build once.** Asked for on 5 December 2026: avoid double work. "First this, later that" is chosen only when the first step is kept, not thrown away. Where the later step is certain, it is designed now and built once. Where it is uncertain, it is not prepared for at all.
 
 ## The documents
