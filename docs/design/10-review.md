@@ -4,7 +4,7 @@
 
 ## How this design was made
 
-- Written on 5 December 2026 by Claude (Anthropic), on a brief, from: the four repositories as they stood that day; a full reading of the code of Laddy and Secrets Service; an inventory of what the owner's existing dashboard shows and how; the MegaVibe design system; and the interface decisions made in VibeSynergy in the weeks before.
+- Written on 5 December 2026 by Claude (Anthropic), on a brief, from: the four repositories as they stood that day; a full reading of the code of Laddy and Secrets Service; an inventory of what the maintainer's existing dashboard shows and how; the MegaVibe design system; and the interface decisions made in VibeSynergy in the weeks before.
 - Evaluated independently the same day by Codex (the Astra model, read-only), asked for a critical review without praise. Its verdict on the first draft: "not ready to freeze. Its strongest security guarantees exceed the mechanisms described."
 - This version is the draft after that review. A review is advice; each finding below was weighed and either adopted, adopted in part, or declined with a reason.
 
