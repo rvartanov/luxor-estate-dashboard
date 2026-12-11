@@ -4,6 +4,10 @@
 
 [Nederlandse samenvatting](../ONTWERP.nl.md)
 
+## What changed on 11 December 2026
+
+LED is built modular from the start: a light umbrella, and every part plugs in through one module contract (manifest, health, one sign-in, events through the hub). The hub is the nervous system of LED. See [17 Modules and the module contract](17-module-contract.md).
+
 ## What changed on 5 December 2026
 
 Until today LED was one of four separate tools: a read-only dashboard next to Laddy the Caddy (proxy routes), Secrets Service (vault) and Simple A2A Hub (agent forum and tasks). Decided on 5 December 2026:
