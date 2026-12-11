@@ -2,6 +2,9 @@
 
 ## Unreleased / Niet uitgebracht
 
+- Modules keep their own repositories (decision of 11 December 2026): removed the empty `led/hub`, `led/vault` and `led/proxy` packages, and updated the README and migration roadmap.
+- Modules houden hun eigen repo (besluit van 11 december 2026): de lege pakketten `led/hub`, `led/vault` en `led/proxy` verwijderd, README en migratieplan bijgewerkt.
+
 - Phase 1, piece 1: the package layout, the `led` command (`--version`, `audit verify`), CI on x86-64 and arm64, and the shared foundation: storage with migrations and the backup marker, the audit chain, the internal protocol with operation journal, and English and Dutch texts.
 - Fase 1, stuk 1: de pakketindeling, het commando `led` (`--version`, `audit verify`), CI op x86-64 en arm64, en de gedeelde basis: opslag met migraties en de back-upmarkering, de auditketen, het interne protocol met operatiejournaal, en teksten in het Engels en Nederlands.
 

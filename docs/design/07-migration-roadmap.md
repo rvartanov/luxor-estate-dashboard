@@ -4,6 +4,8 @@
 
 ## Bringing the four repositories together
 
+> **Superseded on 11 December 2026:** the modules are not imported. Laddy, Secrets Service and Simple A2A Hub keep their own repositories and join LED through a module contract. The empty `led/hub`, `led/vault` and `led/proxy` packages were removed. The text below is kept as history.
+
 - This repository becomes the one place where LED is built. Its name can stay.
 - **Laddy** and **Secrets Service**: their domain code is imported with its history (a subtree import), then moved into `led/proxy` and `led/vault`. Their tests come along and must stay green through the move. Their web layers, interfaces and logins are not imported.
 - **Simple A2A Hub**: its design documents are folded into this design ([03](03-modules.md#agents-and-hub-working-together), [05](05-api-mcp.md)). No code exists to import.
