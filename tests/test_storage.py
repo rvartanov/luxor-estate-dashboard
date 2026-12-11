@@ -6,6 +6,7 @@ import os
 import sqlite3
 import stat
 import threading
+import time
 from pathlib import Path
 
 import pytest
@@ -18,6 +19,7 @@ from led.common.storage import (
     SchemaTooNewError,
     SnapshotError,
     Store,
+    retry_busy,
 )
 
 ITEMS_V1 = Migration(1, "create items", ("CREATE TABLE items (id INTEGER PRIMARY KEY, name TEXT)",))
@@ -242,3 +244,69 @@ def test_concurrent_openers_migrate_a_store_exactly_once(tmp_path: Path) -> None
         columns = [r[1] for r in conn.execute("PRAGMA table_info(items)")]
     assert rows == [(1,), (2,)]
     assert columns == ["id", "name", "size"]
+
+
+def test_a_busy_answer_is_retried_within_the_timeout() -> None:
+    """SQLite can answer BUSY without waiting; the step is tried again."""
+    answers: list[str] = []
+
+    def busy_twice() -> str:
+        answers.append("try")
+        if len(answers) < 3:
+            raise sqlite3.OperationalError("database is locked")
+        return "wal"
+
+    assert retry_busy(busy_twice) == "wal"
+    assert len(answers) == 3
+
+
+def test_a_busy_retry_gives_up_after_the_timeout() -> None:
+    def always_busy() -> None:
+        raise sqlite3.OperationalError("database is locked")
+
+    with pytest.raises(sqlite3.OperationalError, match="locked"):
+        retry_busy(always_busy, timeout_ms=20)
+
+
+def test_other_errors_are_not_retried() -> None:
+    calls: list[int] = []
+
+    def broken() -> None:
+        calls.append(1)
+        raise sqlite3.OperationalError("no such table: missing")
+
+    with pytest.raises(sqlite3.OperationalError, match="no such table"):
+        retry_busy(broken)
+    assert calls == [1]
+
+
+def test_same_connection_locked_is_not_retried() -> None:
+    calls: list[int] = []
+
+    def locked_table() -> None:
+        calls.append(1)
+        exc = sqlite3.OperationalError("database table is locked")
+        exc.sqlite_errorcode = sqlite3.SQLITE_LOCKED
+        raise exc
+
+    with pytest.raises(sqlite3.OperationalError, match="table is locked"):
+        retry_busy(locked_table)
+    assert calls == [1]
+
+
+def test_the_whole_busy_wait_stays_within_the_timeout(tmp_path: Path) -> None:
+    """The busy handler's own wait counts: about the timeout in all, not twice it."""
+    path = tmp_path / "state" / "demo.db"
+    holder = Store(path, [Schema("demo", (ITEMS_V1,))])
+    waiter = sqlite3.connect(path, timeout=5.0, isolation_level=None)
+    try:
+        with holder.transaction():
+            started = time.monotonic()
+            with pytest.raises(sqlite3.OperationalError, match="locked"):
+                retry_busy(lambda: waiter.execute("BEGIN IMMEDIATE"), waiter, timeout_ms=300)
+            elapsed = time.monotonic() - started
+        assert elapsed < 1.0, elapsed
+        assert waiter.execute("PRAGMA busy_timeout").fetchone()[0] == 5000
+    finally:
+        waiter.close()
+        holder.close()

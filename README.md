@@ -43,8 +43,9 @@ uv run ruff check             # lint
 uv run ruff format --check    # formatting
 uv run mypy                   # type check (strict for the led package)
 uv run led --version
+uv run python -m led.common.policy.generate   # regenerate the policy table after changing actions.yaml
 ```
 
-CI runs the same checks on every pull request, on x86-64 and arm64 with Python 3.11 and 3.13, plus a check that `uv.lock` is current and a dependency scan with pip-audit. The tests include three that guard the design: a package may import only `led.common` and itself, every text exists in English and Dutch, and no stylesheet or template outside `led/design/` uses a raw colour.
+CI runs the same checks on every pull request, on x86-64 and arm64 with Python 3.11 and 3.13, plus a check that `uv.lock` is current, a check that the policy table matches the [action catalogue](docs/design/policy/actions.yaml) (see [docs/design/policy](docs/design/policy/README.md)), and a dependency scan with pip-audit. The tests include those that guard the design: a package may import only `led.common` and itself, every text exists in English and Dutch, no stylesheet or template outside `led/design/` uses a raw colour, every catalogue action has a passing and a refusing test for each actor, and no code goes around the one policy function.
 
 The first standalone install will document prerequisites, configuration, backups and restoration. Do not copy private URLs, credentials, usage exports, model logs or device details into issues or pull requests.

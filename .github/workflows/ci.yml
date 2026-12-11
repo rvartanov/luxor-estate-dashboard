@@ -50,6 +50,9 @@ jobs:
       - name: Mypy
         run: uv run --frozen mypy
 
+      - name: Policy table matches the action catalogue
+        run: uv run --frozen python -m led.common.policy.generate --check
+
       - name: Pytest
         run: uv run --frozen pytest
 
