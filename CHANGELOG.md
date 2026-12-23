@@ -2,6 +2,9 @@
 
 ## Unreleased / Niet uitgebracht
 
+- Opening a new store from several processes at once no longer fails now and then with "database is locked".
+- Een nieuwe opslag vanuit meerdere processen tegelijk openen mislukt niet meer af en toe met "database is locked".
+
 - Modules keep their own repositories (decision of 11 December 2026): removed the empty `led/hub`, `led/vault` and `led/proxy` packages, and updated the README and migration roadmap.
 - Modules houden hun eigen repo (besluit van 11 december 2026): de lege pakketten `led/hub`, `led/vault` en `led/proxy` verwijderd, README en migratieplan bijgewerkt.
 
